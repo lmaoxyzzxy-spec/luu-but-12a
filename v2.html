@@ -3337,345 +3337,61 @@
 
     .roster-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(202px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
+      gap: 15px;
     }
 
-    .flip-card {
-      perspective: 950px;
-      -webkit-perspective: 950px;
-      height: 242px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .flip-card:focus-visible .flip-face {
-      border-color: var(--ink-heading);
-      box-shadow: 0 0 0 3px var(--glow-bg);
-    }
-
-    .flip-card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
-      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .flip-card.is-flipped .flip-card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .flip-face {
-      position: absolute;
-      inset: 0;
+    .roster-photo-card {
+      margin: 0;
       border-radius: 12px;
       border: 1px solid var(--border-subtle);
       background: var(--surface-card-soft);
-      padding: 15px 14px 13px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      padding: 8px 8px 11px;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 16px rgba(48, 28, 10, 0.08);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(48, 28, 10, 0.08);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .flip-card:hover .flip-face {
+    .roster-photo-card:hover {
+      transform: translateY(-2px);
       border-color: var(--accent-gold);
       box-shadow: 0 10px 22px rgba(48, 28, 10, 0.14);
     }
 
-    .flip-front {
-      align-items: center;
-      text-align: center;
-      justify-content: space-between;
-    }
-
-    .flip-top-meta {
+    .roster-photo-wrap {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--ink-soft);
-    }
-
-    .flip-signed-tag {
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--glow-bg);
-      color: var(--ink-heading);
-      font-size: 0.66rem;
-      display: none;
-    }
-
-    .flip-card.has-signed .flip-signed-tag {
-      display: inline-block;
-    }
-
-    .flip-crest {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      color: #fff8ee;
-      font-family: "Playfair Display", serif;
-      font-size: 1.15rem;
-      font-weight: 700;
+      border: 1px solid var(--paper-inner-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px var(--btn-shadow), 0 0 0 2.5px var(--accent-gold);
-      margin: 2px 0;
-      overflow: hidden;
-      flex-shrink: 0;
+      color: #fff8ee;
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
     }
 
-    .flip-avatar-img {
+    .roster-photo-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 18%;
+      object-position: 50% 16%;
       display: block;
-      filter: sepia(0.14) contrast(1.04);
     }
 
-    .flip-name {
-      margin: 0;
+    .roster-photo-name {
+      margin: 9px 2px 0;
       font-family: "Playfair Display", serif;
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--ink-heading);
-      line-height: 1.25;
-    }
-
-    .flip-role {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-      margin-top: 1px;
-    }
-
-    .flip-trait {
-      font-size: 0.78rem;
-      color: var(--ink-soft);
-      line-height: 1.42;
-      margin: 4px 0 0;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .flip-hint {
-      font-size: 0.68rem;
-      color: var(--ink-soft);
-      opacity: 0.78;
-      letter-spacing: 0.3px;
-    }
-
-    .flip-back {
-      transform: rotateY(180deg);
-      justify-content: space-between;
-      text-align: left;
-      background: var(--surface-pill);
-    }
-
-    .flip-back-title {
-      font-family: "Playfair Display", serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: var(--ink-heading);
-      margin-bottom: 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .flip-back-quote {
-      font-size: 0.78rem;
-      line-height: 1.52;
-      color: var(--ink-main);
-      margin: 0;
-      font-style: italic;
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .flip-back-actions {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .flip-action-btn {
-      flex: 1;
-      padding: 6px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-card-soft);
-      color: var(--ink-heading);
-      font-family: "Lora", serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.16s ease, color 0.16s ease, filter 0.16s ease;
-    }
-
-    .flip-action-btn.primary {
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      border-color: transparent;
-      color: #fff8ee;
-    }
-
-    .flip-action-btn:hover {
-      filter: brightness(1.06);
-    }
-
-    /* ===== CHƯƠNG 3: DÒNG THỜI GIAN 3 NĂM THANH XUÂN ===== */
-    .timeline-track {
-      position: relative;
-      padding-left: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .timeline-track::before {
-      content: "";
-      position: absolute;
-      left: 11px;
-      top: 10px;
-      bottom: 10px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--accent-gold), var(--ink-heading), var(--accent-gold));
-      opacity: 0.55;
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 15px 16px 14px;
-      border-radius: 12px;
-      background: var(--surface-card-soft);
-      border: 1px solid var(--paper-inner-border);
-      box-shadow: 0 5px 16px rgba(48, 28, 10, 0.07);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .timeline-item:hover {
-      transform: translateX(3px);
-      border-color: var(--accent-gold);
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -26px;
-      top: 19px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent-gold);
-      border: 3px solid var(--paper-light);
-      box-shadow: 0 0 0 2px var(--border-subtle);
-    }
-
-    .timeline-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .timeline-era {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-    }
-
-    .timeline-heart-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-pill);
-      color: var(--ink-heading);
-      font-family: "Lora", serif;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .timeline-heart-btn:hover {
-      transform: scale(1.06);
-      border-color: #c24b42;
-    }
-
-    .timeline-heart-btn.is-liked {
-      background: rgba(186, 56, 48, 0.16);
-      border-color: rgba(186, 56, 48, 0.52);
-      color: var(--ink-heading);
-    }
-
-    .timeline-title {
-      margin: 0 0 5px;
-      font-family: "Playfair Display", serif;
-      font-size: 1.04rem;
-      color: var(--ink-heading);
-      line-height: 1.35;
-    }
-
-    .timeline-desc {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--ink-main);
-      line-height: 1.65;
-      text-align: left !important;
-    }
-
-    .class-stats-strip {
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stat-tile {
-      padding: 12px 8px;
-      border-radius: 11px;
-      background: var(--surface-card-soft);
-      border: 1px dashed var(--border-subtle);
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: "Playfair Display", serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--ink-heading);
-      line-height: 1.15;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      color: var(--ink-soft);
-      margin-top: 3px;
+      line-height: 1.28;
     }
 
     /* ===== CHƯƠNG 4: TƯỜNG CHỮ KÝ TAY 12A (FOUNTAIN-PEN CANVAS WALL) ===== */
@@ -4096,116 +3812,6 @@
       background: var(--accent-crimson);
       border-color: var(--accent-crimson);
       color: #fff8ee;
-    }
-
-    /* ===== HỘP KÝ ỨC NGẪU NHIÊN 12A (MEMORY KEEPSAKE CARD) ===== */
-    .memory-box {
-      margin-top: 22px;
-      padding: 18px 18px 16px;
-      border-radius: 13px;
-      background: linear-gradient(155deg, var(--surface-pill), var(--surface-card-soft));
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 8px 22px rgba(48, 28, 10, 0.09);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .memory-box::before {
-      content: "“";
-      position: absolute;
-      top: -14px;
-      right: 16px;
-      font-family: "Playfair Display", serif;
-      font-size: 4.8rem;
-      line-height: 1;
-      color: var(--accent-gold);
-      opacity: 0.16;
-      pointer-events: none;
-    }
-
-    .memory-box-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .memory-box-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-    }
-
-    .memory-box-tag {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 2px 10px;
-      border-radius: 999px;
-      background: var(--glow-bg);
-      color: var(--ink-heading);
-    }
-
-    .memory-box-quote {
-      margin: 0 0 12px;
-      font-size: 0.94rem;
-      font-style: italic;
-      line-height: 1.7;
-      color: var(--ink-main);
-      text-align: left !important;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .memory-box-quote.is-swapping {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-
-    .memory-box-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .memory-box-links {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .memory-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-pill);
-      color: var(--ink-heading);
-      font-family: "Lora", serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .memory-btn:hover {
-      background: var(--accent-crimson);
-      border-color: var(--accent-crimson);
-      color: #fff8ee;
-      transform: translateY(-1px);
-    }
-
-    .memory-btn.primary {
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      border-color: transparent;
-      color: #fff8ee;
-      box-shadow: 0 4px 12px var(--btn-shadow);
     }
 
     /* ===== BẢNG TIẾN ĐỘ KÝ LƯU BÚT 19/19 THÀNH VIÊN 12A ===== */
@@ -5223,22 +4829,10 @@
         -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
         mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
       }
-      .class-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sig-fields-row { grid-template-columns: 1fr; }
-      .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .flip-card { height: 246px; }
-      .flip-face { padding: 12px 10px 10px; }
-      .flip-back-title { font-size: 0.88rem; margin-bottom: 4px; }
-      .flip-back-quote { font-size: 0.73rem; line-height: 1.44; -webkit-line-clamp: 6; }
-      .flip-back-actions { gap: 5px; margin-top: 7px; }
-      .flip-action-btn {
-        padding: 5px 4px;
-        font-size: 0.67rem;
-        white-space: nowrap;
-        border-radius: 999px;
-      }
-      .timeline-head { flex-wrap: nowrap; align-items: center; }
-      .timeline-era { font-size: 0.68rem; }
+      .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .roster-photo-card { padding: 7px 7px 10px; }
+      .roster-photo-name { font-size: 0.9rem; margin-top: 8px; }
       .roster-search { max-width: none; }
       .spotlight-bar {
         left: 12px;
@@ -5252,7 +4846,7 @@
     }
 
     @media (max-width: 360px) {
-      .roster-grid { grid-template-columns: 1fr; }
+      .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .chapter-pill { padding: 5px 10px; font-size: 0.75rem; }
     }
 
@@ -5280,8 +4874,7 @@
       .sheet-refresh-btn,
       .sig-composer,
       .sig-card-actions,
-      .roster-toolbar,
-      .timeline-heart-btn {
+      .roster-toolbar {
         display: none !important;
       }
       #letter-screen {
@@ -5373,7 +4966,6 @@
   <nav class="chapter-nav" id="chapter-nav" aria-label="Điều hướng chương sổ lưu bút 12A">
     <button class="chapter-pill active" data-target="chapter-letter" type="button">✉ Lá thư cô Hiền</button>
     <button class="chapter-pill" data-target="chapter-classmates" type="button">✦ 19 Gương mặt</button>
-    <button class="chapter-pill" data-target="chapter-timeline" type="button">⏳ 3 Năm NBK</button>
     <button class="chapter-pill" data-target="chapter-signatures" type="button">
       <span>✒ Chữ ký tay</span>
       <span class="chapter-pill-count" id="nav-sig-count">0</span>
@@ -5972,13 +5564,13 @@
       </article>
 
 
-      <!-- CHƯƠNG 2: THƯ VIỆN 19 GƯƠNG MẶT 12A (3D FLIP CARDS) -->
+      <!-- CHƯƠNG 2: 19 GƯƠNG MẶT THANH XUÂN 12A (CHỈ ẢNH CHÂN DUNG & TÊN) -->
       <section class="yearbook-sheet yearbook-chapter" id="chapter-classmates" aria-labelledby="roster-title">
         <div class="yearbook-sheet-inner">
           <div class="sheet-header">
             <div class="sheet-kicker">✦ Niên giám K31 NBK ✦</div>
             <h2 class="sheet-title" id="roster-title">19 Gương Mặt Thanh Xuân 12A</h2>
-            <p class="sheet-sub">Chạm vào từng thẻ để lật xem dấu ấn của cô Hiền, nhảy thẳng tới lời nhắn hoặc tạo Story 9:16</p>
+            <p class="sheet-sub">Tập thể 19 thành viên lớp 12A • Niên khóa K31 NBK</p>
           </div>
 
           <div class="roster-toolbar">
@@ -5994,136 +5586,7 @@
         </div>
       </section>
 
-      <!-- CHƯƠNG 3: DÒNG THỜI GIAN 3 NĂM THANH XUÂN (10A → 11A → 12A) -->
-      <section class="yearbook-sheet yearbook-chapter" id="chapter-timeline" aria-labelledby="timeline-heading">
-        <div class="yearbook-sheet-inner">
-          <div class="sheet-header">
-            <div class="sheet-kicker">✦ Ký ức 3 năm dưới mái trường NBK ✦</div>
-            <h2 class="sheet-title" id="timeline-heading">Dòng Thời Gian Thanh Xuân 12A</h2>
-            <p class="sheet-sub">Những khoảnh khắc cô Hiền nhắc mãi trong thư — chạm ♡ để thả tim kỷ niệm chung của cả lớp</p>
-          </div>
-
-          <div class="timeline-track" id="timeline-track">
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Lớp 10 • Buổi đầu gặp gỡ</span>
-                <button class="timeline-heart-btn" data-react="ms_first_day" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">Những gương mặt bỡ ngỡ và ánh mắt vừa lạ vừa quen</h3>
-              <p class="timeline-desc">Dù đã có hơn 20 năm đứng trên bục giảng, cô Hiền vẫn thấy hồi hộp như lần đầu được làm giáo viên chủ nhiệm khi đón 19 mảnh ghép 12A bước vào hành trình mới.</p>
-            </div>
-
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Những ngày ấm áp</span>
-                <button class="timeline-heart-btn" data-react="ms_birthdays" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">Sinh nhật bí mật, Boy's Day, 8/3 & 20/10</h3>
-              <p class="timeline-desc">Những bất ngờ giản dị nhưng chuẩn bị thật chu đáo — chính từ những dịp ấy mà 5 cô gái và 14 chàng trai ngày càng hiểu nhau, yêu thương và gắn bó thành một gia đình.</p>
-            </div>
-
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Trại đông & Trại hè</span>
-                <button class="timeline-heart-btn" data-react="ms_camps" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">Củ khoai, bắp ngô nướng bên đống lửa nhỏ</h3>
-              <p class="timeline-desc">Đêm trại quây quần bên ánh lửa ấm, tiếng cười vang khắp sân trại và mùi khoai nướng, ngô nướng thơm lừng — hương vị không gì thay thế được của tuổi học trò.</p>
-            </div>
-
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Sân cỏ thanh xuân</span>
-                <button class="timeline-heart-btn" data-react="ms_football" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">Những trận bóng hồi hộp đến nghẹt thở</h3>
-              <p class="timeline-desc">Có những khoảnh khắc niềm vui vỡ òa trên sân, cũng có không ít tiếc nuối, nhưng tất cả đã tạo nên tinh thần đồng đội không thể quên của 12A.</p>
-            </div>
-
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Hành trang trưởng thành</span>
-                <button class="timeline-heart-btn" data-react="ms_growth" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">Ngoại khóa dưới cờ, họp phụ huynh & bài tập dự án</h3>
-              <p class="timeline-desc">Qua từng chương trình, từng sản phẩm video và bài thuyết trình, cô được nhìn thấy 19 đứa con ngày một tự tin, bản lĩnh và chín chắn hơn.</p>
-            </div>
-
-            <div class="timeline-item reveal-item">
-              <div class="timeline-dot" aria-hidden="true"></div>
-              <div class="timeline-head">
-                <span class="timeline-era">✦ Mùa hè lớp 12 • K31 NBK</span>
-                <button class="timeline-heart-btn" data-react="ms_exam" type="button">
-                  <span class="th-icon">♡</span>
-                  <span class="th-count">0</span>
-                </button>
-              </div>
-              <h3 class="timeline-title">“Lửa thử vàng, Gian nan thử sức” — Hướng tới tân sinh viên</h3>
-              <p class="timeline-desc">Những ngày học vất vả, bữa ăn vội, giấc ngủ vội... để rồi khép lại 12 năm đèn sách thật rực rỡ và mở ra chân trời ước mơ mới!</p>
-            </div>
-          </div>
-
-          <!-- HỘP KÝ ỨC NGẪU NHIÊN 12A -->
-          <div class="memory-box" id="memory-box" aria-live="polite">
-            <div class="memory-box-top">
-              <span class="memory-box-badge">✦ Hộp ký ức ngẫu nhiên 12A</span>
-              <span class="memory-box-tag" id="memory-box-tag">Cô Hiền nhắn 12A</span>
-            </div>
-            <p class="memory-box-quote" id="memory-box-quote">“Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy.”</p>
-            <div class="memory-box-actions">
-              <button class="memory-btn primary" id="memory-shuffle-btn" type="button">
-                <span>🎲</span>
-                <span>Rút mảnh ký ức khác</span>
-              </button>
-              <div class="memory-box-links">
-                <button class="memory-btn" id="memory-jump-btn" type="button">📖 Xem trong thư</button>
-                <button class="memory-btn" id="memory-story-btn" type="button">✦ Tạo Story</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="class-stats-strip" aria-label="Thống kê lưu bút lớp 12A">
-            <div class="stat-tile">
-              <div class="stat-num">19</div>
-              <div class="stat-label">Thành viên 12A</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-num">3</div>
-              <div class="stat-label">Năm mái trường NBK</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-num" id="tile-sig-count">0</div>
-              <div class="stat-label">Chữ ký lưu bút</div>
-            </div>
-            <div class="stat-tile">
-              <div class="stat-num" id="tile-heart-count">0</div>
-              <div class="stat-label">Lượt thả tim chung</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CHƯƠNG 4: TƯỜNG CHỮ KÝ TAY LƯU BÚT 12A (LƯU TRỰC TUYẾN SUPABASE) -->
+      <!-- CHƯƠNG 3: TƯỜNG CHỮ KÝ TAY LƯU BÚT 12A (LƯU TRỰC TUYẾN SUPABASE) -->
       <section class="yearbook-sheet yearbook-chapter" id="chapter-signatures" aria-labelledby="sig-wall-title">
         <div class="yearbook-sheet-inner">
           <div class="sheet-header">
@@ -6655,8 +6118,6 @@
       const envStatSigs = document.getElementById("env-stat-sigs");
       const envStatComments = document.getElementById("env-stat-comments");
       const envStatHearts = document.getElementById("env-stat-hearts");
-      const tileSigCount = document.getElementById("tile-sig-count");
-      const tileHeartCount = document.getElementById("tile-heart-count");
       const volumeDrawer = document.getElementById("volume-drawer");
       const volumeToggleBtn = document.getElementById("volume-toggle-btn");
       const volumeSlider = document.getElementById("volume-slider");
@@ -6667,11 +6128,6 @@
       const inkDotClassic = document.getElementById("ink-dot-classic");
       const backTopBtn = document.getElementById("back-top-btn");
       const footerCommentsBtn = document.getElementById("footer-comments-btn");
-      const memoryBoxTag = document.getElementById("memory-box-tag");
-      const memoryBoxQuote = document.getElementById("memory-box-quote");
-      const memoryShuffleBtn = document.getElementById("memory-shuffle-btn");
-      const memoryJumpBtn = document.getElementById("memory-jump-btn");
-      const memoryStoryBtn = document.getElementById("memory-story-btn");
       const sigProgressFraction = document.getElementById("sig-progress-fraction");
       const sigProgressFill = document.getElementById("sig-progress-fill");
       const sigRosterChips = document.getElementById("sig-roster-chips");
@@ -9687,7 +9143,7 @@
           });
         });
 
-        const chapterIds = ["chapter-letter", "chapter-classmates", "chapter-timeline", "chapter-signatures"];
+        const chapterIds = ["chapter-letter", "chapter-classmates", "chapter-signatures"];
         if ("IntersectionObserver" in window) {
           const spy = new IntersectionObserver(
             (entries) => {
@@ -9743,40 +9199,33 @@
         });
       }
 
-      // 10.4 Thư viện 19 Gương Mặt 12A (3D Flip Yearbook Cards với ảnh chân dung thật)
+      // 10.4 Thư viện 19 Gương Mặt 12A (Chỉ ảnh chân dung & tên từng thành viên)
       const ROSTER_DATA = [
-        { num: "01", name: "Ngân Hà", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, ngoan ngoãn, dễ thương & đáng mến", blockId: "member-5-co-gai", photo: "trailer-assets/p_ngan_ha.jpg" },
-        { num: "02", name: "Anh Thư", group: "girls", role: "5 Cô gái 12A", trait: "Dễ thương, ngoan hiền & niềm tự hào của cô", blockId: "member-5-co-gai", photo: "trailer-assets/p_anh_thu.jpg" },
-        { num: "03", name: "Quỳnh Chi", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan ngoãn & luôn đáng mến", blockId: "member-5-co-gai", photo: "trailer-assets/p_quynh_chi.jpg" },
-        { num: "04", name: "Mai Chi", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, dễ thương & gắn bó cùng 12A", blockId: "member-5-co-gai", photo: "trailer-assets/p_mai_chi.jpg" },
-        { num: "05", name: "Phương Linh", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan hiền & thật đáng yêu", blockId: "member-5-co-gai", photo: "trailer-assets/p_phuong_linh.jpg" },
-        { num: "06", name: "Quang Hưng", group: "boys", role: "Lớp trưởng 12A", trait: "Trách nhiệm, điềm đạm, khéo léo & MC chuyên nghiệp", blockId: "member-quang-hung", photo: "trailer-assets/p_quang_hung.jpg" },
-        { num: "07", name: "Lê Huy", group: "boys", role: "Sáng tạo video", trait: "Thông minh, làm video sự kiện chuẩn truyền thông trường", blockId: "member-le-huy", photo: "trailer-assets/p_le_huy.jpg" },
-        { num: "08", name: "Ngọc Anh", group: "boys", role: "Ấm áp & dễ mến", trait: "Da trắng như trứng gà bóc, đẹp trai & sống tình cảm", blockId: "member-ngoc-anh", photo: "trailer-assets/p_ngoc_anh.jpg" },
-        { num: "09", name: "Minh Điển", group: "boys", role: "Ông cụ non thưởng trà", trait: "Thông minh, giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn", blockId: "member-minh-dien", photo: "trailer-assets/p_minh_dien.jpg" },
-        { num: "10", name: "Khắc Thành", group: "boys", role: "Uy tín & trách nhiệm", trait: "Đáng tin cậy, luôn nhận được sự yêu mến của mọi người", blockId: "member-khac-thanh", photo: "trailer-assets/p_khac_thanh.jpg" },
-        { num: "11", name: "Trần Dũng", group: "boys", role: "Bản lĩnh quyết tâm", trait: "Thông minh, nghịch ngợm & quyết tâm theo đuổi đến cùng", blockId: "member-tran-dung", photo: "trailer-assets/p_tran_dung.jpg" },
-        { num: "12", name: "Bùi Dũng", group: "boys", role: "Duyên ngầm ga lăng", trait: "Rất ga lăng với bạn nữ, tiến bộ vượt bậc năm lớp 12", blockId: "member-bui-dung", photo: "trailer-assets/p_bui_dung.jpg" },
-        { num: "13", name: "Đăng Duy", group: "boys", role: "Ham tìm tòi khám phá", trait: "Thông minh, yêu cái mới & bứt phá mạnh mẽ cuối cấp", blockId: "member-dang-duy", photo: "trailer-assets/p_dang_duy.jpg" },
-        { num: "14", name: "Thanh Phong", group: "boys", role: "Lạc quan nhất lớp", trait: "Luôn vui vẻ, giữ nụ cười & nguồn năng lượng tích cực", blockId: "member-thanh-phong", photo: "trailer-assets/p_thanh_phong.jpg" },
-        { num: "15", name: "An Thiêm", group: "boys", role: "Chân thành & ấm áp", trait: "Hiền lành, tình cảm, luôn được thầy cô bạn bè yêu quý", blockId: "member-an-thiem", photo: "trailer-assets/p_an_thiem.jpg" },
-        { num: "16", name: "Minh Nhật", group: "boys", role: "Chín chắn điềm đạm", trait: "Ngày càng trưởng thành, sống tình cảm & lễ phép", blockId: "member-minh-nhat", photo: "trailer-assets/p_minh_nhat.jpg" },
-        { num: "17", name: "Nguyễn Gia Huy", group: "boys", role: "Tử tế & chan hòa", trait: "Hiền lành, dễ mến, luôn giữ trái tim ấm áp", blockId: "member-nguyen-gia-huy", photo: "trailer-assets/p_nguyen_gia_huy.jpg" },
-        { num: "18", name: "Ngô Mạnh", group: "boys", role: "Ga lăng & lịch thiệp", trait: "Ngày càng trưởng thành, lịch thiệp dưới mái trường NBK", blockId: "member-ngo-manh", photo: "trailer-assets/p_ngo_manh.jpg" },
-        { num: "19", name: "Tùng Lâm", group: "boys", role: "Trùng sinh nhật cô", trait: "Đẹp trai, hiền lành & kỷ niệm khó quên mỗi lần phát đề Hóa", blockId: "member-tung-lam", photo: "trailer-assets/p_tung_lam.jpg" }
+        { name: "Ngân Hà", group: "girls", photo: "trailer-assets/p_ngan_ha.jpg" },
+        { name: "Anh Thư", group: "girls", photo: "trailer-assets/p_anh_thu.jpg" },
+        { name: "Quỳnh Chi", group: "girls", photo: "trailer-assets/p_quynh_chi.jpg" },
+        { name: "Mai Chi", group: "girls", photo: "trailer-assets/p_mai_chi.jpg" },
+        { name: "Phương Linh", group: "girls", photo: "trailer-assets/p_phuong_linh.jpg" },
+        { name: "Quang Hưng", group: "boys", photo: "trailer-assets/p_quang_hung.jpg" },
+        { name: "Lê Huy", group: "boys", photo: "trailer-assets/p_le_huy.jpg" },
+        { name: "Ngọc Anh", group: "boys", photo: "trailer-assets/p_ngoc_anh.jpg" },
+        { name: "Minh Điển", group: "boys", photo: "trailer-assets/p_minh_dien.jpg" },
+        { name: "Khắc Thành", group: "boys", photo: "trailer-assets/p_khac_thanh.jpg" },
+        { name: "Trần Dũng", group: "boys", photo: "trailer-assets/p_tran_dung.jpg" },
+        { name: "Bùi Dũng", group: "boys", photo: "trailer-assets/p_bui_dung.jpg" },
+        { name: "Đăng Duy", group: "boys", photo: "trailer-assets/p_dang_duy.jpg" },
+        { name: "Thanh Phong", group: "boys", photo: "trailer-assets/p_thanh_phong.jpg" },
+        { name: "An Thiêm", group: "boys", photo: "trailer-assets/p_an_thiem.jpg" },
+        { name: "Minh Nhật", group: "boys", photo: "trailer-assets/p_minh_nhat.jpg" },
+        { name: "Nguyễn Gia Huy", group: "boys", photo: "trailer-assets/p_nguyen_gia_huy.jpg" },
+        { name: "Ngô Mạnh", group: "boys", photo: "trailer-assets/p_ngo_manh.jpg" },
+        { name: "Tùng Lâm", group: "boys", photo: "trailer-assets/p_tung_lam.jpg" }
       ];
 
       const rosterGridEl = document.getElementById("roster-grid");
       const rosterTabsEl = document.getElementById("roster-tabs");
       const rosterSearchEl = document.getElementById("roster-search");
       let currentRosterFilter = "all";
-
-      function getMemberParagraphText(blockId) {
-        if (blockId === "member-5-co-gai") return girlsOriginalText.trim();
-        const blk = document.getElementById(blockId);
-        const p = blk ? blk.querySelector("p") : null;
-        return p ? p.textContent.trim() : "";
-      }
 
       function renderRosterCards() {
         if (!rosterGridEl) return;
@@ -9786,11 +9235,7 @@
         const items = ROSTER_DATA.filter((m) => {
           if (currentRosterFilter !== "all" && m.group !== currentRosterFilter) return false;
           if (!kw) return true;
-          return (
-            normalizeVN(m.name).includes(kw) ||
-            normalizeVN(m.role).includes(kw) ||
-            normalizeVN(m.trait).includes(kw)
-          );
+          return normalizeVN(m.name).includes(kw);
         });
 
         if (items.length === 0) {
@@ -9803,104 +9248,28 @@
         }
 
         items.forEach((m) => {
-          const card = document.createElement("div");
-          card.className = "flip-card" + (findSignatureForName(m.name) ? " has-signed" : "");
-          card.setAttribute("role", "button");
-          card.setAttribute("tabindex", "0");
-          card.setAttribute("aria-label", `Thẻ kỷ yếu ${m.name} — chạm để lật xem lời cô nhắn`);
+          const card = document.createElement("figure");
+          card.className = "roster-photo-card";
 
-          const inner = document.createElement("div");
-          inner.className = "flip-card-inner";
+          const photoWrap = document.createElement("div");
+          photoWrap.className = "roster-photo-wrap";
 
-          // Mặt trước
-          const front = document.createElement("div");
-          front.className = "flip-face flip-front";
-          front.innerHTML = `
-            <div class="flip-top-meta">
-              <span>12A • #${m.num}</span>
-              <span class="flip-signed-tag">✒ Đã ký</span>
-            </div>
-            <div class="flip-crest"></div>
-            <div>
-              <h3 class="flip-name"></h3>
-              <div class="flip-role"></div>
-              <p class="flip-trait"></p>
-            </div>
-            <div class="flip-hint">Chạm để lật thẻ ↻</div>
-          `;
-          const crestEl = front.querySelector(".flip-crest");
-          if (m.photo) {
-            const av = document.createElement("img");
-            av.className = "flip-avatar-img";
-            av.src = m.photo;
-            av.alt = m.name;
-            av.loading = "lazy";
-            av.onerror = () => { crestEl.textContent = getInitials(m.name); };
-            crestEl.appendChild(av);
-          } else {
-            crestEl.textContent = getInitials(m.name);
-          }
-          front.querySelector(".flip-name").textContent = m.name;
-          front.querySelector(".flip-role").textContent = m.role;
-          front.querySelector(".flip-trait").textContent = m.trait;
+          const img = document.createElement("img");
+          img.className = "roster-photo-img";
+          img.src = m.photo;
+          img.alt = m.name;
+          img.loading = "lazy";
+          img.onerror = () => {
+            photoWrap.textContent = getInitials(m.name);
+          };
+          photoWrap.appendChild(img);
 
-          // Mặt sau
-          const back = document.createElement("div");
-          back.className = "flip-face flip-back";
+          const caption = document.createElement("figcaption");
+          caption.className = "roster-photo-name";
+          caption.textContent = m.name;
 
-          const backTop = document.createElement("div");
-          const backTitle = document.createElement("div");
-          backTitle.className = "flip-back-title";
-          backTitle.innerHTML = `<span></span><span style="font-size:0.72rem;opacity:0.7">↺</span>`;
-          backTitle.querySelector("span").textContent = m.name;
-
-          const backQuote = document.createElement("p");
-          backQuote.className = "flip-back-quote";
-          backQuote.textContent = "“" + getMemberParagraphText(m.blockId) + "”";
-
-          backTop.appendChild(backTitle);
-          backTop.appendChild(backQuote);
-
-          const actions = document.createElement("div");
-          actions.className = "flip-back-actions";
-
-          const jumpBtn = document.createElement("button");
-          jumpBtn.type = "button";
-          jumpBtn.className = "flip-action-btn";
-          jumpBtn.textContent = "📖 Xem thư";
-          jumpBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            highlightMember(m.blockId, m.name);
-          });
-
-          const storyBtn = document.createElement("button");
-          storyBtn.type = "button";
-          storyBtn.className = "flip-action-btn primary";
-          storyBtn.textContent = "✦ Story";
-          storyBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            openStoryFor(m.name, getMemberParagraphText(m.blockId), m.group === "girls");
-          });
-
-          actions.appendChild(jumpBtn);
-          actions.appendChild(storyBtn);
-
-          back.appendChild(backTop);
-          back.appendChild(actions);
-
-          inner.appendChild(front);
-          inner.appendChild(back);
-          card.appendChild(inner);
-
-          const toggleFlip = () => card.classList.toggle("is-flipped");
-          card.addEventListener("click", toggleFlip);
-          card.addEventListener("keydown", (e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggleFlip();
-            }
-          });
-
+          card.appendChild(photoWrap);
+          card.appendChild(caption);
           rosterGridEl.appendChild(card);
         });
       }
@@ -9920,92 +9289,6 @@
         rosterSearchEl.addEventListener("input", renderRosterCards);
       }
 
-      // 10.4b Hộp Ký Ức Ngẫu Nhiên 12A (Rút lời nhắn & trích dẫn thanh xuân)
-      const MEMORY_CARDS = [
-        {
-          tag: "Lời cô nhắn cả lớp",
-          storyName: "19 người con 12A",
-          isGirl: false,
-          blockId: "chapter-letter",
-          text: "Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy."
-        },
-        {
-          tag: "Lời nhắn vượt khó",
-          storyName: "19 người con 12A",
-          isGirl: false,
-          blockId: "chapter-letter",
-          text: "“Lửa thử vàng, Gian nan thử sức.” Mỗi ngày nỗ lực, mỗi lần vượt qua sự mệt mỏi đều là một bước tiến đưa các con đến gần hơn với ước mơ của mình."
-        },
-        {
-          tag: "Ký ức đêm trại",
-          storyName: "19 người con 12A",
-          isGirl: false,
-          blockId: "chapter-letter",
-          text: "Rồi những kỷ niệm của các chuyến trại đông, trại hè, những củ khoai, bắp ngô được nướng bên đống lửa nhỏ; những trận bóng hồi hộp đến nghẹt thở..."
-        },
-        ...ROSTER_DATA.map((m) => ({
-          tag: `Lời cô nhắn • ${m.name}`,
-          storyName: m.name,
-          isGirl: m.group === "girls",
-          blockId: m.blockId,
-          memberName: m.name,
-          text: "" // điền động từ đoạn thư nguyên bản để luôn chuẩn 100%
-        }))
-      ];
-      let currentMemoryIdx = 0;
-
-      function getMemoryText(item) {
-        if (item.text) return item.text;
-        return getMemberParagraphText(item.blockId);
-      }
-
-      function renderMemoryBox(idx, animate) {
-        if (!memoryBoxTag || !memoryBoxQuote) return;
-        currentMemoryIdx = ((idx % MEMORY_CARDS.length) + MEMORY_CARDS.length) % MEMORY_CARDS.length;
-        const item = MEMORY_CARDS[currentMemoryIdx];
-        const applyText = () => {
-          memoryBoxTag.textContent = item.tag;
-          memoryBoxQuote.textContent = "“" + getMemoryText(item) + "”";
-          memoryBoxQuote.classList.remove("is-swapping");
-        };
-        if (animate) {
-          memoryBoxQuote.classList.add("is-swapping");
-          setTimeout(applyText, 170);
-        } else {
-          applyText();
-        }
-      }
-
-      if (memoryShuffleBtn) {
-        memoryShuffleBtn.addEventListener("click", () => {
-          let next = Math.floor(Math.random() * MEMORY_CARDS.length);
-          if (next === currentMemoryIdx) next = (next + 1) % MEMORY_CARDS.length;
-          renderMemoryBox(next, true);
-          playSealChime();
-          const rect = memoryShuffleBtn.getBoundingClientRect();
-          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, 58);
-        });
-      }
-
-      if (memoryJumpBtn) {
-        memoryJumpBtn.addEventListener("click", () => {
-          const item = MEMORY_CARDS[currentMemoryIdx];
-          if (item.memberName) {
-            highlightMember(item.blockId, item.memberName);
-          } else {
-            const el = document.getElementById("chapter-letter");
-            if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-          }
-        });
-      }
-
-      if (memoryStoryBtn) {
-        memoryStoryBtn.addEventListener("click", () => {
-          const item = MEMORY_CARDS[currentMemoryIdx];
-          openStoryFor(item.storyName, getMemoryText(item), item.isGirl);
-        });
-      }
-
       // 10.5 Bộ đếm thả tim kỷ niệm chung (Supabase yearbook_reactions)
       const likedKeys = new Set(JSON.parse(safeStorageGet("luubut12a_liked_keys", "[]") || "[]"));
 
@@ -10016,19 +9299,7 @@
       function renderReactionUI() {
         let totalHearts = 0;
         Object.values(reactionCounts).forEach((v) => { totalHearts += Number(v || 0); });
-        if (tileHeartCount) tileHeartCount.textContent = String(totalHearts);
         if (envStatHearts) envStatHearts.textContent = String(totalHearts);
-
-        document.querySelectorAll(".timeline-heart-btn[data-react]").forEach((btn) => {
-          const key = btn.dataset.react;
-          const cnt = reactionCounts[key] || 0;
-          const liked = likedKeys.has(key);
-          btn.classList.toggle("is-liked", liked);
-          const icon = btn.querySelector(".th-icon");
-          const countEl = btn.querySelector(".th-count");
-          if (icon) icon.textContent = liked ? "♥" : "♡";
-          if (countEl) countEl.textContent = String(cnt);
-        });
 
         renderKeepsakeBtn();
       }
@@ -10081,10 +9352,6 @@
           }
         } catch (_) {}
       }
-
-      document.querySelectorAll(".timeline-heart-btn[data-react]").forEach((btn) => {
-        btn.addEventListener("click", () => triggerReaction(btn.dataset.react, btn));
-      });
 
       // Đồng bộ nút "Lưu giữ trong ký ức" dưới chữ ký cô với Supabase
       if (keepsakeHeartBtn) {
@@ -10449,7 +9716,6 @@
         if (navSigCount) navSigCount.textContent = String(n);
         if (dockSigBadge) dockSigBadge.textContent = String(n);
         if (envStatSigs) envStatSigs.textContent = String(n);
-        if (tileSigCount) tileSigCount.textContent = String(n);
 
         // Cập nhật bảng tiến độ 19/19 thành viên 12A đã ký lưu bút
         if (sigRosterChips) {
@@ -10498,7 +9764,6 @@
         if (!signaturesGridEl) return;
         signaturesGridEl.innerHTML = "";
         updateSigCounters();
-        renderRosterCards();
 
         if (classSignatures.length === 0) {
           const empty = document.createElement("div");
@@ -12179,7 +11444,6 @@
       v2Ready = true;
       syncClassicInkDotForTheme();
       renderRosterCards();
-      renderMemoryBox(0, false);
       renderReactionUI();
       fetchReactions();
       fetchSignatures();
