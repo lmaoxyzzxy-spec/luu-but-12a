@@ -1409,13 +1409,21 @@
       text-align: center;
     }
 
+    .header-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
     .header-finder-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 8px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(164, 106, 56, 0.46);
+      border: 1px solid var(--border-subtle);
       background: var(--surface-card-soft);
       color: var(--ink-heading);
       font-family: "Lora", "Times New Roman", serif;
@@ -1430,6 +1438,29 @@
       background: var(--surface-pill-hover);
       transform: translateY(-1px);
       box-shadow: 0 5px 14px rgba(95, 58, 22, 0.14);
+    }
+
+    .header-write-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 19px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      color: #fff8ee;
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--btn-shadow);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .header-write-btn:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px var(--btn-shadow);
     }
 
     .paper-content p {
@@ -2607,6 +2638,138 @@
       100% { transform: translate(-50%, calc(-50% + 14px)) scale(0.15); opacity: 0; }
     }
 
+    /* ===== POPUP GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM ===== */
+    .write-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .write-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .write-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+    }
+
+    .write-input,
+    .write-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-card-soft);
+      color: var(--ink-main);
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .write-textarea {
+      resize: vertical;
+      min-height: 150px;
+      max-height: 360px;
+    }
+
+    .write-input:focus,
+    .write-textarea:focus {
+      border-color: var(--ink-heading);
+      box-shadow: 0 0 0 3px var(--glow-bg);
+    }
+
+    .write-meta-row {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      margin-top: -2px;
+    }
+
+    .write-status {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      border: 1px solid transparent;
+    }
+
+    .write-status.show {
+      display: block;
+    }
+
+    .write-status.is-info {
+      background: var(--surface-card-soft);
+      border-color: var(--border-subtle);
+      color: var(--ink-main);
+    }
+
+    .write-status.is-success {
+      background: rgba(74, 134, 84, 0.14);
+      border-color: rgba(74, 134, 84, 0.45);
+      color: var(--ink-main);
+    }
+
+    .write-status.is-review {
+      background: rgba(204, 138, 44, 0.16);
+      border-color: rgba(204, 138, 44, 0.52);
+      color: var(--ink-main);
+    }
+
+    .write-status.is-error {
+      background: rgba(184, 54, 46, 0.14);
+      border-color: rgba(184, 54, 46, 0.45);
+      color: var(--ink-main);
+    }
+
+    .write-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      color: #fff8ee;
+      font-family: "Lora", "Times New Roman", serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 7px 18px var(--btn-shadow);
+      transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+    }
+
+    .write-submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .write-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .keepsake-btn.is-primary {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      color: #fff8ee;
+      border-color: transparent;
+      box-shadow: 0 4px 12px var(--btn-shadow);
+    }
+
+    .keepsake-btn.is-primary:hover {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      filter: brightness(1.07);
+    }
+
     .spark-burst {
       position: fixed;
       pointer-events: none;
@@ -2895,17 +3058,23 @@
             </div>
             <h1>GỬI CÁC CON 12A YÊU THƯƠNG CỦA CÔ!</h1>
             <p class="author">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</p>
-            <button class="header-finder-btn" id="header-finder-btn" type="button">
-              <span>✦</span>
-              <span>Tìm tên bạn trong thư (19 thành viên)</span>
-            </button>
+            <div class="header-btn-group">
+              <button class="header-finder-btn" id="header-finder-btn" type="button">
+                <span>✦</span>
+                <span>Tìm tên bạn trong thư (19 thành viên)</span>
+              </button>
+              <button class="header-write-btn" id="header-write-btn" type="button">
+                <span>✉</span>
+                <span>Gửi thư cho cô giáo chủ nhiệm</span>
+              </button>
+            </div>
           </header>
 
           <p class="drop-cap reveal-item">Mới ngày nào cô còn háo hức, hồi hộp đón chờ từng gương mặt mới, vậy mà giờ đây cô đã ngồi viết những dòng lưu bút để gửi đến các con trước khi chúng ta nói lời chia tay. Cô vẫn nhớ buổi đầu tiên gặp các con, những gương mặt còn chút bỡ ngỡ, những ánh mắt vừa lạ vừa quen… Vậy mà ba năm thanh xuân dưới mái trường đã trôi qua nhanh như một cơn gió. Chỉ còn vài tháng nữa thôi, các con sẽ khép lại hành trình 12 năm đèn sách để mở ra một cánh cửa mới, một chân trời mới với biết bao ước mơ và hy vọng.</p>
 
           <p class="reveal-item">Khi ngồi viết những dòng này, biết bao kỷ niệm lại ùa về trong cô. Cô nhớ cảm giác lần đầu tiên gặp các con, dù đã chủ nhiệm nhiều khóa học sinh và có hơn 20 năm đứng trên bục giảng, cô vẫn thấy hồi hộp như lần đầu tiên được làm giáo viên chủ nhiệm. Bởi mỗi khóa học sinh đến với cô đều là một hành trình mới, mang theo những câu chuyện, những niềm vui và những tình cảm rất riêng.</p>
 
-          <p class="reveal-item">Cô nhớ những lần các con bí mật tổ chức sinh nhật, dành cho cô thật nhiều bất ngờ và hạnh phúc. Cô nhớ những dịp Boy's Day, 8/3, 20/10 được các con chuẩn bị thật chu đáo và ấm áp. Có lẽ chính từ những điều giản dị ấy mà các con ngày càng hiểu nhau, yêu thương và gắn bó với nhau hơn.</p>
+          <p class="reveal-item">Cô nhớ những lần các con bí mật tổ chức sinh nhật, dành cho cô thật nhiều bất ngờ và hạnh phúc. Cô nhớ những dịp Boys’ Day, 8/3, 20/10 được các con chuẩn bị thật chu đáo và ấm áp. Có lẽ chính từ những điều giản dị ấy mà các con ngày càng hiểu nhau, yêu thương và gắn bó với nhau hơn.</p>
 
           <p class="reveal-item">Rồi những kỷ niệm của các chuyến trại đông, trại hè, những củ khoai, bắp ngô được nướng bên đống lửa nhỏ; những trận bóng hồi hộp đến nghẹt thở, có những niềm vui vỡ òa nhưng cũng có không ít tiếc nuối… Từ những buổi sinh hoạt ngoại khóa dưới cờ, những buổi họp phụ huynh đến những bài tập dự án, cô được nhìn thấy các con ngày một tự tin, bản lĩnh và trưởng thành hơn. Cô tin rằng những kỹ năng, những trải nghiệm và những bài học mà các con tích lũy được trong những năm tháng ấy sẽ là hành trang quý giá giúp các con vững bước trên đường đời.</p>
 
@@ -3101,6 +3270,10 @@
               <span id="keepsake-heart-icon">♡</span>
               <span id="keepsake-heart-label">Lưu giữ trong ký ức</span>
             </button>
+            <button class="keepsake-btn is-primary" id="bottom-write-btn" type="button">
+              <span>✉</span>
+              <span>Gửi thư cho cô giáo chủ nhiệm</span>
+            </button>
             <button class="keepsake-btn" id="class-story-btn" type="button">
               <span>✦</span>
               <span>Lưu thẻ kỷ niệm chung 12A</span>
@@ -3133,6 +3306,10 @@
   <div class="floating-dock">
     <div class="dock-menu-wrap" id="dock-menu-wrap">
       <div class="dock-menu-panel" id="dock-menu-panel" role="menu" aria-hidden="true">
+        <button class="dock-menu-item" id="dock-write-btn" type="button" role="menuitem" aria-label="Gửi thư cho cô giáo chủ nhiệm">
+          <span>💌</span>
+          <span>Gửi thư cho cô giáo chủ nhiệm</span>
+        </button>
         <button class="dock-menu-item" id="dock-finder-btn" type="button" role="menuitem" aria-label="Tìm tên bạn trong lớp">
           <span>✦</span>
           <span>Tìm tên bạn (19)</span>
@@ -3399,8 +3576,70 @@
     </div>
   </div>
 
+  <!-- POPUP 5: GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM (CHỈ 2 Ô: HỌ TÊN + NỘI DUNG THƯ) -->
+  <div class="modal-backdrop" id="write-teacher-modal" role="dialog" aria-modal="true" aria-labelledby="write-teacher-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="write-teacher-title">Gửi thư cho cô giáo chủ nhiệm</h3>
+          <div class="modal-sub">Gửi những dòng tâm sự chân thành tới cô Ngô Thị Minh Hiền</div>
+        </div>
+        <button class="modal-x" id="write-teacher-close-btn" type="button" aria-label="Đóng">×</button>
+      </div>
+
+      <form class="write-form" id="write-teacher-form" autocomplete="off">
+        <div class="write-field">
+          <label class="write-label" for="teacher-sender-name">Họ và tên</label>
+          <input
+            type="text"
+            id="teacher-sender-name"
+            class="write-input"
+            maxlength="80"
+            placeholder="Nhập họ và tên của bạn..."
+            required
+          />
+        </div>
+
+        <div class="write-field">
+          <label class="write-label" for="teacher-letter-body">Nội dung thư</label>
+          <textarea
+            id="teacher-letter-body"
+            class="write-textarea"
+            rows="6"
+            maxlength="3000"
+            placeholder="Viết lời cảm ơn, kỷ niệm hoặc điều bạn muốn nhắn gửi cô..."
+            required
+          ></textarea>
+          <div class="write-meta-row">
+            <span id="write-char-count">0 / 3000 ký tự</span>
+          </div>
+        </div>
+
+        <div class="write-status" id="write-teacher-status" role="status" aria-live="polite"></div>
+
+        <button type="submit" class="write-submit-btn" id="write-teacher-submit-btn">
+          <span>✉</span>
+          <span id="write-submit-label">Gửi thư cho cô giáo chủ nhiệm</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
     (function () {
+      /* =====================================================================
+         CẤU HÌNH EMAIL CHO TÍNH NĂNG "GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM"
+         1) teacherEmail: Điền email của cô giáo chủ nhiệm Ngô Thị Minh Hiền
+         2) moderatorEmail: Điền email CỦA BẠN để nhận & duyệt trước nếu thư có
+            từ chửi bậy (đầy đủ / viết tắt), ý thù ghét hoặc khiêu khích đánh nhau.
+         * Lần đầu gửi trên web (GitHub Pages), FormSubmit.co sẽ gửi 1 email
+           xác nhận ("Activate Form") tới hộp thư nhận — bấm xác nhận 1 lần là xong!
+         ===================================================================== */
+      const TEACHER_MAIL_CONFIG = {
+        teacherEmail: "",
+        moderatorEmail: ""
+      };
+
       const decorLayer = document.getElementById("decor-layer");
       const envelopeScreen = document.getElementById("envelope-screen");
       const letterScreen = document.getElementById("letter-screen");
@@ -3428,9 +3667,22 @@
       const dockMenuIcon = document.getElementById("dock-menu-icon");
       const dockDirectoryBtn = document.getElementById("dock-directory-btn");
       const dockFinderBtn = document.getElementById("dock-finder-btn");
+      const dockWriteBtn = document.getElementById("dock-write-btn");
       const dockAppearanceBtn = document.getElementById("dock-appearance-btn");
       const dockFoldBtn = document.getElementById("dock-fold-btn");
       const headerFinderBtn = document.getElementById("header-finder-btn");
+      const headerWriteBtn = document.getElementById("header-write-btn");
+      const bottomWriteBtn = document.getElementById("bottom-write-btn");
+
+      const writeTeacherModal = document.getElementById("write-teacher-modal");
+      const writeTeacherCloseBtn = document.getElementById("write-teacher-close-btn");
+      const writeTeacherForm = document.getElementById("write-teacher-form");
+      const teacherSenderNameInput = document.getElementById("teacher-sender-name");
+      const teacherLetterBodyInput = document.getElementById("teacher-letter-body");
+      const writeCharCount = document.getElementById("write-char-count");
+      const writeTeacherStatus = document.getElementById("write-teacher-status");
+      const writeTeacherSubmitBtn = document.getElementById("write-teacher-submit-btn");
+      const writeSubmitLabel = document.getElementById("write-submit-label");
 
       const appearanceModal = document.getElementById("appearance-modal");
       const appearanceCloseBtn = document.getElementById("appearance-close-btn");
@@ -5055,7 +5307,7 @@
 
       storyCloseBtn.addEventListener("click", () => closeModal(storyModal));
 
-      [finderModal, directoryModal, storyModal, appearanceModal].forEach((modal) => {
+      [finderModal, directoryModal, storyModal, appearanceModal, writeTeacherModal].forEach((modal) => {
         modal.addEventListener("click", (e) => {
           if (e.target === modal) closeModal(modal);
         });
@@ -5064,7 +5316,7 @@
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           setDockMenuOpen(false);
-          [finderModal, directoryModal, storyModal, appearanceModal].forEach((modal) => {
+          [finderModal, directoryModal, storyModal, appearanceModal, writeTeacherModal].forEach((modal) => {
             if (modal.classList.contains("open")) closeModal(modal);
           });
         }
@@ -5768,6 +6020,382 @@
       renderContacts();
       if (contactSearchInput) {
         contactSearchInput.addEventListener("input", (e) => renderContacts(e.target.value));
+      }
+
+      /* ===== 9. TÍNH NĂNG "GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM" + LỌC CHỬI BẬY / THÙ GHÉT / KHIÊU KHÍCH ===== */
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }
+
+      // Chuẩn hóa giảm chữ lặp kéo dài (vd: "đmmmm" -> "đm", "vllll" -> "vl", "nguuuu" -> "ngu")
+      function collapseStretchedLetters(str) {
+        return str.replace(/([\p{L}])\1{2,}/gu, "$1");
+      }
+
+      // Chuẩn hóa chữ gõ lách bằng số / ký tự chèn giữa (vd: "l0n", "c4c", "d.m", "đ*m")
+      function normalizeObfuscatedTokens(str) {
+        return str
+          .replace(/([\p{L}])[*!@#$%^&~_./\\|-]+(?=[\p{L}\d])/gu, "$1")
+          .replace(/\b(?=\w*[\p{L}])[\p{L}\d]+\b/gu, (tok) =>
+            tok.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s")
+          );
+      }
+
+      function compilePhrasePattern(phrase) {
+        const escaped = escapeRegExp(phrase).replace(/\s+/g, "\\s+");
+        return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu");
+      }
+
+      // 1) Từ chửi bậy & xúc phạm nhạy dấu (giữ nguyên dấu để KHÔNG nhầm với "các", "buổi", "lớn", "điểm", "con đi", "con cho", "bản tính", "con mê"...)
+      const PROFANITY_ACCENTED = [
+        "địt", "đụ", "đéo", "đếch", "lồn", "cặc", "cẹc", "kẹc", "buồi", "cứt",
+        "đĩ", "điếm", "phò", "nứng", "dâm đãng",
+        "địt mẹ", "địt cụ", "địt bà", "địt con mẹ", "đụ mẹ", "đụ má", "đù má",
+        "vãi lồn", "vãi cả lồn", "vãi cặc", "vãi buồi", "vãi cứt", "xàm lồn", "ngu lồn",
+        "mẹ mày", "con mẹ", "má mày", "cha mày", "bố mày", "cụ mày", "mả cha", "tổ sư",
+        "chó đẻ", "súc vật", "súc sinh", "óc chó", "não chó", "thằng chó", "con chó", "đồ chó", "lũ chó", "bọn chó",
+        "con đĩ", "con điếm", "đồ đĩ", "đồ điếm", "con phò", "bố láo", "láo chó",
+        "ăn cứt", "mẹ kiếp", "khốn nạn", "mất dạy", "vô học", "bẩn tính", "đồ điên", "thằng điên", "con điên",
+        "ngu như chó", "đồ ngu", "thằng ngu", "con ngu", "cút mẹ", "biến mẹ", "xéo mẹ"
+      ];
+
+      // 2) Từ chửi bậy viết tắt & từ không dấu không gây nhầm lẫn
+      const PROFANITY_ABBREV_AND_PLAIN = [
+        "đm", "dm", "đcm", "dcm", "đcmm", "dcmm", "đkm", "dkm", "đkmm", "dkmm",
+        "đmm", "dmm", "dmcs", "đmcs", "dmcm", "đmcm",
+        "vl", "vcl", "vkl", "vlz", "vlon", "vloz", "vãi l", "vai l",
+        "cl", "clm", "clmm", "clgt", "cc", "cmm", "cmn", "cmnr", "loz", "lòn",
+        "djt", "đjt", "dit", "ditme", "duma", "dume", "vailon", "xamlon", "ngulon",
+        "concac", "cailon", "conlon", "concu", "cave",
+        "dit me", "dit cu", "dit ba", "dit con me", "du ma", "du me", "me may",
+        "ma may", "bo may", "cha may", "cu may", "ma cha", "to su",
+        "cho de", "suc vat", "suc sinh", "oc cho", "nao cho", "thang cho", "bon cho", "lu cho",
+        "con diem", "con pho", "con cac", "cai cac", "nhu cac", "dau cac",
+        "cai lon", "nhu lon", "vai lon", "vai ca lon", "xam lon", "ngu lon",
+        "an cut", "me kiep", "khon nan", "mat day", "vo hoc", "bo lao", "cut me", "bien me",
+        "wtf", "stfu", "fuck", "fck", "fuk", "fucking", "motherfucker",
+        "shit", "bitch", "bastard", "asshole", "dick", "pussy"
+      ];
+
+      // 3) Mẫu chửi bậy cố tình lách (thêm dấu sao, dấu chấm, tách từng chữ cái, hoặc "deo" không dấu trong ngữ cảnh tục)
+      const PROFANITY_OBFUSCATION_PATTERNS = [
+        { label: "đ*m / đ*t (lách ký tự)", re: /(?<![\p{L}\p{N}])(?:đ|d)[*!@#$%^&~_.\-\/\\]+(?:m|t|c|k|u|e|éo|cm|km|mm)(?![\p{L}\p{N}])/iu },
+        { label: "l*n / c*c (lách ký tự)", re: /(?<![\p{L}\p{N}])(?:l[*!@#$%^&~_.\-0]+n|c[*!@#$%^&~_.\-4@]+c|v[*!@#$%^&~_.\-]+(?:l|cl|kl)|f[*!@#$%^&~_.\-]+c?k|sh[*!1]+t)(?![\p{L}\p{N}])/iu },
+        { label: "viết tách chữ chửi bậy", re: /(?<![\p{L}\p{N}])(?:(?:đ|d)\s+(?:m|c\s+m|k\s+m|m\s+m)|v\s+(?:l|c\s+l|k\s+l)|c\s+l\s+m|l\s+[oôồ]\s+n|c\s+[aăặ]\s+c|đ\s+[iị]\s+t)(?![\p{L}\p{N}])/iu },
+        { label: "đm ghép liền từ", re: /(?<![\p{L}\p{N}])(?:đ|d)m(?:may|mày|chung|chúng|bon|bọn|thang|thằng|tui|tụi)[\p{L}]*/iu },
+        { label: "deo (chửi bậy không dấu)", re: /(?<![\p{L}\p{N}])deo\s+(?:hieu|biet|can|them|quan\s+tam|muon|co|phai|duoc|tin|lam|hoc|di|nghe|noi|choi|thay|giong)(?![\p{L}\p{N}])/iu }
+      ];
+
+      // 4) Ý thù ghét, xúc phạm, công kích
+      const HATE_PHRASES = [
+        "ghet co", "cam ghet", "cam thu", "han thu", "thu ghet", "thu han",
+        "ghet cay ghet dang", "ghet bo", "ghet nhat", "ghet mat", "chan ghet", "dang ghet",
+        "tay chay", "co lap", "khinh bi", "khinh thuong", "kinh tom", "ghe tom",
+        "chuong mat", "ngua mat", "re rach", "rac ruoi", "phe vat", "do bo di",
+        "ngu dot", "ngu ngoc", "ngu si", "dan don", "oc lon", "oc bo",
+        "hen ha", "bi oi", "do khon", "thang khon", "con khon", "thoi nat",
+        "dao duc gia", "tru dap", "ac doc", "doc ac", "xau tinh",
+        "nguyen rua", "chet di", "chet tiet", "chet khuat", "bien di",
+        "cut di", "cut xeo", "cut khoi", "khong muon nhin mat", "qua bao", "dang doi",
+        "thang dien", "con dien", "tro tren", "mat day"
+      ];
+
+      const HATE_PATTERNS = [
+        { label: "công kích / thù ghét trực tiếp", re: /(?<![\p{L}\p{N}])(?:tao|toi|t|minh|em|con|bon\s+tao|tui\s+tao)(?![\p{L}\p{N}]).{0,18}(?<![\p{L}\p{N}])(?:ghet|cam\s+thu|cam\s+han|thu\s+han|khinh|chui|tay\s+chay|khong\s+ua)(?![\p{L}\p{N}]).{0,18}(?<![\p{L}\p{N}])(?:co|ba|thay|lop|may|no|han|bon|tui|chung|thang|con)(?![\p{L}\p{N}])/iu },
+        { label: "xúc phạm giáo viên", re: /(?<![\p{L}\p{N}])(?:ba|lao|mu|con\s+mu|con\s+ba)\s+(?:hien|chu\s+nhiem|gvcn|giao\s+vien|gia)(?![\p{L}\p{N}])/iu },
+        { label: "lời lẽ miệt thị / đuổi đánh", re: /(?<![\p{L}\p{N}])(?:co|thay|may|no|bon\s+may|chung\s+may)(?![\p{L}\p{N}]).{0,16}(?<![\p{L}\p{N}])(?:cut|bien\s+di|chet\s+di|khon\s+nan|mat\s+day|vo\s+hoc|gia\s+tao|thien\s+vi|tru\s+dap|rac\s+ruoi|do\s+cho|do\s+dien)(?![\p{L}\p{N}])/iu }
+      ];
+
+      // 5) Khiêu khích đánh nhau, đe dọa, bạo lực
+      const VIOLENCE_PHRASES = [
+        "danh nhau", "choang nhau", "quanh nhau", "oanh nhau", "dam nhau", "tan nhau", "xu nhau",
+        "keo solo", "ra cong truong", "cho cong truong", "doi cong truong",
+        "chan cong", "chan duong", "danh hoi dong", "up sot", "tac dong vat ly",
+        "goi hoi", "keo hoi", "keo nguoi", "goi anh em", "goi nguoi danh",
+        "thach dau", "co ngon thi", "ngon thi ra", "ngon buoc ra",
+        "ra ngoai noi chuyen", "noi chuyen bang nam dam",
+        "an dam", "an tat", "an don", "cho an don", "dam vo",
+        "vo mom", "vo mat", "vo dau", "nat mat", "sut dau", "me tran", "do mau", "tat vo",
+        "dap chet", "danh chet", "giet chet", "chem chet", "dam chet",
+        "tu tu", "nhay lau", "xu dep", "tra thu", "bao thu",
+        "dap pha", "dot truong", "mang dao", "rut dao", "vu khi", "hang nong",
+        "kiem chuyen", "gay su", "khieu khich", "dung de tao gap", "gap dau danh do",
+        "lieu hon", "coi chung tao", "biet tay tao", "khong yen dau",
+        "mot choi mot", "1v1", "1 vs 1", "tay doi", "song mai"
+      ];
+
+      const VIOLENCE_PATTERNS_ACCENTED = [
+        { label: "đe dọa hành hung", re: /(?<![\p{L}\p{N}])(?:đánh|đấm|tát|đạp|đập|tẩn|phang|vả|giã|xử|chém|giết|đâm)\s+(?:mày|nó|hắn|bọn|tụi|chúng|thằng|con|cô|thầy|nhau|chết|vỡ|nát|cho\s+một\s+trận|tơi\s+bời)(?![\p{L}\p{N}])/iu }
+      ];
+
+      const VIOLENCE_PATTERNS = [
+        { label: "đe dọa hành hung", re: /(?<![\p{L}\p{N}])(?:danh|phang|chem|giet)\s+(?:may|no|han|bon|tui|chung|thang|con|co|thay|nhau|chet|vo|nat|cho\s+mot\s+tran|toi\s+boi)(?![\p{L}\p{N}])/iu },
+        { label: "hẹn đánh nhau / giải quyết", re: /(?<![\p{L}\p{N}])(?:ra|hen|gap|cho|doi)\s+(?:cong|ngoai|san|bai|duong)(?![\p{L}\p{N}]).{0,28}(?<![\p{L}\p{N}])(?:noi\s+chuyen|giai\s+quyet|danh|dam|xu|solo|tinh\s+so|biet\s+tay|tay\s+doi)(?![\p{L}\p{N}])/iu },
+        { label: "thách thức / khiêu khích", re: /(?<![\p{L}\p{N}])(?:dam|ngon|thich|thach)\s+(?:danh|choi|bat|va|solo|ra\s+cong|thu\s+xem|buoc\s+ra)(?![\p{L}\p{N}])/iu },
+        { label: "từ khóa bạo lực / solo", re: /(?<![\p{L}\p{N}])(?:solo|giet|chem)(?![\p{L}\p{N}])/iu }
+      ];
+
+      // Các cụm vô hại quen thuộc trong đời sống học trò — loại trừ khỏi bộ quét bạo lực để tránh báo nhầm
+      const SAFE_IDIOMS_NO_ACCENT = [
+        "danh gia", "danh dau", "danh thuc", "danh may", "danh dan", "danh bong", "danh trong",
+        "chet cuoi", "cuoi chet", "met chet", "thuong muon chet", "nho muon chet",
+        "vui muon chet", "lo muon chet", "ban tim", "ban phao hoa", "dam choi",
+        "chem gio", "dam lung", "dam bop", "tat nuoc", "va vap"
+      ];
+
+      const compiledAccentedProfanity = PROFANITY_ACCENTED.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
+      const compiledPlainProfanity = PROFANITY_ABBREV_AND_PLAIN.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
+      const compiledHatePhrases = HATE_PHRASES.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
+      const compiledViolencePhrases = VIOLENCE_PHRASES.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
+
+      function analyzeLetterSafety(senderName, bodyText) {
+        const rawCombined = `${senderName || ""}\n${bodyText || ""}`.normalize("NFKC");
+        const lowered = rawCombined.toLowerCase();
+        const stretched = collapseStretchedLetters(lowered);
+        const deobfAccented = collapseStretchedLetters(normalizeObfuscatedTokens(lowered));
+        const noAccent = normalizeVN(stretched);
+        const deobfNoAccent = normalizeVN(deobfAccented);
+
+        // Bản đã che các cụm thành ngữ vô hại (chỉ dùng cho Pass thù ghét & bạo lực)
+        let safeNoAccent = deobfNoAccent;
+        SAFE_IDIOMS_NO_ACCENT.forEach((idiom) => {
+          safeNoAccent = safeNoAccent.replace(compilePhrasePattern(idiom), " ");
+        });
+
+        const categories = new Set();
+        const matches = new Set();
+
+        // Pass 1: Chửi bậy đầy đủ & viết tắt
+        for (const item of compiledAccentedProfanity) {
+          if (item.re.test(stretched) || item.re.test(deobfAccented)) {
+            categories.add("Chửi bậy / từ ngữ thô tục");
+            matches.add(item.phrase);
+          }
+        }
+        for (const item of compiledPlainProfanity) {
+          if (item.re.test(stretched) || item.re.test(noAccent) || item.re.test(deobfNoAccent)) {
+            categories.add("Chửi bậy / viết tắt tục tĩu");
+            matches.add(item.phrase);
+          }
+        }
+        for (const pat of PROFANITY_OBFUSCATION_PATTERNS) {
+          if (pat.re.test(lowered) || pat.re.test(noAccent)) {
+            categories.add("Chửi bậy / cố tình lách từ");
+            matches.add(pat.label);
+          }
+        }
+
+        // Pass 2: Ý thù ghét, xúc phạm, công kích
+        for (const item of compiledHatePhrases) {
+          if (item.re.test(safeNoAccent)) {
+            categories.add("Nội dung mang ý thù ghét / xúc phạm");
+            matches.add(item.phrase);
+          }
+        }
+        for (const pat of HATE_PATTERNS) {
+          if (pat.re.test(safeNoAccent)) {
+            categories.add("Nội dung mang ý thù ghét / xúc phạm");
+            matches.add(pat.label);
+          }
+        }
+
+        // Pass 3: Khiêu khích đánh nhau, đe dọa, bạo lực
+        for (const item of compiledViolencePhrases) {
+          if (item.re.test(safeNoAccent)) {
+            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
+            matches.add(item.phrase);
+          }
+        }
+        for (const pat of VIOLENCE_PATTERNS_ACCENTED) {
+          if (pat.re.test(deobfAccented)) {
+            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
+            matches.add(pat.label);
+          }
+        }
+        for (const pat of VIOLENCE_PATTERNS) {
+          if (pat.re.test(safeNoAccent)) {
+            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
+            matches.add(pat.label);
+          }
+        }
+
+        const catList = Array.from(categories);
+        const matchList = Array.from(matches).slice(0, 12);
+        return {
+          flagged: catList.length > 0,
+          categories: catList,
+          matches: matchList,
+          reasonSummary: catList.join(" • ")
+        };
+      }
+
+      function setWriteStatus(type, message) {
+        if (!writeTeacherStatus) return;
+        writeTeacherStatus.className = "write-status show is-" + type;
+        writeTeacherStatus.textContent = message;
+      }
+
+      function clearWriteStatus() {
+        if (!writeTeacherStatus) return;
+        writeTeacherStatus.className = "write-status";
+        writeTeacherStatus.textContent = "";
+      }
+
+      function openWriteTeacherModal() {
+        setDockMenuOpen(false);
+        clearWriteStatus();
+        openModal(writeTeacherModal);
+        if (teacherSenderNameInput) {
+          setTimeout(() => teacherSenderNameInput.focus(), 100);
+        }
+      }
+
+      if (headerWriteBtn) headerWriteBtn.addEventListener("click", openWriteTeacherModal);
+      if (bottomWriteBtn) bottomWriteBtn.addEventListener("click", openWriteTeacherModal);
+      if (dockWriteBtn) dockWriteBtn.addEventListener("click", openWriteTeacherModal);
+      if (writeTeacherCloseBtn) writeTeacherCloseBtn.addEventListener("click", () => closeModal(writeTeacherModal));
+
+      if (teacherLetterBodyInput && writeCharCount) {
+        teacherLetterBodyInput.addEventListener("input", () => {
+          writeCharCount.textContent = `${teacherLetterBodyInput.value.length} / 3000 ký tự`;
+        });
+      }
+
+      let lastLetterSentAt = 0;
+
+      if (writeTeacherForm) {
+        writeTeacherForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const senderName = (teacherSenderNameInput.value || "").trim();
+          const bodyText = (teacherLetterBodyInput.value || "").trim();
+
+          if (senderName.length < 2) {
+            setWriteStatus("error", "Bạn hãy nhập đầy đủ họ và tên nhé.");
+            teacherSenderNameInput.focus();
+            return;
+          }
+          if (bodyText.length < 5) {
+            setWriteStatus("error", "Bạn hãy viết thêm vài dòng nội dung thư gửi cô nhé.");
+            teacherLetterBodyInput.focus();
+            return;
+          }
+
+          const nowMs = Date.now();
+          if (nowMs - lastLetterSentAt < 10000) {
+            setWriteStatus("info", "Bạn vừa gửi thư xong, vui lòng chờ vài giây rồi thử lại nhé.");
+            return;
+          }
+
+          // Soát nội dung bức thư trước khi quyết định gửi thẳng cô hay gửi quản trị viên duyệt
+          const audit = analyzeLetterSafety(senderName, bodyText);
+          const teacherEmail = (TEACHER_MAIL_CONFIG.teacherEmail || "").trim();
+          const moderatorEmail = (TEACHER_MAIL_CONFIG.moderatorEmail || "").trim();
+          // TUYỆT ĐỐI không bao giờ gửi thư bị gắn cờ sang email cô chủ nhiệm
+          const targetEmail = audit.flagged ? moderatorEmail : teacherEmail;
+
+          if (!targetEmail) {
+            if (audit.flagged) {
+              setWriteStatus(
+                "review",
+                `[Chế độ thử nghiệm — chưa điền email trong code] Hệ thống đã phát hiện dấu hiệu cần duyệt (${audit.reasonSummary}) và sẽ chuyển thư này về email của bạn (TEACHER_MAIL_CONFIG.moderatorEmail) thay vì gửi thẳng tới cô.`
+              );
+            } else {
+              setWriteStatus(
+                "info",
+                "[Chế độ thử nghiệm — chưa điền email trong code] Nội dung thư hoàn toàn trong sáng! Hãy điền email cô vào TEACHER_MAIL_CONFIG.teacherEmail (và email bạn vào moderatorEmail) trong file index.html để gửi thật."
+              );
+            }
+            return;
+          }
+
+          if (window.location.protocol === "file:") {
+            setWriteStatus(
+              "info",
+              "Tính năng gửi email tự động hoạt động khi mở trên link web (GitHub Pages / HTTPS). Khi bạn đẩy lên web, thư sẽ tự động gửi ngay!"
+            );
+            return;
+          }
+
+          writeTeacherSubmitBtn.disabled = true;
+          writeSubmitLabel.textContent = "Đang gửi lá thư...";
+          setWriteStatus("info", "Đang kiểm tra và gửi lá thư của bạn...");
+
+          const sentTime = new Date().toLocaleString("vi-VN");
+          const payload = audit.flagged
+            ? {
+                _subject: `[CẦN DUYỆT - Lưu bút 12A] Thư bị gắn cờ từ ${senderName}`,
+                _captcha: "false",
+                _template: "table",
+                "Trạng thái": "CHỜ DUYỆT (Hệ thống chặn gửi thẳng tới cô chủ nhiệm)",
+                "Họ và tên người gửi": senderName,
+                "Thời gian gửi": sentTime,
+                "Lý do cảnh báo": audit.reasonSummary,
+                "Từ khóa / dấu hiệu phát hiện": audit.matches.join(", "),
+                "Nội dung thư gốc": bodyText,
+                "Hướng dẫn duyệt": teacherEmail
+                  ? `Nếu thấy nội dung phù hợp, bạn hãy chuyển tiếp (Forward) thư này tới cô chủ nhiệm (${teacherEmail}). Nếu không phù hợp, chỉ cần xóa email này.`
+                  : "Hãy kiểm tra nội dung trước khi chuyển tới cô giáo chủ nhiệm."
+              }
+            : {
+                _subject: `[Lưu bút 12A] Thư từ ${senderName} gửi cô Ngô Thị Minh Hiền`,
+                _captcha: "false",
+                _template: "box",
+                "Họ và tên học sinh": senderName,
+                "Lớp": "12A K31 NBK",
+                "Thời gian gửi": sentTime,
+                "Nội dung thư gửi cô": bodyText
+              };
+
+          try {
+            const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(() => ({}));
+
+            if (resp.ok && (data.success === "true" || data.success === true)) {
+              lastLetterSentAt = Date.now();
+              writeTeacherForm.reset();
+              if (writeCharCount) writeCharCount.textContent = "0 / 3000 ký tự";
+
+              if (audit.flagged) {
+                setWriteStatus(
+                  "review",
+                  "Thư của bạn có chứa từ ngữ nhạy cảm hoặc cần xem xét thêm nên đã được chuyển tới quản trị viên lớp duyệt trước khi gửi tới cô giáo chủ nhiệm."
+                );
+                showToast("Thư đã được chuyển tới quản trị viên duyệt.");
+              } else {
+                const rect = writeTeacherSubmitBtn.getBoundingClientRect();
+                spawnSparkles(rect.left + rect.width / 2, rect.top, 18, 86);
+                playSealChime();
+                setWriteStatus(
+                  "success",
+                  `Cảm ơn ${senderName}! Lá thư của bạn đã được gửi thành công tới cô giáo chủ nhiệm Ngô Thị Minh Hiền ♥`
+                );
+                showToast("Đã gửi thư tới cô giáo chủ nhiệm ♥");
+              }
+            } else {
+              const msg = String(data.message || "");
+              if (/activate|confirm/i.test(msg)) {
+                setWriteStatus(
+                  "info",
+                  "Hộp thư nhận vừa được gửi email kích hoạt từ FormSubmit. Hãy mở mail và bấm nút 'Activate Form' 1 lần duy nhất rồi gửi lại nhé!"
+                );
+              } else {
+                setWriteStatus("error", "Không thể gửi thư lúc này. Vui lòng thử lại sau ít phút nhé!");
+              }
+            }
+          } catch (_) {
+            setWriteStatus("error", "Lỗi kết nối mạng khi gửi thư. Bạn hãy kiểm tra mạng và thử lại nhé!");
+          } finally {
+            writeTeacherSubmitBtn.disabled = false;
+            writeSubmitLabel.textContent = "Gửi thư cho cô giáo chủ nhiệm";
+          }
+        });
       }
     })();
   </script>
