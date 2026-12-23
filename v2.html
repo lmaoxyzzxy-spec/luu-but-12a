@@ -4544,10 +4544,58 @@
       background: rgba(18, 12, 8, 0.66);
       border: 1px solid rgba(235, 198, 134, 0.34);
       font-size: 0.72rem;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
       color: #ecd09e;
       font-weight: 600;
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+
+    .trailer-reel-tag.is-part2 {
+      background: rgba(98, 42, 24, 0.78);
+      border-color: rgba(248, 210, 138, 0.68);
+      color: #fff2d6;
+    }
+
+    .trailer-reel-tag.is-part2 .reel-rec-dot {
+      background: #f5c35b;
+      box-shadow: 0 0 10px #f5c35b;
+    }
+
+    .trailer-phase-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 206, 142, 0.45);
+      background: rgba(24, 16, 10, 0.74);
+      color: #f8ebd2;
+      font-family: "Lora", serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .trailer-phase-btn:hover {
+      background: rgba(152, 65, 44, 0.88);
+      border-color: #f6d598;
+      transform: translateY(-1px);
+    }
+
+    .trailer-phase-marker {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 3px;
+      background: #fff4d8;
+      box-shadow: 0 0 8px rgba(255, 224, 148, 0.9);
+      pointer-events: none;
+      z-index: 2;
+      left: 50%;
     }
 
     .reel-rec-dot {
@@ -4743,7 +4791,9 @@
         margin-bottom: 92px;
       }
       .trailer-skip-btn { left: 14px; bottom: 16px; padding: 8px 14px; font-size: 0.8rem; }
-      .trailer-controls-right { right: 14px; bottom: 16px; }
+      .trailer-controls-right { right: 14px; bottom: 16px; gap: 6px; }
+      .trailer-phase-btn { height: 34px; padding: 0 10px; font-size: 0.72rem; }
+      .trailer-ctrl-btn { width: 34px; height: 34px; font-size: 0.84rem; }
       .trailer-date-stamp { right: 20px; bottom: 158px; font-size: 0.72rem; }
       .sig-pad-wrap { height: 196px; }
     }
@@ -4974,10 +5024,13 @@
     </button>
   </nav>
 
-  <!-- TRAILER PHIM CỔ ĐIỂN 16MM KHI MỞ LÁ THƯ (GIỌNG ĐỌC AI CÔ HIỀN + ẢNH LỚP & 19 CHÂN DUNG) -->
+  <!-- TRAILER PHIM CỔ ĐIỂN 16MM: PHẦN I (CHỈ GIỌNG ĐỌC TỰ NHIÊN CÔ HIỀN) + PHẦN II (TỔNG HỢP ẢNH DÌM & ĐỜI THƯỜNG + EM ĐỪNG KHÓC) -->
   <audio id="trailer-voice-audio" preload="auto">
     <source src="trailer-assets/trailer-voice.mp3" type="audio/mpeg" />
   </audio>
+  <div id="yt-part2-host" aria-hidden="true" style="position:fixed;left:-9999px;bottom:0;width:260px;height:150px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;">
+    <div id="yt-part2-player"></div>
+  </div>
   <section class="trailer-overlay" id="trailer-overlay" role="dialog" aria-modal="true" aria-label="Trailer phim cổ điển Lưu bút 12A">
     <div class="film-sprocket left" aria-hidden="true"></div>
     <div class="film-sprocket right" aria-hidden="true"></div>
@@ -5014,16 +5067,16 @@
     </div>
 
     <div class="trailer-top-hud">
-      <div class="trailer-reel-tag">
+      <div class="trailer-reel-tag" id="trailer-reel-tag">
         <span class="reel-rec-dot" aria-hidden="true"></span>
-        <span>KODAK 16MM • LƯU BÚT 12A</span>
+        <span id="trailer-reel-label">KODAK 16MM • PHẦN I: GIỌNG ĐỌC CÔ HIỀN</span>
       </div>
-      <div class="trailer-timecode" id="trailer-timecode">00:00 / 03:35</div>
+      <div class="trailer-timecode" id="trailer-timecode">00:00 / 04:40</div>
     </div>
 
     <button class="trailer-unmute-prompt" id="trailer-unmute-prompt" type="button">
       <span>🔊</span>
-      <span>Chạm để bật giọng đọc cô Hiền</span>
+      <span id="trailer-unmute-label">Chạm để bật âm thanh trailer</span>
     </button>
 
     <div class="trailer-caption-zone">
@@ -5039,11 +5092,13 @@
     </button>
 
     <div class="trailer-controls-right">
+      <button class="trailer-phase-btn" id="trailer-part2-jump-btn" type="button" title="Chuyển nhanh sang Phần II: Tổng hợp ảnh dìm & Em Đừng Khóc">📸 Ảnh dìm ♪</button>
       <button class="trailer-ctrl-btn" id="trailer-pause-btn" type="button" title="Tạm dừng / Phát tiếp" aria-label="Tạm dừng hoặc phát tiếp trailer">⏸</button>
-      <button class="trailer-ctrl-btn" id="trailer-mute-btn" type="button" title="Bật / Tắt giọng đọc" aria-label="Bật hoặc tắt giọng đọc">🔊</button>
+      <button class="trailer-ctrl-btn" id="trailer-mute-btn" type="button" title="Bật / Tắt âm thanh trailer" aria-label="Bật hoặc tắt âm thanh trailer">🔊</button>
     </div>
 
     <div class="trailer-progress-bar" id="trailer-progress-bar" title="Bấm để tua cuộn phim">
+      <div class="trailer-phase-marker" id="trailer-phase-marker" aria-hidden="true"></div>
       <div class="trailer-progress-fill" id="trailer-progress-fill"></div>
     </div>
   </section>
@@ -6233,7 +6288,12 @@
       const trailerNameBadge = document.getElementById("trailer-name-badge");
       const trailerSubtitle = document.getElementById("trailer-subtitle");
       const trailerTimecode = document.getElementById("trailer-timecode");
+      const trailerReelTag = document.getElementById("trailer-reel-tag");
+      const trailerReelLabel = document.getElementById("trailer-reel-label");
       const trailerUnmutePrompt = document.getElementById("trailer-unmute-prompt");
+      const trailerUnmuteLabel = document.getElementById("trailer-unmute-label");
+      const trailerPart2JumpBtn = document.getElementById("trailer-part2-jump-btn");
+      const trailerPhaseMarker = document.getElementById("trailer-phase-marker");
       const trailerSkipBtn = document.getElementById("trailer-skip-btn");
       const trailerPauseBtn = document.getElementById("trailer-pause-btn");
       const trailerMuteBtn = document.getElementById("trailer-mute-btn");
@@ -6241,6 +6301,7 @@
       const trailerProgressFill = document.getElementById("trailer-progress-fill");
       let v2Ready = false;
       let isTrailerPlaying = false;
+      let isTrailerActiveOrOpening = false;
       const reactionCounts = {};
       let classSignatures = [];
       let currentMusicVolume = 0.45;
@@ -7162,6 +7223,7 @@
       }
 
       function startMusic(isAutoAttempt) {
+        if (isTrailerActiveOrOpening || isTrailerPlaying) return;
         if (userManuallyPaused || isMusicPlaying || isMusicStarting) return;
         if (musicMode === "synth" || mp3LoadFailed || bgAudio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
           if (!isAutoAttempt) {
@@ -7183,7 +7245,7 @@
           playPromise
             .then(() => {
               isMusicStarting = false;
-              if (userManuallyPaused) {
+              if (userManuallyPaused || isTrailerActiveOrOpening || isTrailerPlaying) {
                 bgAudio.pause();
                 return;
               }
@@ -7220,7 +7282,9 @@
       }
 
       function unlockAudioOnFirstGesture(e) {
+        if (isTrailerActiveOrOpening || isTrailerPlaying) return;
         if (e && e.target && e.target.closest && e.target.closest("#music-toggle-btn")) return;
+        if (e && e.target && e.target.closest && (e.target.closest("#open-letter-btn") || e.target.closest("#envelope-trigger") || e.target.closest("#trailer-overlay"))) return;
         if (!isMusicPlaying && !userManuallyPaused) {
           startMusic(false);
         }
@@ -7460,8 +7524,15 @@
         velX = 0;
         velY = 0;
 
-        if (!isMusicPlaying && !userManuallyPaused) {
-          startMusic(false);
+        isTrailerActiveOrOpening = true;
+        if (v2Ready && typeof forceSilenceBgMusicForTrailer === "function") {
+          forceSilenceBgMusicForTrailer();
+        } else {
+          if (mp3FadeRaf) { cancelAnimationFrame(mp3FadeRaf); mp3FadeRaf = null; }
+          bgAudio.pause();
+          stopSynthLoop();
+          isMusicPlaying = false;
+          updateMusicUI();
         }
         if (v2Ready && typeof primeTrailerAudio === "function") {
           primeTrailerAudio();
@@ -10300,8 +10371,11 @@
         });
       }
 
-      // 10.7 TRÌNH CHIẾU TRAILER PHIM CỔ ĐIỂN 16MM (ĐỒNG BỘ GIỌNG ĐỌC AI CÔ HIỀN + ẢNH LỚP & 19 CHÂN DUNG)
-      const TRAILER_DATA = {"duration":216.93,"scenes":[{"id":"s01_intro_teacher","start":1.35,"end":5.11,"photo":"trailer-assets/co_hien.jpg","portrait":true,"era":"CUỘN PHIM THANH XUÂN • 12A K31 NBK","badge":"Cô giáo chủ nhiệm: Ngô Thị Minh Hiền","date":"'26 11 17","subtitle":"“Chào các con của cô... cô là cô Hiền đây.”","ken":"zoom-in"},{"id":"s02_three_years","start":5.11,"end":16.77,"photo":"trailer-assets/tapthe_nbk.jpg","portrait":false,"era":"CHƯƠNG I • BA NĂM NHƯ MỘT CƠN GIÓ","badge":"Tập thể 12A • Mái trường NBK","date":"'24 09 05","subtitle":"Ba năm thanh xuân dưới mái trường Nguyễn Bỉnh Khiêm đã trôi qua nhanh như một cơn gió...","ken":"pan-right","altPhotos":[{"src":"trailer-assets/tapthe_room2.jpg","portrait":false},{"src":"trailer-assets/film_park.jpg","portrait":false}]},{"id":"s03_twenty_years","start":16.77,"end":28.37,"photo":"trailer-assets/gvcn_desk.jpg","portrait":false,"era":"KÝ ỨC BỤC GIẢNG","badge":"Hơn 20 năm nghề giáo — Một hành trình rất riêng","date":"'25 09 18","subtitle":"Hơn 20 năm đứng trên bục giảng, nhưng 12A vẫn luôn là một hành trình thật đặc biệt trong cô.","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/lop11_co.jpg","portrait":true},{"src":"trailer-assets/gvcn_red2.jpg","portrait":false}]},{"id":"s04_warm_days","start":28.37,"end":41.75,"photo":"trailer-assets/lop10_class.jpg","portrait":false,"era":"NHỮNG NGÀY BÌNH DỊ","badge":"Sinh nhật bí mật • Boys' Day • 8/3 • 20/10","date":"'25 01 08","subtitle":"Nhớ những lần sinh nhật bí mật, Boys’ Day, 8/3, 20/10 thật chu đáo và ấm áp...","ken":"pan-left","altPhotos":[{"src":"trailer-assets/nhom_board.jpg","portrait":false},{"src":"trailer-assets/nhom_selfie.jpg","portrait":false},{"src":"trailer-assets/dim_class.jpg","portrait":false}]},{"id":"s05_camp","start":41.75,"end":51.17,"photo":"trailer-assets/camp_10.jpg","portrait":false,"era":"TRẠI ĐÔNG & TRẠI HÈ","badge":"Củ khoai, bắp ngô nướng bên đống lửa nhỏ","date":"'25 07 17","subtitle":"Những chuyến trại đông, trại hè, củ khoai bắp ngô nướng bên ánh lửa và những trận bóng nghẹt thở...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/camp_11.jpg","portrait":false},{"src":"trailer-assets/dim_bench.jpg","portrait":false}]},{"id":"s06_film_youth","start":51.17,"end":59.03,"photo":"trailer-assets/film_jump.jpg","portrait":false,"era":"THƯỚC PHIM TUỔI 18","badge":"Những nụ cười không thể phai mờ","date":"'26 11 16","subtitle":"Những khoảnh khắc vô tư, rực rỡ và cả những phút giây lầy lội đời thường...","ken":"pan-right","altPhotos":[{"src":"trailer-assets/film_girls.jpg","portrait":false},{"src":"trailer-assets/nhom_piggy.jpg","portrait":false}]},{"id":"s07_dim_fun","start":59.03,"end":67.96,"photo":"trailer-assets/dim_pot.jpg","portrait":true,"era":"KHOẢNH KHẮC ĐỜI THƯỜNG & ẢNH DÌM","badge":"Tuổi học trò thật hồn nhiên!","date":"'25 08 22","subtitle":"Để sau này nhìn lại những bức ảnh ngộ nghĩnh ấy, cô trò mình sẽ lại mỉm cười thật tươi.","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/dim_cool.jpg","portrait":true},{"src":"trailer-assets/dim_mouth.jpg","portrait":true},{"src":"trailer-assets/dim_hearts.jpg","portrait":true},{"src":"trailer-assets/film_selfie.jpg","portrait":false}]},{"id":"s08_19_faces_intro","start":67.96,"end":79.55,"photo":"trailer-assets/gvcn_5girls.jpg","portrait":false,"era":"CHƯƠNG II • 19 GƯƠNG MẶT THÂN THƯƠNG","badge":"5 Cô gái hiền lành & đáng yêu của 12A","date":"'26 11 17","subtitle":"Cô luôn tự hào khi 12A có 5 cô con gái vừa ngoan, vừa xinh đẹp, vừa đáng mến...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/nhom_hug.jpg","portrait":false},{"src":"trailer-assets/gvcn_red3.jpg","portrait":false}]},{"id":"s09_ngan_ha","start":79.55,"end":81.35,"photo":"trailer-assets/p_ngan_ha.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 01/19","badge":"Ngô Ngân Hà","date":"'26 11 17","subtitle":"Ngô Ngân Hà — Hiền lành, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s10_anh_thu","start":81.35,"end":83.07,"photo":"trailer-assets/p_anh_thu.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 02/19","badge":"Phạm Vũ Anh Thư","date":"'26 11 17","subtitle":"Phạm Vũ Anh Thư — Dễ thương & niềm tự hào của cô","ken":"zoom-out"},{"id":"s11_quynh_chi","start":83.07,"end":84.92,"photo":"trailer-assets/p_quynh_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 03/19","badge":"Đỗ Vũ Quỳnh Chi","date":"'26 11 17","subtitle":"Đỗ Vũ Quỳnh Chi — Xinh đẹp, ngoan hiền & đáng mến","ken":"zoom-in"},{"id":"s12_mai_chi","start":84.92,"end":86.82,"photo":"trailer-assets/p_mai_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 04/19","badge":"Nguyễn Mai Chi","date":"'26 11 17","subtitle":"Nguyễn Mai Chi — Dịu dàng & gắn bó cùng 12A","ken":"zoom-out"},{"id":"s13_phuong_linh","start":86.82,"end":88.9,"photo":"trailer-assets/p_phuong_linh.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 05/19","badge":"Ngô Phương Linh","date":"'26 11 17","subtitle":"Ngô Phương Linh — Xinh đẹp, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s14_quang_hung","start":88.9,"end":95.33,"photo":"trailer-assets/p_quang_hung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 06/19","badge":"Bùi Vũ Quang Hưng • Lớp trưởng","date":"'26 11 17","subtitle":"Quang Hưng — Cậu lớp trưởng trách nhiệm, điềm đạm & MC chuyên nghiệp.","ken":"zoom-in"},{"id":"s15_le_huy","start":95.33,"end":100.04,"photo":"trailer-assets/p_le_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 07/19","badge":"Lê Gia Huy","date":"'26 11 17","subtitle":"Lê Huy — Thông minh, sáng tạo, làm video chuẩn truyền thông trường.","ken":"zoom-out"},{"id":"s16_ngoc_anh","start":100.04,"end":106.44,"photo":"trailer-assets/p_ngoc_anh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 08/19","badge":"Ngọc Anh (Nguyễn Nam Anh)","date":"'26 11 17","subtitle":"Ngọc Anh — Đẹp trai, tình cảm, dễ mến và luôn ấm áp.","ken":"zoom-in"},{"id":"s17_minh_dien","start":106.44,"end":112.21,"photo":"trailer-assets/p_minh_dien.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 09/19","badge":"Phạm Minh Điển","date":"'26 11 17","subtitle":"Minh Điển — Giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn và thích thưởng trà.","ken":"zoom-out"},{"id":"s18_khac_thanh","start":112.21,"end":117.48,"photo":"trailer-assets/p_khac_thanh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 10/19","badge":"Đoàn Khắc Thành","date":"'26 11 17","subtitle":"Khắc Thành — Vô cùng uy tín, trách nhiệm và đáng tin cậy.","ken":"zoom-in"},{"id":"s19_tran_dung","start":117.48,"end":123.67,"photo":"trailer-assets/p_tran_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 11/19","badge":"Trần Trung Dũng","date":"'26 11 17","subtitle":"Trần Dũng — Thông minh, nghịch ngợm & giàu bản lĩnh quyết tâm.","ken":"zoom-out"},{"id":"s20_bui_dung","start":123.67,"end":129.43,"photo":"trailer-assets/p_bui_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 12/19","badge":"Bùi Trung Dũng","date":"'26 11 17","subtitle":"Bùi Dũng — Duyên ngầm, ga lăng & tiến bộ vượt bậc năm lớp 12.","ken":"zoom-in"},{"id":"s21_dang_duy","start":129.43,"end":134.94,"photo":"trailer-assets/p_dang_duy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 13/19","badge":"Phạm Đăng Duy","date":"'26 11 17","subtitle":"Đăng Duy — Thông minh, ham khám phá & bứt phá mạnh mẽ cuối cấp.","ken":"zoom-out"},{"id":"s22_thanh_phong","start":134.94,"end":140.7,"photo":"trailer-assets/p_thanh_phong.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 14/19","badge":"Nguyễn Thanh Phong","date":"'26 11 17","subtitle":"Thanh Phong — Vui vẻ, lạc quan nhất lớp & luôn lan tỏa năng lượng tích cực.","ken":"zoom-in"},{"id":"s23_an_thiem","start":140.7,"end":146.72,"photo":"trailer-assets/p_an_thiem.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 15/19","badge":"Nguyễn An Thiêm","date":"'26 11 17","subtitle":"An Thiêm — Hiền lành, tình cảm, chân thành & ấm áp.","ken":"zoom-out"},{"id":"s24_minh_nhat","start":146.72,"end":152.28,"photo":"trailer-assets/p_minh_nhat.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 16/19","badge":"Lê Minh Nhật","date":"'26 11 17","subtitle":"Minh Nhật — Điềm đạm, chín chắn, lễ phép & trưởng thành từng ngày.","ken":"zoom-in"},{"id":"s25_nguyen_gia_huy","start":152.28,"end":158.07,"photo":"trailer-assets/p_nguyen_gia_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 17/19","badge":"Nguyễn Gia Huy","date":"'26 11 17","subtitle":"Nguyễn Gia Huy — Hiền lành, tử tế & trái tim ấm áp chan hòa.","ken":"zoom-out"},{"id":"s26_ngo_manh","start":158.07,"end":163.72,"photo":"trailer-assets/p_ngo_manh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 18/19","badge":"Ngô Đức Mạnh","date":"'26 11 17","subtitle":"Ngô Mạnh — Ngày càng trưởng thành, ga lăng & lịch thiệp.","ken":"zoom-in"},{"id":"s27_tung_lam","start":163.72,"end":172.75,"photo":"trailer-assets/p_tung_lam.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 19/19","badge":"Trần Hưng Tùng Lâm","date":"'26 11 17","subtitle":"Tùng Lâm — Trùng sinh nhật cô & những kỷ niệm phát đề Hóa không thể quên.","ken":"zoom-out"},{"id":"s28_hard_days","start":172.75,"end":185.38,"photo":"trailer-assets/study_nap1.jpg","portrait":false,"era":"CHƯƠNG III • LỬA THỬ VÀNG, GIAN NAN THỬ SỨC","badge":"Thương các con lắm chứ!","date":"'26 04 12","subtitle":"Có những bữa ăn vội, những giấc ngủ cũng vội... Thương các con lắm chứ!","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/study_nap2.jpg","portrait":false},{"src":"trailer-assets/img_camp_nap.jpg","portrait":true}]},{"id":"s29_proud_promise","start":185.38,"end":201.14,"photo":"trailer-assets/tapthe_12a_room.jpg","portrait":false,"era":"LỜI NHẮN TỪ TRÁI TIM CÔ HIỀN","badge":"19 người con 12A K31 NBK","date":"'26 11 17","subtitle":"“Nếu mai sau trên đường đời các con có cảm thấy áp lực, hãy luôn nhớ cô sẽ luôn tự hào về các con.”","ken":"pan-right","altPhotos":[{"src":"trailer-assets/tapthe_white.jpg","portrait":false},{"src":"trailer-assets/tapthe_fisheye.jpg","portrait":false}]},{"id":"s30_finale","start":201.14,"end":216.94,"photo":"trailer-assets/tapthe_red_nbk.jpg","portrait":false,"era":"THANH XUÂN CHỈ CÓ MỘT LẦN","badge":"Yêu thương các con rất nhiều — Cô Hiền của 12A","date":"'26 05 28","subtitle":"Thanh xuân chỉ có một lần — Cô Hiền yêu thương 19 người con 12A rất nhiều! ♥","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/tapthe_hands.jpg","portrait":false},{"src":"trailer-assets/film_sunset.jpg","portrait":false},{"src":"trailer-assets/gvcn_red1.jpg","portrait":true}]}],"portraits":{"p_ngan_ha":"trailer-assets/p_ngan_ha.jpg","p_anh_thu":"trailer-assets/p_anh_thu.jpg","p_quynh_chi":"trailer-assets/p_quynh_chi.jpg","p_mai_chi":"trailer-assets/p_mai_chi.jpg","p_phuong_linh":"trailer-assets/p_phuong_linh.jpg","p_quang_hung":"trailer-assets/p_quang_hung.jpg","p_le_huy":"trailer-assets/p_le_huy.jpg","p_ngoc_anh":"trailer-assets/p_ngoc_anh.jpg","p_minh_dien":"trailer-assets/p_minh_dien.jpg","p_khac_thanh":"trailer-assets/p_khac_thanh.jpg","p_tran_dung":"trailer-assets/p_tran_dung.jpg","p_bui_dung":"trailer-assets/p_bui_dung.jpg","p_dang_duy":"trailer-assets/p_dang_duy.jpg","p_thanh_phong":"trailer-assets/p_thanh_phong.jpg","p_an_thiem":"trailer-assets/p_an_thiem.jpg","p_minh_nhat":"trailer-assets/p_minh_nhat.jpg","p_nguyen_gia_huy":"trailer-assets/p_nguyen_gia_huy.jpg","p_ngo_manh":"trailer-assets/p_ngo_manh.jpg","p_tung_lam":"trailer-assets/p_tung_lam.jpg"}};
+      // 10.7 TRÌNH CHIẾU TRAILER 2 PHẦN:
+      //   • PHẦN I (0 .. part1Duration): CHỈ GIỌNG ĐỌC AI TỰ NHIÊN CÔ HIỀN (KHÔNG NHẠC NỀN!)
+      //   • PHẦN II (part2Start .. duration): TỔNG HỢP TẤT CẢ 25 ẢNH DÌM & ĐỜI THƯỜNG + "EM ĐỪNG KHÓC" (CHILLIES)
+      //   • TẮT HOÀN TOÀN NHẠC NỀN SẴN CÓ (nhac.mp3) TRONG SUỐT THỜI GIAN CHIẾU TRAILER!
+      const TRAILER_DATA = {"part1Duration":159.13,"part2Start":159.28,"duration":316.68,"part2Song":{"title":"Em Đừng Khóc — Chillies","youtubeIds":["_td5hTns2p0","zZWICdCVKXo"],"localFallback":"trailer-assets/em-dung-khoc.mp3"},"scenes":[{"id":"s01_intro_teacher","phase":1,"start":1.35,"end":12.92,"photo":"trailer-assets/co_hien.jpg","portrait":true,"era":"PHẦN I • CUỘN PHIM THANH XUÂN 12A K31 NBK","badge":"Cô giáo chủ nhiệm: Ngô Thị Minh Hiền","date":"'26 11 17","subtitle":"“Chào các con của cô, cô là cô Hiền đây... Nếu mai sau trên đường đời các con có cảm thấy áp lực, hãy luôn nhớ cô sẽ luôn tự hào về các con.”","ken":"zoom-in"},{"id":"s02_three_years","phase":1,"start":12.92,"end":22.39,"photo":"trailer-assets/tapthe_nbk.jpg","portrait":false,"era":"BA NĂM NHƯ MỘT CƠN GIÓ","badge":"Tập thể 12A • Mái trường Nguyễn Bỉnh Khiêm","date":"'24 09 05","subtitle":"Ba năm thanh xuân dưới mái trường Nguyễn Bỉnh Khiêm đã trôi qua nhanh như một cơn gió...","ken":"pan-right","altPhotos":[{"src":"trailer-assets/tapthe_room2.jpg","portrait":false},{"src":"trailer-assets/film_park.jpg","portrait":false}]},{"id":"s03_twenty_years","phase":1,"start":22.39,"end":31.04,"photo":"trailer-assets/gvcn_desk.jpg","portrait":false,"era":"KÝ ỨC BỤC GIẢNG","badge":"Hơn 20 năm nghề giáo — Một hành trình rất riêng","date":"'25 09 18","subtitle":"Hơn 20 năm đứng trên bục giảng, nhưng 12A vẫn luôn là một hành trình thật đặc biệt trong cô.","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/lop11_co.jpg","portrait":true},{"src":"trailer-assets/gvcn_red2.jpg","portrait":false}]},{"id":"s04_warm_days","phase":1,"start":31.04,"end":40.85,"photo":"trailer-assets/lop10_class.jpg","portrait":false,"era":"NHỮNG NGÀY BÌNH DỊ","badge":"Sinh nhật bí mật • Boys' Day • 8/3 • 20/10","date":"'25 01 08","subtitle":"Nhớ những lần sinh nhật bí mật, Boys’ Day, 8/3, 20/10 thật chu đáo và ấm áp...","ken":"pan-left","altPhotos":[{"src":"trailer-assets/nhom_board.jpg","portrait":false},{"src":"trailer-assets/nhom_selfie.jpg","portrait":false}]},{"id":"s05_camp","phase":1,"start":40.85,"end":48.19,"photo":"trailer-assets/camp_10.jpg","portrait":false,"era":"TRẠI ĐÔNG & TRẠI HÈ","badge":"Củ khoai, bắp ngô nướng bên đống lửa nhỏ","date":"'25 07 17","subtitle":"Những chuyến trại đông, trại hè, củ khoai bắp ngô nướng bên ánh lửa và những trận bóng nghẹt thở...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/camp_11.jpg","portrait":false},{"src":"trailer-assets/film_jump.jpg","portrait":false},{"src":"trailer-assets/film_girls.jpg","portrait":false}]},{"id":"s06_19_faces_intro","phase":1,"start":48.19,"end":60.35,"photo":"trailer-assets/gvcn_5girls.jpg","portrait":false,"era":"19 GƯƠNG MẶT THÂN THƯƠNG 12A","badge":"5 Cô gái hiền lành & đáng yêu của 12A","date":"'26 11 17","subtitle":"Mười chín gương mặt, mười chín cá tính riêng — cô luôn tự hào khi 12A có 5 cô con gái vừa ngoan, vừa đáng mến...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/nhom_hug.jpg","portrait":false},{"src":"trailer-assets/gvcn_red3.jpg","portrait":false}]},{"id":"s07_ngan_ha","phase":1,"start":60.35,"end":64.5,"photo":"trailer-assets/p_ngan_ha.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 01/19","badge":"Ngô Ngân Hà","date":"'26 11 17","subtitle":"Ngô Ngân Hà — Hiền lành, dịu dàng, ngoan ngoãn & đáng yêu.","ken":"zoom-in"},{"id":"s08_anh_thu","phase":1,"start":64.5,"end":68.52,"photo":"trailer-assets/p_anh_thu.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 02/19","badge":"Phạm Vũ Anh Thư","date":"'26 11 17","subtitle":"Phạm Vũ Anh Thư — Dễ thương, đáng yêu & niềm tự hào của cô.","ken":"zoom-out"},{"id":"s09_quynh_chi","phase":1,"start":68.52,"end":71.8,"photo":"trailer-assets/p_quynh_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 03/19","badge":"Đỗ Vũ Quỳnh Chi","date":"'26 11 17","subtitle":"Đỗ Vũ Quỳnh Chi — Xinh đẹp, ngoan hiền & đáng mến.","ken":"zoom-in"},{"id":"s10_mai_chi","phase":1,"start":71.8,"end":75.25,"photo":"trailer-assets/p_mai_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 04/19","badge":"Nguyễn Mai Chi","date":"'26 11 17","subtitle":"Nguyễn Mai Chi — Dịu dàng, thân thương & gắn bó cùng 12A.","ken":"zoom-out"},{"id":"s11_phuong_linh","phase":1,"start":75.25,"end":79.33,"photo":"trailer-assets/p_phuong_linh.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 05/19","badge":"Ngô Phương Linh","date":"'26 11 17","subtitle":"Ngô Phương Linh — Xinh đẹp, ngoan ngoãn & đáng yêu.","ken":"zoom-in"},{"id":"s12_quang_hung","phase":1,"start":79.33,"end":87.55,"photo":"trailer-assets/p_quang_hung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 06/19","badge":"Bùi Vũ Quang Hưng • Lớp trưởng","date":"'26 11 17","subtitle":"Quang Hưng — Cậu lớp trưởng trách nhiệm, điềm đạm & MC chuyên nghiệp.","ken":"zoom-in"},{"id":"s13_le_huy","phase":1,"start":87.55,"end":92.32,"photo":"trailer-assets/p_le_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 07/19","badge":"Lê Gia Huy","date":"'26 11 17","subtitle":"Lê Huy — Thông minh, sáng tạo, làm video chuẩn truyền thông trường.","ken":"zoom-out"},{"id":"s14_ngoc_anh","phase":1,"start":92.32,"end":97.94,"photo":"trailer-assets/p_ngoc_anh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 08/19","badge":"Ngọc Anh (Nguyễn Nam Anh)","date":"'26 11 17","subtitle":"Ngọc Anh — Đẹp trai, tình cảm, dễ mến và luôn ấm áp.","ken":"zoom-in"},{"id":"s15_minh_dien","phase":1,"start":97.94,"end":104.51,"photo":"trailer-assets/p_minh_dien.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 09/19","badge":"Phạm Minh Điển","date":"'26 11 17","subtitle":"Minh Điển — Giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn và thích thưởng trà.","ken":"zoom-out"},{"id":"s16_khac_thanh","phase":1,"start":104.51,"end":110.08,"photo":"trailer-assets/p_khac_thanh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 10/19","badge":"Đoàn Khắc Thành","date":"'26 11 17","subtitle":"Khắc Thành — Vô cùng uy tín, trách nhiệm và đáng tin cậy.","ken":"zoom-in"},{"id":"s17_tran_dung","phase":1,"start":110.08,"end":115.36,"photo":"trailer-assets/p_tran_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 11/19","badge":"Trần Trung Dũng","date":"'26 11 17","subtitle":"Trần Dũng — Thông minh, nghịch ngợm & giàu bản lĩnh quyết tâm.","ken":"zoom-out"},{"id":"s18_bui_dung","phase":1,"start":115.36,"end":120.96,"photo":"trailer-assets/p_bui_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 12/19","badge":"Bùi Trung Dũng","date":"'26 11 17","subtitle":"Bùi Dũng — Duyên ngầm, ga lăng & tiến bộ vượt bậc năm lớp 12.","ken":"zoom-in"},{"id":"s19_dang_duy","phase":1,"start":120.96,"end":126.87,"photo":"trailer-assets/p_dang_duy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 13/19","badge":"Phạm Đăng Duy","date":"'26 11 17","subtitle":"Đăng Duy — Thông minh, ham khám phá & bứt phá mạnh mẽ cuối cấp.","ken":"zoom-out"},{"id":"s20_thanh_phong","phase":1,"start":126.87,"end":132.51,"photo":"trailer-assets/p_thanh_phong.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 14/19","badge":"Nguyễn Thanh Phong","date":"'26 11 17","subtitle":"Thanh Phong — Vui vẻ, lạc quan nhất lớp & luôn lan tỏa năng lượng tích cực.","ken":"zoom-in"},{"id":"s21_an_thiem","phase":1,"start":132.51,"end":137.16,"photo":"trailer-assets/p_an_thiem.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 15/19","badge":"Nguyễn An Thiêm","date":"'26 11 17","subtitle":"An Thiêm — Hiền lành, tình cảm, chân thành & ấm áp.","ken":"zoom-out"},{"id":"s22_minh_nhat","phase":1,"start":137.16,"end":141.59,"photo":"trailer-assets/p_minh_nhat.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 16/19","badge":"Lê Minh Nhật","date":"'26 11 17","subtitle":"Minh Nhật — Điềm đạm, chín chắn, lễ phép & trưởng thành từng ngày.","ken":"zoom-in"},{"id":"s23_nguyen_gia_huy","phase":1,"start":141.59,"end":146.37,"photo":"trailer-assets/p_nguyen_gia_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 17/19","badge":"Nguyễn Gia Huy","date":"'26 11 17","subtitle":"Nguyễn Gia Huy — Hiền lành, tử tế & trái tim ấm áp chan hòa.","ken":"zoom-out"},{"id":"s24_ngo_manh","phase":1,"start":146.37,"end":151.04,"photo":"trailer-assets/p_ngo_manh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 18/19","badge":"Ngô Đức Mạnh","date":"'26 11 17","subtitle":"Ngô Mạnh — Ngày càng trưởng thành, ga lăng & lịch thiệp.","ken":"zoom-in"},{"id":"s25_tung_lam","phase":1,"start":151.04,"end":159.12,"photo":"trailer-assets/p_tung_lam.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 19/19","badge":"Trần Hưng Tùng Lâm","date":"'26 11 17","subtitle":"Tùng Lâm — Trùng sinh nhật cô & những kỷ niệm phát đề Hóa không thể quên.","ken":"zoom-out"},{"id":"p2_d01_dim","phase":2,"start":159.28,"end":162.18,"photo":"trailer-assets/d01_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (1/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Ảnh dìm huyền thoại — trái tim hồng phơi phới!","ken":"zoom-in"},{"id":"p2_d02_dim","phase":2,"start":162.18,"end":165.08,"photo":"trailer-assets/d02_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (2/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Khoảnh khắc thả hồn theo mây gió...","ken":"zoom-out"},{"id":"p2_c01_pool","phase":2,"start":165.08,"end":167.98,"photo":"trailer-assets/c01_pool.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 07 18","subtitle":"Kỷ niệm đi chơi mát rượi cùng hội bạn 12A","ken":"pan-right"},{"id":"p2_c02_photobooth","phase":2,"start":167.98,"end":170.88,"photo":"trailer-assets/c02_photobooth.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'26 02 14","subtitle":"Bốn khung hình photobooth lầy lội chẳng ai nhường ai","ken":"pan-left"},{"id":"p2_d03_dim","phase":2,"start":170.88,"end":173.78,"photo":"trailer-assets/d03_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (3/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Nụ cười tự tin không góc chết của 12A","ken":"zoom-in"},{"id":"p2_d04_dim","phase":2,"start":173.78,"end":176.68,"photo":"trailer-assets/d04_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (4/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Phỏng vấn nóng ngay tại bàn học!","ken":"zoom-out"},{"id":"p2_c03_ultraman","phase":2,"start":176.68,"end":179.58,"photo":"trailer-assets/c03_ultraman.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'26 05 13","subtitle":"Siêu nhân điện quang phiên bản 12A K31","ken":"pan-right"},{"id":"p2_c04_class_trio","phase":2,"start":179.58,"end":182.48,"photo":"trailer-assets/c04_class_trio.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'26 07 21","subtitle":"Góc lớp thân quen mỗi giờ ra chơi","ken":"pan-left"},{"id":"p2_d05_dim","phase":2,"start":182.48,"end":185.38,"photo":"trailer-assets/d05_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (5/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Đưa mic lên là có ngay phát ngôn bất hủ","ken":"zoom-in"},{"id":"p2_d06_dim","phase":2,"start":185.38,"end":188.28,"photo":"trailer-assets/d06_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (6/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Ánh mắt đầy suy tư giữa tiết học","ken":"zoom-out"},{"id":"p2_c05_hangout","phase":2,"start":188.28,"end":191.18,"photo":"trailer-assets/c05_hangout.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 08 16","subtitle":"Tối quây quần cười nói thâu đêm cùng nhau","ken":"pan-right"},{"id":"p2_c06_film_night","phase":2,"start":191.18,"end":194.08,"photo":"trailer-assets/c06_film_night.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 08 16","subtitle":"Khoảnh khắc ánh phim dịu dàng tuổi 18","ken":"pan-left"},{"id":"p2_d07_dim","phase":2,"start":194.08,"end":196.98,"photo":"trailer-assets/d07_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (7/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Khoảnh khắc bị chụp lén bất ngờ 100%","ken":"zoom-in"},{"id":"p2_d08_dim","phase":2,"start":196.98,"end":199.88,"photo":"trailer-assets/d08_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (8/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Dáng đứng oai phong áo thể dục NBK","ken":"zoom-out"},{"id":"p2_c07_costume","phase":2,"start":199.88,"end":202.78,"photo":"trailer-assets/c07_costume.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'24 12 28","subtitle":"Hậu trường văn nghệ lớp 12A cười muốn xỉu","ken":"pan-right"},{"id":"p2_c08_study","phase":2,"start":202.78,"end":205.68,"photo":"trailer-assets/c08_study.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 10 12","subtitle":"Những giờ chụm đầu giải bài cùng nhau","ken":"pan-left"},{"id":"p2_d09_dim","phase":2,"start":205.68,"end":208.58,"photo":"trailer-assets/d09_dim.jpg","portrait":false,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (9/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Cả hội ngồi dãy bàn cuối giải lao cực chill","ken":"zoom-in"},{"id":"p2_d10_dim","phase":2,"start":208.58,"end":211.48,"photo":"trailer-assets/d10_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (10/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Lên bảng thuyết trình với thần thái ngôi sao","ken":"zoom-out"},{"id":"p2_c09_huddle","phase":2,"start":211.48,"end":214.38,"photo":"trailer-assets/c09_huddle.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 09 20","subtitle":"Góc máy chụm đầu 4 góc không bao giờ cũ","ken":"pan-right"},{"id":"p2_c10_jerseys","phase":2,"start":214.38,"end":217.28,"photo":"trailer-assets/c10_jerseys.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'26 03 26","subtitle":"Đồng phục áo tím sân cỏ 12A — chất lừ!","ken":"pan-left"},{"id":"p2_d11_dim","phase":2,"start":217.28,"end":220.18,"photo":"trailer-assets/d11_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (11/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Một like uy tín cho tập thể 12A!","ken":"zoom-in"},{"id":"p2_d12_dim","phase":2,"start":220.18,"end":223.08,"photo":"trailer-assets/d12_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (12/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Locket bắt trọn từng giây phút khó đỡ nhất","ken":"zoom-out"},{"id":"p2_c11_headband","phase":2,"start":223.08,"end":225.98,"photo":"trailer-assets/c11_headband.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 10","subtitle":"Thần thái kính râm giữa lớp học 10A","ken":"pan-right"},{"id":"p2_c12_highpose","phase":2,"start":225.98,"end":228.88,"photo":"trailer-assets/c12_highpose.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 11","subtitle":"Góc chụp 0.5x huyền thoại của tuổi học trò","ken":"pan-left"},{"id":"p2_d13_dim","phase":2,"start":228.88,"end":231.78,"photo":"trailer-assets/d13_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (13/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Kính râm + một like: ngầu nhất phòng học","ken":"zoom-in"},{"id":"p2_d14_dim","phase":2,"start":231.78,"end":234.68,"photo":"trailer-assets/d14_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (14/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Giơ ngón tay số 1 — 12A mãi đỉnh!","ken":"zoom-out"},{"id":"p2_c13_cohien_smile","phase":2,"start":234.68,"end":237.58,"photo":"trailer-assets/c13_cohien_smile.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 15","subtitle":"Nụ cười rạng rỡ của cô Hiền ngày đi trại","ken":"pan-right"},{"id":"p2_c14_trip_girl","phase":2,"start":237.58,"end":240.48,"photo":"trailer-assets/c14_trip_girl.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 15","subtitle":"Chuyến đi dã ngoại đầy tiếng cười lớp 10A","ken":"pan-left"},{"id":"p2_d15_dim","phase":2,"start":240.48,"end":243.38,"photo":"trailer-assets/d15_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (15/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Góc nghiêng trầm tư trong bộ đồng phục trắng","ken":"zoom-in"},{"id":"p2_d16_dim","phase":2,"start":243.38,"end":246.28,"photo":"trailer-assets/d16_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (16/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Chăm chú màn hình mà quên mất ống kính phía sau","ken":"zoom-out"},{"id":"p2_c15_filter","phase":2,"start":246.28,"end":249.18,"photo":"trailer-assets/c15_filter.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 21","subtitle":"Khoảnh khắc bắt trọn filter khó đỡ nhất lớp","ken":"pan-right"},{"id":"p2_c16_wideeye","phase":2,"start":249.18,"end":252.08,"photo":"trailer-assets/c16_wideeye.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 01 08","subtitle":"Mắt chữ A mồm chữ O phiên bản 12A","ken":"pan-left"},{"id":"p2_d17_dim","phase":2,"start":252.08,"end":254.98,"photo":"trailer-assets/d17_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (17/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Áo trắng chỉnh tề chụp ké bên hành lang","ken":"zoom-in"},{"id":"p2_d18_dim","phase":2,"start":254.98,"end":257.88,"photo":"trailer-assets/d18_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (18/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Phòng Tin học — nơi bao kỷ niệm cười ra nước mắt","ken":"zoom-out"},{"id":"p2_c17_desknap","phase":2,"start":257.88,"end":260.78,"photo":"trailer-assets/c17_desknap.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 07 24","subtitle":"Giấc ngủ trưa vội vàng trên bàn học thân thương","ken":"pan-right"},{"id":"p2_c18_twins","phase":2,"start":260.78,"end":263.68,"photo":"trailer-assets/c18_twins.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 07 31","subtitle":"Cặp bài trùng chung một khung hình ngược","ken":"pan-left"},{"id":"p2_d19_dim","phase":2,"start":263.68,"end":266.58,"photo":"trailer-assets/d19_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (19/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Sân khấu bục giảng 12A lúc nào cũng náo nhiệt","ken":"zoom-in"},{"id":"p2_d20_dim","phase":2,"start":266.58,"end":269.48,"photo":"trailer-assets/d20_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (20/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Khoảnh khắc tập trung cao độ giữa giờ thực hành","ken":"zoom-out"},{"id":"p2_c19_draw","phase":2,"start":269.48,"end":272.38,"photo":"trailer-assets/c19_draw.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 08 12","subtitle":"Giờ học vui rộn ràng tiếng cười lớp 11A","ken":"pan-right"},{"id":"p2_c20_deskgroup","phase":2,"start":272.38,"end":275.28,"photo":"trailer-assets/c20_deskgroup.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 09 08","subtitle":"Xúm xít quanh bàn giáo viên thảo luận sôi nổi","ken":"pan-left"},{"id":"p2_d21_dim","phase":2,"start":275.28,"end":278.18,"photo":"trailer-assets/d21_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (21/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Khoe thành quả cực kỳ tâm đắc với cả lớp","ken":"zoom-in"},{"id":"p2_d22_dim","phase":2,"start":278.18,"end":281.08,"photo":"trailer-assets/d22_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (22/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Góc chụp nghiêm túc nhất trong album ảnh dìm","ken":"zoom-out"},{"id":"p2_c21_hairtie","phase":2,"start":281.08,"end":283.98,"photo":"trailer-assets/c21_hairtie.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 09 11","subtitle":"Tạo kiểu tóc búi chỏm độc quyền lớp 11A","ken":"pan-right"},{"id":"p2_c22_thermos","phase":2,"start":283.98,"end":286.88,"photo":"trailer-assets/c22_thermos.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 09 26","subtitle":"Bình trà nóng chuẩn phong cách ông cụ non","ken":"pan-left"},{"id":"p2_d23_dim","phase":2,"start":286.88,"end":289.78,"photo":"trailer-assets/d23_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (23/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Đang kể chuyện tâm đắc thì bị bạn chụp lén","ken":"zoom-in"},{"id":"p2_d24_dim","phase":2,"start":289.78,"end":292.68,"photo":"trailer-assets/d24_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (24/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Ánh nhìn xa xăm chờ tiếng trống tan trường","ken":"zoom-out"},{"id":"p2_c23_duolaugh","phase":2,"start":292.68,"end":295.58,"photo":"trailer-assets/c23_duolaugh.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 10 02","subtitle":"Những nụ cười vô tư nhất tuổi 17","ken":"pan-right"},{"id":"p2_c24_pothead","phase":2,"start":295.58,"end":298.48,"photo":"trailer-assets/c24_pothead.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 05 14","subtitle":"Đội nồi làm mũ bảo hiểm — đặc sản ảnh dìm 12A","ken":"pan-left"},{"id":"p2_d25_dim","phase":2,"start":298.48,"end":301.38,"photo":"trailer-assets/d25_dim.jpg","portrait":true,"era":"PHẦN II • TỔNG HỢP ẢNH DÌM 12A (25/25)","badge":"Khoảnh khắc lầy lội & ảnh dìm 12A","date":"'25 10 20","subtitle":"Chốt hạ kho ảnh dìm 12A — đáng yêu hết nấc! ♥","ken":"zoom-in"},{"id":"p2_c25_football","phase":2,"start":301.38,"end":304.28,"photo":"trailer-assets/c25_football.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 11 08","subtitle":"Những pha bóng hết mình trên sân cỏ NBK","ken":"zoom-out"},{"id":"p2_c26_popsicle","phase":2,"start":304.28,"end":307.18,"photo":"trailer-assets/c26_popsicle.jpg","portrait":true,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'25 06 18","subtitle":"Que kem mát lạnh giữa mùa hè nắng cháy","ken":"pan-right"},{"id":"p2_c28_tapthe_red","phase":2,"start":307.18,"end":310.08,"photo":"trailer-assets/tapthe_red_nbk.jpg","portrait":false,"era":"PHẦN II • MÃI LÀ MỘT GIA ĐÌNH 12A","badge":"19 người con 12A K31 NBK","date":"'26 11 17","subtitle":"Cảm ơn vì đã cùng nhau viết nên 3 năm thanh xuân rực rỡ nhất!","ken":"pan-left"},{"id":"p2_c27_sunset_film","phase":2,"start":310.08,"end":314.28,"photo":"trailer-assets/c27_sunset_film.jpg","portrait":false,"era":"PHẦN II • KHOẢNH KHẮC ĐỜI THƯỜNG 12A","badge":"Thanh xuân hồn nhiên dưới mái trường NBK","date":"'26 05 28","subtitle":"Hoàng hôn tuổi 18 — giữ mãi nụ cười 12A trong tim ♥","ken":"zoom-in"}],"portraits":{"p_ngan_ha":"trailer-assets/p_ngan_ha.jpg","p_anh_thu":"trailer-assets/p_anh_thu.jpg","p_quynh_chi":"trailer-assets/p_quynh_chi.jpg","p_mai_chi":"trailer-assets/p_mai_chi.jpg","p_phuong_linh":"trailer-assets/p_phuong_linh.jpg","p_quang_hung":"trailer-assets/p_quang_hung.jpg","p_le_huy":"trailer-assets/p_le_huy.jpg","p_ngoc_anh":"trailer-assets/p_ngoc_anh.jpg","p_minh_dien":"trailer-assets/p_minh_dien.jpg","p_khac_thanh":"trailer-assets/p_khac_thanh.jpg","p_tran_dung":"trailer-assets/p_tran_dung.jpg","p_bui_dung":"trailer-assets/p_bui_dung.jpg","p_dang_duy":"trailer-assets/p_dang_duy.jpg","p_thanh_phong":"trailer-assets/p_thanh_phong.jpg","p_an_thiem":"trailer-assets/p_an_thiem.jpg","p_minh_nhat":"trailer-assets/p_minh_nhat.jpg","p_nguyen_gia_huy":"trailer-assets/p_nguyen_gia_huy.jpg","p_ngo_manh":"trailer-assets/p_ngo_manh.jpg","p_tung_lam":"trailer-assets/p_tung_lam.jpg"}};
       const preloadedTrailerUrls = new Set();
       let trailerOnDone = null;
       let trailerRafId = null;
@@ -10310,11 +10384,207 @@
       let trailerMuted = false;
       let trailerActiveSlot = "a";
       let trailerCurrentKey = "";
-      let trailerFallbackStartMs = 0;
-      let trailerFallbackElapsed = 0;
-      let trailerUsingFallbackClock = false;
+      let trailerPhase = 1; // 1 = Pure Voiceover | 2 = Em Đừng Khóc + ALL ảnh dìm & daily
+      let trailerClockOffset = 0; // Unified timeline seconds at clock anchor
+      let trailerClockAnchorMs = 0;
+      let trailerUsingVoiceClock = false;
       let trailerVoicePrimed = false;
-      let bgMusicWasPlayingBeforeTrailer = false;
+      let bgMusicShouldResumeAfterTrailer = false;
+
+      // YouTube IFrame Player API cho nhạc "Em Đừng Khóc — Chillies" ở Phần II
+      const ytSongIds = (TRAILER_DATA.part2Song && Array.isArray(TRAILER_DATA.part2Song.youtubeIds) && TRAILER_DATA.part2Song.youtubeIds.length)
+        ? TRAILER_DATA.part2Song.youtubeIds
+        : ["_td5hTns2p0", "zZWICdCVKXo"];
+      let ytVideoIdx = 0;
+      let ytPart2Player = null;
+      let ytPart2Ready = false;
+      let ytPart2Primed = false;
+      let ytPendingPlayOffset = null;
+      let ytAutoplayCheckTimer = null;
+      let ytLastState = -1;
+
+      function getPart1Dur() {
+        if (trailerVoiceAudio && trailerVoiceAudio.duration && isFinite(trailerVoiceAudio.duration) && trailerVoiceAudio.duration > 10) {
+          return trailerVoiceAudio.duration;
+        }
+        return TRAILER_DATA.part1Duration || 120;
+      }
+
+      function getPart2Start() {
+        return TRAILER_DATA.part2Start || (getPart1Dur() + 0.15);
+      }
+
+      function getTotalTrailerDur() {
+        return TRAILER_DATA.duration || (getPart2Start() + 140);
+      }
+
+      if (trailerPhaseMarker) {
+        const pct = Math.max(5, Math.min(95, (getPart2Start() / Math.max(1, getTotalTrailerDur())) * 100));
+        trailerPhaseMarker.style.left = pct.toFixed(2) + "%";
+      }
+
+      // Khởi tạo YouTube IFrame Player (ẩn hợp lệ 260x150 để Chrome/Safari không chặn phát!)
+      function initPart2YouTube() {
+        if (window.YT && window.YT.Player) {
+          createPart2YtInstance();
+          return;
+        }
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === "function") {
+            try { prevReady(); } catch (_) {}
+          }
+          createPart2YtInstance();
+        };
+        if (!document.querySelector('script[data-yt-api="1"]')) {
+          const tag = document.createElement("script");
+          tag.setAttribute("data-yt-api", "1");
+          tag.src = "https://www.youtube.com/iframe_api";
+          tag.async = true;
+          document.head.appendChild(tag);
+        }
+      }
+
+      function createPart2YtInstance() {
+        if (ytPart2Player || !document.getElementById("yt-part2-player") || !window.YT || !window.YT.Player) return;
+        try {
+          ytPart2Player = new window.YT.Player("yt-part2-player", {
+            width: "260",
+            height: "150",
+            videoId: ytSongIds[ytVideoIdx],
+            playerVars: {
+              autoplay: 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0,
+              origin: window.location.origin
+            },
+            events: {
+              onReady: () => {
+                ytPart2Ready = true;
+                try { ytPart2Player.setVolume(88); } catch (_) {}
+                if (isTrailerPlaying && trailerPhase === 2 && !trailerPaused && ytPendingPlayOffset !== null) {
+                  playPart2MusicAt(ytPendingPlayOffset);
+                }
+              },
+              onStateChange: (ev) => {
+                ytLastState = ev.data;
+                if (ev.data === 1 && isTrailerPlaying && trailerPhase === 2) {
+                  if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
+                }
+                // Nếu bài hát hết sớm hơn montage thì tự lặp êm ái
+                if (ev.data === 0 && isTrailerPlaying && trailerPhase === 2 && !trailerPaused) {
+                  try {
+                    ytPart2Player.seekTo(0, true);
+                    ytPart2Player.playVideo();
+                  } catch (_) {}
+                }
+              },
+              onError: (ev) => {
+                // Tự động chuyển sang nguồn YouTube "Em Đừng Khóc — Chillies" dự phòng nếu video chính bị hạn chế nhúng
+                if (ytVideoIdx + 1 < ytSongIds.length) {
+                  ytVideoIdx++;
+                  const resumeSec = isTrailerPlaying && trailerPhase === 2
+                    ? Math.max(0, getTrailerCurrentSec() - getPart2Start())
+                    : 0;
+                  try {
+                    if (isTrailerPlaying && trailerPhase === 2 && !trailerPaused) {
+                      ytPart2Player.loadVideoById({ videoId: ytSongIds[ytVideoIdx], startSeconds: resumeSec });
+                      if (!trailerMuted) {
+                        ytPart2Player.unMute();
+                        ytPart2Player.setVolume(88);
+                      }
+                    } else {
+                      ytPart2Player.cueVideoById({ videoId: ytSongIds[ytVideoIdx], startSeconds: 0 });
+                    }
+                  } catch (_) {}
+                }
+              }
+            }
+          });
+        } catch (_) {}
+      }
+
+      // Khởi tạo sẵn YouTube API sớm để sẵn sàng ngay khi mở phong bì
+      setTimeout(initPart2YouTube, 600);
+
+      function primePart2YouTube() {
+        if (!ytPart2Ready || !ytPart2Player || ytPart2Primed) return;
+        ytPart2Primed = true;
+        try {
+          ytPart2Player.mute();
+          ytPart2Player.playVideo();
+          setTimeout(() => {
+            if (trailerPhase !== 2 || !isTrailerPlaying) {
+              try {
+                ytPart2Player.pauseVideo();
+                ytPart2Player.seekTo(0, true);
+              } catch (_) {}
+            }
+          }, 280);
+        } catch (_) {}
+      }
+
+      function playPart2MusicAt(offsetSec) {
+        const off = Math.max(0, Number(offsetSec) || 0);
+        ytPendingPlayOffset = off;
+        if (ytAutoplayCheckTimer) {
+          clearTimeout(ytAutoplayCheckTimer);
+          ytAutoplayCheckTimer = null;
+        }
+        if (!ytPart2Ready || !ytPart2Player) {
+          initPart2YouTube();
+          return;
+        }
+        try {
+          if (trailerMuted) {
+            ytPart2Player.mute();
+          } else {
+            ytPart2Player.unMute();
+            ytPart2Player.setVolume(88);
+          }
+          ytPart2Player.seekTo(off, true);
+          ytPart2Player.playVideo();
+        } catch (_) {}
+
+        // Nếu trình duyệt (nhất là iPhone Safari) chặn phát tự động YouTube khi chuyển sang Phần II -> hiện nút chạm 1 lần
+        ytAutoplayCheckTimer = setTimeout(() => {
+          if (!isTrailerPlaying || trailerPhase !== 2 || trailerPaused) return;
+          let st = -1;
+          try { st = ytPart2Player ? ytPart2Player.getPlayerState() : -1; } catch (_) {}
+          if (st !== 1 && st !== 3) {
+            if (trailerUnmuteLabel) trailerUnmuteLabel.textContent = "Chạm để bật nhạc Em Đừng Khóc — Chillies";
+            if (trailerUnmutePrompt) trailerUnmutePrompt.classList.add("show");
+          }
+        }, 1700);
+      }
+
+      function pausePart2Music() {
+        if (ytAutoplayCheckTimer) {
+          clearTimeout(ytAutoplayCheckTimer);
+          ytAutoplayCheckTimer = null;
+        }
+        if (ytPart2Ready && ytPart2Player) {
+          try { ytPart2Player.pauseVideo(); } catch (_) {}
+        }
+      }
+
+      function stopPart2Music() {
+        ytPendingPlayOffset = null;
+        if (ytAutoplayCheckTimer) {
+          clearTimeout(ytAutoplayCheckTimer);
+          ytAutoplayCheckTimer = null;
+        }
+        if (ytPart2Ready && ytPart2Player) {
+          try {
+            ytPart2Player.pauseVideo();
+            ytPart2Player.seekTo(0, true);
+          } catch (_) {}
+        }
+      }
 
       function preloadTrailerUrl(item) {
         const src = typeof item === "string" ? item : (item && item.src);
@@ -10325,19 +10595,46 @@
       }
 
       function preloadAroundScene(sceneIdx) {
-        for (let i = sceneIdx; i < Math.min(TRAILER_DATA.scenes.length, sceneIdx + 4); i++) {
+        for (let i = sceneIdx; i < Math.min(TRAILER_DATA.scenes.length, sceneIdx + 5); i++) {
           const s = TRAILER_DATA.scenes[i];
           preloadTrailerUrl(s.photo);
           if (Array.isArray(s.altPhotos)) s.altPhotos.forEach(preloadTrailerUrl);
         }
       }
 
+      // TẮT TRIỆT ĐỂ NHẠC NỀN SẴN CÓ (nhac.mp3 / synth) TRONG SUỐT LÚC MỞ THƯ & CHIẾU TRAILER
+      function forceSilenceBgMusicForTrailer() {
+        isTrailerActiveOrOpening = true;
+        bgMusicShouldResumeAfterTrailer = !userManuallyPaused;
+        if (mp3FadeRaf) {
+          cancelAnimationFrame(mp3FadeRaf);
+          mp3FadeRaf = null;
+        }
+        try {
+          bgAudio.pause();
+          bgAudio.volume = 0;
+        } catch (_) {}
+        stopSynthLoop();
+        isMusicPlaying = false;
+        isMusicStarting = false;
+        updateMusicUI();
+      }
+
+      function restoreBgMusicAfterTrailer() {
+        isTrailerActiveOrOpening = false;
+        if (bgMusicShouldResumeAfterTrailer && !userManuallyPaused) {
+          bgMusicShouldResumeAfterTrailer = false;
+          startMusic(false);
+        }
+      }
+
       function primeTrailerAudio() {
         preloadAroundScene(0);
+        primePart2YouTube();
         if (!trailerVoiceAudio || trailerVoicePrimed) return;
         trailerVoicePrimed = true;
         try {
-          // Mở khóa phần tử audio ngay trong cú chạm "Mở lá thư" để iOS Safari / Chrome phát giọng cô Hiền tự động
+          // Mở khóa audio giọng đọc cô Hiền ngay trong cú chạm "Mở lá thư"
           trailerVoiceAudio.muted = true;
           const up = trailerVoiceAudio.play();
           if (up && up.then) {
@@ -10361,34 +10658,73 @@
         return mm + ":" + ss;
       }
 
-      // Vì bản thu trailer-voice.mp3 đã được trộn sẵn nhạc nền nhac.mp3 bằng sidechain,
-      // ta tạm dừng hẳn #bg-audio lúc chiếu trailer để đảm bảo chuẩn tuyệt đối trên cả iPhone Safari/Zalo!
-      function duckBgMusicForTrailer(enteringTrailer) {
-        if (enteringTrailer) {
-          bgMusicWasPlayingBeforeTrailer = isMusicPlaying && !userManuallyPaused;
-          if (isMusicPlaying) {
-            if (musicMode === "mp3") {
-              fadeAudioVolume(0, 320, () => {
-                if (isTrailerPlaying) bgAudio.pause();
-              });
-            } else {
-              stopSynthLoop();
+      function updateTrailerPhaseHUD(phase) {
+        if (trailerReelTag) trailerReelTag.classList.toggle("is-part2", phase === 2);
+        if (trailerReelLabel) {
+          trailerReelLabel.textContent = phase === 2
+            ? "♪ EM ĐỪNG KHÓC — CHILLIES • ẢNH DÌM & ĐỜI THƯỜNG 12A"
+            : "KODAK 16MM • PHẦN I: GIỌNG ĐỌC CÔ HIỀN";
+        }
+        if (trailerPart2JumpBtn) {
+          trailerPart2JumpBtn.textContent = phase === 2 ? "🎙 Phần I" : "📸 Ảnh dìm ♪";
+          trailerPart2JumpBtn.title = phase === 2
+            ? "Quay lại Phần I: Giọng đọc cô Hiền & 19 chân dung"
+            : "Chuyển nhanh sang Phần II: Tổng hợp ảnh dìm & Em Đừng Khóc";
+        }
+      }
+
+      function enterTrailerPhase1(atSec) {
+        const target = Math.max(0, Math.min(getPart2Start() - 0.2, Number(atSec) || 0));
+        trailerPhase = 1;
+        trailerClockOffset = target;
+        trailerClockAnchorMs = performance.now();
+        updateTrailerPhaseHUD(1);
+        pausePart2Music();
+        if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
+
+        if (trailerVoiceAudio) {
+          try {
+            trailerVoiceAudio.currentTime = Math.min(target, Math.max(0, getPart1Dur() - 0.1));
+            trailerVoiceAudio.muted = trailerMuted;
+            trailerVoiceAudio.volume = 1;
+            if (!trailerPaused) {
+              const p = trailerVoiceAudio.play();
+              trailerUsingVoiceClock = true;
+              if (p !== undefined) {
+                p.catch(() => {
+                  trailerUsingVoiceClock = false;
+                  trailerClockOffset = target;
+                  trailerClockAnchorMs = performance.now();
+                  if (trailerUnmuteLabel) trailerUnmuteLabel.textContent = "Chạm để bật giọng đọc cô Hiền";
+                  if (trailerUnmutePrompt) trailerUnmutePrompt.classList.add("show");
+                });
+              }
             }
+          } catch (_) {
+            trailerUsingVoiceClock = false;
           }
         } else {
-          if (bgMusicWasPlayingBeforeTrailer && !userManuallyPaused) {
-            if (musicMode === "mp3") {
-              bgAudio.volume = 0.01;
-              bgAudio.play().then(() => {
-                isMusicPlaying = true;
-                updateMusicUI();
-                fadeAudioVolume(currentMusicVolume, 750);
-              }).catch(() => {});
-            } else {
-              startSynthLoop();
-            }
-          }
-          bgMusicWasPlayingBeforeTrailer = false;
+          trailerUsingVoiceClock = false;
+        }
+      }
+
+      function enterTrailerPhase2(atSec) {
+        const p2Start = getPart2Start();
+        const target = Math.max(p2Start, Math.min(getTotalTrailerDur() - 0.4, Number(atSec) || p2Start));
+        trailerPhase = 2;
+        trailerUsingVoiceClock = false;
+        trailerClockOffset = target;
+        trailerClockAnchorMs = performance.now();
+        updateTrailerPhaseHUD(2);
+
+        // Dừng hẳn giọng đọc Phần I để Phần II chỉ phát nhạc Em Đừng Khóc!
+        if (trailerVoiceAudio) {
+          try { trailerVoiceAudio.pause(); } catch (_) {}
+        }
+        if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
+
+        if (!trailerPaused) {
+          playPart2MusicAt(Math.max(0, target - p2Start));
         }
       }
 
@@ -10423,7 +10759,7 @@
         flashFilmLightLeak();
       }
 
-      // Hiệu ứng hạt phim 16mm, vết xước dọc & nhấp nháy máy chiếu trên canvas 60fps
+      // Hiệu ứng hạt phim 16mm, vết xước dọc & nhấp nháy máy chiếu trên canvas
       function startFilmArtifactLoop() {
         if (!trailerFilmCanvas) return;
         const fctx = trailerFilmCanvas.getContext("2d");
@@ -10453,21 +10789,19 @@
           }
           trailerFilmRafId = requestAnimationFrame(renderFilm);
           if (trailerPaused || prefersReducedMotion) return;
-          if (now - lastTick < 55) return; // ~18fps chuẩn nhịp máy chiếu phim nhựa cổ điển!
+          if (now - lastTick < 55) return;
           lastTick = now;
 
           if (fw < 20) syncSize();
           if (fw < 20) return;
           fctx.clearRect(0, 0, fw, fh);
 
-          // 1. Nhấp nháy ánh đèn máy chiếu siêu nhẹ
           const flicker = (Math.random() - 0.5) * 0.045;
           if (flicker > 0) {
             fctx.fillStyle = `rgba(255, 226, 174, ${flicker.toFixed(3)})`;
             fctx.fillRect(0, 0, fw, fh);
           }
 
-          // 2. Hạt bụi & nhiễu cuộn phim hữu cơ
           for (let i = 0; i < 48; i++) {
             const gx = Math.random() * fw;
             const gy = Math.random() * fh;
@@ -10478,7 +10812,6 @@
             fctx.fillRect(gx, gy, gs, gs);
           }
 
-          // 3. Vết xước dọc mảnh đặc trưng của phim 16mm
           for (const sc of scratches) {
             sc.x += sc.vx;
             sc.life -= 1;
@@ -10501,11 +10834,11 @@
       }
 
       function getTrailerCurrentSec() {
-        if (!trailerUsingFallbackClock && trailerVoiceAudio && !trailerVoiceAudio.error && trailerVoiceAudio.readyState >= 1) {
+        if (trailerPhase === 1 && trailerUsingVoiceClock && trailerVoiceAudio && !trailerVoiceAudio.error && trailerVoiceAudio.readyState >= 1) {
           return trailerVoiceAudio.currentTime || 0;
         }
-        if (trailerPaused) return trailerFallbackElapsed;
-        return trailerFallbackElapsed + (performance.now() - trailerFallbackStartMs) / 1000;
+        if (trailerPaused) return trailerClockOffset;
+        return trailerClockOffset + (performance.now() - trailerClockAnchorMs) / 1000;
       }
 
       function syncTrailerFrame() {
@@ -10515,10 +10848,20 @@
         }
         trailerRafId = requestAnimationFrame(syncTrailerFrame);
 
-        const totalDur = (trailerVoiceAudio && trailerVoiceAudio.duration && isFinite(trailerVoiceAudio.duration))
-          ? trailerVoiceAudio.duration
-          : TRAILER_DATA.duration;
-        const t = getTrailerCurrentSec();
+        // Bảo vệ tuyệt đối: luôn giữ nhạc nền sẵn có (nhac.mp3) tắt trong khi chiếu trailer
+        if (bgAudio && !bgAudio.paused) {
+          try { bgAudio.pause(); } catch (_) {}
+        }
+
+        const totalDur = getTotalTrailerDur();
+        const p2Start = getPart2Start();
+        let t = getTrailerCurrentSec();
+
+        // Chuyển tự động từ Phần I (giọng đọc) sang Phần II (tất cả ảnh dìm + Em Đừng Khóc)!
+        if (trailerPhase === 1 && t >= p2Start - 0.06) {
+          enterTrailerPhase2(p2Start);
+          t = p2Start;
+        }
 
         if (trailerTimecode) {
           trailerTimecode.textContent = `${formatTrailerTime(t)} / ${formatTrailerTime(totalDur)}`;
@@ -10539,16 +10882,15 @@
           trailerLeader.classList.add("hidden");
         }
 
-        // Kết thúc trailer khi phát hết cuộn phim (hiện màn kết nhẹ ở 2.1 giây cuối)
+        // Màn kết nhẹ 2.3 giây cuối cuộn phim
         if (trailerOutroCard) {
-          trailerOutroCard.classList.toggle("show", t >= totalDur - 2.15);
+          trailerOutroCard.classList.toggle("show", t >= totalDur - 2.3);
         }
         if (t >= totalDur - 0.12) {
           stopVintageTrailer();
           return;
         }
 
-        // Tìm đúng cảnh khớp với mốc thời gian t
         const scenes = TRAILER_DATA.scenes;
         let idx = scenes.length - 1;
         for (let i = 0; i < scenes.length; i++) {
@@ -10560,7 +10902,6 @@
         const sc = scenes[idx];
         preloadAroundScene(idx + 1);
 
-        // Nếu cảnh có nhiều ảnh (tập thể / lớp 10A-11A / ảnh dìm) thì tự chia đều khung hình
         const photoPool = [{ src: sc.photo, portrait: Boolean(sc.portrait) }];
         if (Array.isArray(sc.altPhotos)) {
           sc.altPhotos.forEach((ap) => {
@@ -10589,25 +10930,27 @@
 
       function startVintageTrailer(onDone) {
         if (!trailerOverlay) {
+          isTrailerActiveOrOpening = false;
           if (onDone) onDone();
           return;
         }
         trailerOnDone = typeof onDone === "function" ? onDone : null;
         isTrailerPlaying = true;
+        isTrailerActiveOrOpening = true;
         trailerPaused = false;
         trailerCurrentKey = "";
-        trailerUsingFallbackClock = false;
-        trailerFallbackElapsed = 0;
-        trailerFallbackStartMs = performance.now();
+
+        forceSilenceBgMusicForTrailer();
+        initPart2YouTube();
 
         if (trailerPauseBtn) trailerPauseBtn.textContent = "⏸";
+        if (trailerMuteBtn) trailerMuteBtn.textContent = trailerMuted ? "🔇" : "🔊";
         if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
         if (trailerOutroCard) trailerOutroCard.classList.remove("show");
         trailerOverlay.classList.remove("is-paused");
         trailerOverlay.classList.add("active");
         document.body.style.overflow = "hidden";
 
-        // Nạp trước ảnh đầu tiên & 3 cảnh kế tiếp
         preloadAroundScene(0);
         const firstSc = TRAILER_DATA.scenes[0];
         if (firstSc) {
@@ -10622,25 +10965,7 @@
           });
         });
 
-        duckBgMusicForTrailer(true);
-
-        if (trailerVoiceAudio) {
-          trailerVoiceAudio.currentTime = 0;
-          trailerVoiceAudio.muted = trailerMuted;
-          trailerVoiceAudio.volume = 1;
-          const p = trailerVoiceAudio.play();
-          if (p !== undefined) {
-            p.catch(() => {
-              // Nếu trình duyệt chặn autoplay âm thanh -> chạy đồng hồ dự phòng + hiện nút chạm bật tiếng
-              trailerUsingFallbackClock = true;
-              trailerFallbackStartMs = performance.now();
-              if (trailerUnmutePrompt) trailerUnmutePrompt.classList.add("show");
-            });
-          }
-        } else {
-          trailerUsingFallbackClock = true;
-        }
-
+        enterTrailerPhase1(0);
         startFilmArtifactLoop();
         if (trailerRafId) cancelAnimationFrame(trailerRafId);
         trailerRafId = requestAnimationFrame(syncTrailerFrame);
@@ -10665,11 +10990,12 @@
             trailerVoiceAudio.currentTime = 0;
           } catch (_) {}
         }
+        stopPart2Music();
 
-        duckBgMusicForTrailer(false);
         if (trailerOverlay) {
           trailerOverlay.classList.remove("visible", "is-paused");
         }
+        if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
         document.body.style.overflow = "";
 
         const doneCb = trailerOnDone;
@@ -10677,7 +11003,20 @@
         setTimeout(() => {
           if (trailerOverlay) trailerOverlay.classList.remove("active");
           if (doneCb) doneCb();
+          restoreBgMusicAfterTrailer();
         }, prefersReducedMotion ? 50 : 460);
+      }
+
+      function seekTrailerTo(targetSec) {
+        const totalDur = getTotalTrailerDur();
+        const p2Start = getPart2Start();
+        const clamped = Math.max(0, Math.min(totalDur - 0.35, targetSec));
+        trailerCurrentKey = "";
+        if (clamped < p2Start) {
+          enterTrailerPhase1(clamped);
+        } else {
+          enterTrailerPhase2(clamped);
+        }
       }
 
       if (trailerSkipBtn) {
@@ -10686,23 +11025,39 @@
         });
       }
 
+      if (trailerPart2JumpBtn) {
+        trailerPart2JumpBtn.addEventListener("click", () => {
+          if (!isTrailerPlaying) return;
+          if (trailerPhase === 1) {
+            seekTrailerTo(getPart2Start());
+          } else {
+            seekTrailerTo(1.36);
+          }
+        });
+      }
+
       if (trailerPauseBtn) {
         trailerPauseBtn.addEventListener("click", () => {
           if (!isTrailerPlaying) return;
+          const nowT = getTrailerCurrentSec();
           trailerPaused = !trailerPaused;
           trailerOverlay.classList.toggle("is-paused", trailerPaused);
           trailerPauseBtn.textContent = trailerPaused ? "▶" : "⏸";
           if (trailerPaused) {
-            if (trailerUsingFallbackClock) {
-              trailerFallbackElapsed += (performance.now() - trailerFallbackStartMs) / 1000;
-            } else if (trailerVoiceAudio) {
-              trailerVoiceAudio.pause();
+            trailerClockOffset = nowT;
+            if (trailerPhase === 1 && trailerVoiceAudio) {
+              try { trailerVoiceAudio.pause(); } catch (_) {}
+            } else if (trailerPhase === 2) {
+              pausePart2Music();
             }
           } else {
-            if (trailerUsingFallbackClock) {
-              trailerFallbackStartMs = performance.now();
-            } else if (trailerVoiceAudio) {
-              trailerVoiceAudio.play().catch(() => {});
+            trailerClockAnchorMs = performance.now();
+            if (trailerPhase === 1) {
+              if (trailerUsingVoiceClock && trailerVoiceAudio) {
+                trailerVoiceAudio.play().catch(() => {});
+              }
+            } else if (trailerPhase === 2) {
+              playPart2MusicAt(Math.max(0, trailerClockOffset - getPart2Start()));
             }
           }
         });
@@ -10712,22 +11067,36 @@
         trailerMuteBtn.addEventListener("click", () => {
           trailerMuted = !trailerMuted;
           if (trailerVoiceAudio) trailerVoiceAudio.muted = trailerMuted;
+          if (ytPart2Ready && ytPart2Player) {
+            try {
+              if (trailerMuted) ytPart2Player.mute();
+              else {
+                ytPart2Player.unMute();
+                ytPart2Player.setVolume(88);
+              }
+            } catch (_) {}
+          }
           trailerMuteBtn.textContent = trailerMuted ? "🔇" : "🔊";
         });
       }
 
       if (trailerUnmutePrompt) {
         trailerUnmutePrompt.addEventListener("click", () => {
-          if (!trailerVoiceAudio) return;
-          const cur = getTrailerCurrentSec();
-          trailerVoiceAudio.currentTime = Math.min(cur, Math.max(0, (trailerVoiceAudio.duration || TRAILER_DATA.duration) - 0.5));
-          trailerVoiceAudio.muted = false;
           trailerMuted = false;
           if (trailerMuteBtn) trailerMuteBtn.textContent = "🔊";
-          trailerVoiceAudio.play().then(() => {
-            trailerUsingFallbackClock = false;
+          const cur = getTrailerCurrentSec();
+          if (trailerPhase === 1 && trailerVoiceAudio) {
+            trailerVoiceAudio.currentTime = Math.min(cur, Math.max(0, getPart1Dur() - 0.3));
+            trailerVoiceAudio.muted = false;
+            trailerVoiceAudio.volume = 1;
+            trailerVoiceAudio.play().then(() => {
+              trailerUsingVoiceClock = true;
+              trailerUnmutePrompt.classList.remove("show");
+            }).catch(() => {});
+          } else if (trailerPhase === 2) {
+            playPart2MusicAt(Math.max(0, cur - getPart2Start()));
             trailerUnmutePrompt.classList.remove("show");
-          }).catch(() => {});
+          }
         });
       }
 
@@ -10736,23 +11105,15 @@
           if (!isTrailerPlaying) return;
           const rect = trailerProgressBar.getBoundingClientRect();
           const ratio = Math.max(0, Math.min(0.995, (e.clientX - rect.left) / Math.max(1, rect.width)));
-          const totalDur = (trailerVoiceAudio && trailerVoiceAudio.duration && isFinite(trailerVoiceAudio.duration))
-            ? trailerVoiceAudio.duration
-            : TRAILER_DATA.duration;
-          const seekTo = ratio * totalDur;
-          if (!trailerUsingFallbackClock && trailerVoiceAudio && trailerVoiceAudio.readyState >= 1) {
-            trailerVoiceAudio.currentTime = seekTo;
-          } else {
-            trailerFallbackElapsed = seekTo;
-            trailerFallbackStartMs = performance.now();
-          }
-          trailerCurrentKey = "";
+          seekTrailerTo(ratio * getTotalTrailerDur());
         });
       }
 
       if (trailerVoiceAudio) {
         trailerVoiceAudio.addEventListener("ended", () => {
-          if (isTrailerPlaying) stopVintageTrailer();
+          if (isTrailerPlaying && trailerPhase === 1) {
+            enterTrailerPhase2(getPart2Start());
+          }
         });
       }
 
