@@ -2937,7 +2937,16 @@
        HANDWRITTEN SIGNATURE WALL, STORY SIGNATURE TOGGLE, VOLUME DRAWER & PRINT
        ===================================================================== */
 
-    /* Khi đã mở thư, đặt Toast ở phía dưới để không bao giờ che tiêu đề chương hay thanh chuyển chương */
+    /* Khi đã mở thư, đặt Toast ở phía dưới và bo góc thanh mảnh ngay cả khi xuống 2 dòng trên mobile */
+    .toast-banner {
+      border-radius: 18px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      width: max-content;
+      max-width: min(88vw, 390px);
+    }
+
     body.letter-open .toast-banner {
       top: auto;
       bottom: 84px;
@@ -9147,7 +9156,7 @@
               } else if (sigAuthorInput) {
                 sigAuthorInput.value = m.name;
                 sigAuthorInput.focus();
-                showToast(`Đã chọn ${m.name} — ký tên vào khung giấy phía trên nhé ✒`);
+                showToast(`Đã chọn ${m.name} — ký ở khung giấy nhé ✒`);
               }
             });
             sigRosterChips.appendChild(chip);
