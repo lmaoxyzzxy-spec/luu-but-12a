@@ -1409,14 +1409,6 @@
       text-align: center;
     }
 
-    .header-btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
     .header-finder-btn {
       display: inline-flex;
       align-items: center;
@@ -1438,29 +1430,6 @@
       background: var(--surface-pill-hover);
       transform: translateY(-1px);
       box-shadow: 0 5px 14px rgba(95, 58, 22, 0.14);
-    }
-
-    .header-write-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 19px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      color: #fff8ee;
-      font-family: "Lora", "Times New Roman", serif;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 14px var(--btn-shadow);
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .header-write-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px var(--btn-shadow);
     }
 
     .paper-content p {
@@ -2638,136 +2607,328 @@
       100% { transform: translate(-50%, calc(-50% + 14px)) scale(0.15); opacity: 0; }
     }
 
-    /* ===== POPUP GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM ===== */
-    .write-form {
+    /* ===== POPUP BÌNH LUẬN HỌC SINH 12A (TRONG MENU) ===== */
+    .comments-modal-card {
+      width: min(560px, 100%);
+    }
+
+    .comment-form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .write-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .write-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink-heading);
-    }
-
-    .write-input,
-    .write-textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-subtle);
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 13px;
       background: var(--surface-card-soft);
+      border: 1px solid var(--paper-inner-border);
+      margin-bottom: 16px;
+    }
+
+    .comment-input,
+    .comment-textarea {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-pill);
       color: var(--ink-main);
       font-family: "Lora", "Times New Roman", serif;
-      font-size: 0.94rem;
-      line-height: 1.65;
+      font-size: 0.9rem;
+      line-height: 1.6;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .write-textarea {
+    .comment-textarea {
       resize: vertical;
-      min-height: 150px;
-      max-height: 360px;
+      min-height: 82px;
+      max-height: 220px;
     }
 
-    .write-input:focus,
-    .write-textarea:focus {
+    .comment-input:focus,
+    .comment-textarea:focus {
       border-color: var(--ink-heading);
       box-shadow: 0 0 0 3px var(--glow-bg);
     }
 
-    .write-meta-row {
+    .comment-form-footer {
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comment-char-count {
       font-size: 0.74rem;
       color: var(--ink-soft);
-      margin-top: -2px;
     }
 
-    .write-status {
-      display: none;
-      padding: 11px 14px;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      line-height: 1.55;
-      border: 1px solid transparent;
-    }
-
-    .write-status.show {
-      display: block;
-    }
-
-    .write-status.is-info {
-      background: var(--surface-card-soft);
-      border-color: var(--border-subtle);
-      color: var(--ink-main);
-    }
-
-    .write-status.is-success {
-      background: rgba(74, 134, 84, 0.14);
-      border-color: rgba(74, 134, 84, 0.45);
-      color: var(--ink-main);
-    }
-
-    .write-status.is-review {
-      background: rgba(204, 138, 44, 0.16);
-      border-color: rgba(204, 138, 44, 0.52);
-      color: var(--ink-main);
-    }
-
-    .write-status.is-error {
-      background: rgba(184, 54, 46, 0.14);
-      border-color: rgba(184, 54, 46, 0.45);
-      color: var(--ink-main);
-    }
-
-    .write-submit-btn {
+    .comment-submit-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
-      width: 100%;
-      padding: 12px 22px;
+      gap: 7px;
+      padding: 9px 20px;
       border: none;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
       color: #fff8ee;
       font-family: "Lora", "Times New Roman", serif;
-      font-size: 0.96rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 7px 18px var(--btn-shadow);
+      box-shadow: 0 5px 14px var(--btn-shadow);
       transition: transform 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
     }
 
-    .write-submit-btn:hover:not(:disabled) {
+    .comment-submit-btn:hover:not(:disabled) {
       transform: translateY(-1px);
       filter: brightness(1.07);
     }
 
-    .write-submit-btn:disabled {
-      opacity: 0.65;
+    .comment-submit-btn:disabled {
+      opacity: 0.6;
       cursor: wait;
     }
 
-    .keepsake-btn.is-primary {
-      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      color: #fff8ee;
-      border-color: transparent;
-      box-shadow: 0 4px 12px var(--btn-shadow);
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .keepsake-btn.is-primary:hover {
+    .comment-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-card-soft);
+      border: 1px solid var(--paper-inner-border);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .comment-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+
+    .comment-author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
-      filter: brightness(1.07);
+      color: #fff8ee;
+      font-family: "Playfair Display", serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.3px;
+    }
+
+    .comment-author-meta {
+      min-width: 0;
+    }
+
+    .comment-author-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--ink-heading);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .comment-time {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      line-height: 1.25;
+    }
+
+    .comment-del-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-pill);
+      color: var(--ink-soft);
+      font-family: "Lora", serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .comment-del-trigger:hover {
+      background: #a9322c;
+      border-color: #a9322c;
+      color: #fff8ee;
+    }
+
+    .comment-body-text {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.65;
+      color: var(--ink-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Hộp nhập mật khẩu xóa comment ngay trong thẻ bình luận */
+    .comment-del-box {
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--surface-pill);
+      border: 1px dashed rgba(184, 54, 46, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .comment-del-box.is-shaking {
+      animation: delShake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes delShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-7px); }
+      44% { transform: translateX(7px); }
+      66% { transform: translateX(-4px); }
+      84% { transform: translateX(4px); }
+    }
+
+    .comment-del-hint {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+    }
+
+    .comment-del-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comment-del-input-wrap {
+      position: relative;
+      flex: 1 1 150px;
+      display: flex;
+      align-items: center;
+    }
+
+    .comment-del-input {
+      width: 100%;
+      padding: 7px 34px 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card-soft);
+      color: var(--ink-main);
+      font-family: "Lora", serif;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .comment-del-input:focus {
+      border-color: #a9322c;
+    }
+
+    .comment-del-eye {
+      position: absolute;
+      right: 5px;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comment-del-confirm {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: none;
+      background: #a9322c;
+      color: #fff8ee;
+      font-family: "Lora", serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .comment-del-confirm:hover {
+      filter: brightness(1.08);
+    }
+
+    .comment-del-cancel {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: "Lora", serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .comment-del-error {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #b8322a;
+      min-height: 15px;
+    }
+
+    body.theme-candle .comment-del-error {
+      color: #ff8c7a;
+    }
+
+    .comments-empty {
+      text-align: center;
+      padding: 20px 10px;
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+
+    .comments-sync-note {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 0.74rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+
+    .dock-count-badge {
+      margin-left: auto;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--glow-bg);
+      color: var(--ink-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .dock-menu-item:hover .dock-count-badge {
+      background: rgba(255, 248, 238, 0.25);
+      color: #fff8ee;
     }
 
     .spark-burst {
@@ -3058,16 +3219,10 @@
             </div>
             <h1>GỬI CÁC CON 12A YÊU THƯƠNG CỦA CÔ!</h1>
             <p class="author">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</p>
-            <div class="header-btn-group">
-              <button class="header-finder-btn" id="header-finder-btn" type="button">
-                <span>✦</span>
-                <span>Tìm tên bạn trong thư (19 thành viên)</span>
-              </button>
-              <button class="header-write-btn" id="header-write-btn" type="button">
-                <span>✉</span>
-                <span>Gửi thư cho cô giáo chủ nhiệm</span>
-              </button>
-            </div>
+            <button class="header-finder-btn" id="header-finder-btn" type="button">
+              <span>✦</span>
+              <span>Tìm tên bạn trong thư (19 thành viên)</span>
+            </button>
           </header>
 
           <p class="drop-cap reveal-item">Mới ngày nào cô còn háo hức, hồi hộp đón chờ từng gương mặt mới, vậy mà giờ đây cô đã ngồi viết những dòng lưu bút để gửi đến các con trước khi chúng ta nói lời chia tay. Cô vẫn nhớ buổi đầu tiên gặp các con, những gương mặt còn chút bỡ ngỡ, những ánh mắt vừa lạ vừa quen… Vậy mà ba năm thanh xuân dưới mái trường đã trôi qua nhanh như một cơn gió. Chỉ còn vài tháng nữa thôi, các con sẽ khép lại hành trình 12 năm đèn sách để mở ra một cánh cửa mới, một chân trời mới với biết bao ước mơ và hy vọng.</p>
@@ -3270,10 +3425,6 @@
               <span id="keepsake-heart-icon">♡</span>
               <span id="keepsake-heart-label">Lưu giữ trong ký ức</span>
             </button>
-            <button class="keepsake-btn is-primary" id="bottom-write-btn" type="button">
-              <span>✉</span>
-              <span>Gửi thư cho cô giáo chủ nhiệm</span>
-            </button>
             <button class="keepsake-btn" id="class-story-btn" type="button">
               <span>✦</span>
               <span>Lưu thẻ kỷ niệm chung 12A</span>
@@ -3306,10 +3457,6 @@
   <div class="floating-dock">
     <div class="dock-menu-wrap" id="dock-menu-wrap">
       <div class="dock-menu-panel" id="dock-menu-panel" role="menu" aria-hidden="true">
-        <button class="dock-menu-item" id="dock-write-btn" type="button" role="menuitem" aria-label="Gửi thư cho cô giáo chủ nhiệm">
-          <span>💌</span>
-          <span>Gửi thư cho cô giáo chủ nhiệm</span>
-        </button>
         <button class="dock-menu-item" id="dock-finder-btn" type="button" role="menuitem" aria-label="Tìm tên bạn trong lớp">
           <span>✦</span>
           <span>Tìm tên bạn (19)</span>
@@ -3317,6 +3464,11 @@
         <button class="dock-menu-item" id="dock-directory-btn" type="button" role="menuitem" aria-label="Mở danh bạ lớp 12A">
           <span>☎</span>
           <span>Danh bạ 12A</span>
+        </button>
+        <button class="dock-menu-item" id="dock-comments-btn" type="button" role="menuitem" aria-label="Mở góc bình luận học sinh">
+          <span>💬</span>
+          <span>Bình luận 12A</span>
+          <span class="dock-count-badge" id="dock-comments-badge">0</span>
         </button>
         <button class="dock-menu-item" id="dock-appearance-btn" type="button" role="menuitem" aria-label="Tùy chỉnh giao diện">
           <span>🎨</span>
@@ -3576,68 +3728,84 @@
     </div>
   </div>
 
-  <!-- POPUP 5: GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM (CHỈ 2 Ô: HỌ TÊN + NỘI DUNG THƯ) -->
-  <div class="modal-backdrop" id="write-teacher-modal" role="dialog" aria-modal="true" aria-labelledby="write-teacher-title">
-    <div class="modal-card">
+  <!-- POPUP 5: GÓC BÌNH LUẬN HỌC SINH 12A (ĐẶT TRỌN TRONG 1 SECTION CỦA MENU) -->
+  <div class="modal-backdrop" id="comments-modal" role="dialog" aria-modal="true" aria-labelledby="comments-title">
+    <div class="modal-card comments-modal-card">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title" id="write-teacher-title">Gửi thư cho cô giáo chủ nhiệm</h3>
-          <div class="modal-sub">Gửi những dòng tâm sự chân thành tới cô Ngô Thị Minh Hiền</div>
+          <h3 class="modal-title" id="comments-title">Góc bình luận lớp 12A</h3>
+          <div class="modal-sub" id="comments-count-sub">Lưu lại cảm xúc và lời nhắn của các thành viên 12A</div>
         </div>
-        <button class="modal-x" id="write-teacher-close-btn" type="button" aria-label="Đóng">×</button>
+        <button class="modal-x" id="comments-close-btn" type="button" aria-label="Đóng">×</button>
       </div>
 
-      <form class="write-form" id="write-teacher-form" autocomplete="off">
-        <div class="write-field">
-          <label class="write-label" for="teacher-sender-name">Họ và tên</label>
-          <input
-            type="text"
-            id="teacher-sender-name"
-            class="write-input"
-            maxlength="80"
-            placeholder="Nhập họ và tên của bạn..."
-            required
-          />
+      <form class="comment-form" id="comment-form" autocomplete="off">
+        <input
+          type="text"
+          id="comment-author-input"
+          class="comment-input"
+          list="class12a-names-datalist"
+          maxlength="60"
+          placeholder="Tên của bạn (chọn hoặc tự gõ)..."
+          aria-label="Tên học sinh"
+          required
+        />
+        <datalist id="class12a-names-datalist">
+          <option value="Ngân Hà"></option>
+          <option value="Anh Thư"></option>
+          <option value="Quỳnh Chi"></option>
+          <option value="Mai Chi"></option>
+          <option value="Phương Linh"></option>
+          <option value="Quang Hưng"></option>
+          <option value="Lê Huy"></option>
+          <option value="Ngọc Anh"></option>
+          <option value="Minh Điển"></option>
+          <option value="Khắc Thành"></option>
+          <option value="Trần Dũng"></option>
+          <option value="Bùi Dũng"></option>
+          <option value="Đăng Duy"></option>
+          <option value="Thanh Phong"></option>
+          <option value="An Thiêm"></option>
+          <option value="Minh Nhật"></option>
+          <option value="Nguyễn Gia Huy"></option>
+          <option value="Ngô Mạnh"></option>
+          <option value="Tùng Lâm"></option>
+        </datalist>
+
+        <textarea
+          id="comment-body-input"
+          class="comment-textarea"
+          rows="3"
+          maxlength="600"
+          placeholder="Viết bình luận, kỷ niệm hoặc lời nhắn gửi cô và lớp 12A..."
+          aria-label="Nội dung bình luận"
+          required
+        ></textarea>
+
+        <div class="comment-form-footer">
+          <span class="comment-char-count" id="comment-char-count">0 / 600 ký tự</span>
+          <button type="submit" class="comment-submit-btn" id="comment-submit-btn">
+            <span>💬</span>
+            <span>Đăng bình luận</span>
+          </button>
         </div>
-
-        <div class="write-field">
-          <label class="write-label" for="teacher-letter-body">Nội dung thư</label>
-          <textarea
-            id="teacher-letter-body"
-            class="write-textarea"
-            rows="6"
-            maxlength="3000"
-            placeholder="Viết lời cảm ơn, kỷ niệm hoặc điều bạn muốn nhắn gửi cô..."
-            required
-          ></textarea>
-          <div class="write-meta-row">
-            <span id="write-char-count">0 / 3000 ký tự</span>
-          </div>
-        </div>
-
-        <div class="write-status" id="write-teacher-status" role="status" aria-live="polite"></div>
-
-        <button type="submit" class="write-submit-btn" id="write-teacher-submit-btn">
-          <span>✉</span>
-          <span id="write-submit-label">Gửi thư cho cô giáo chủ nhiệm</span>
-        </button>
       </form>
+
+      <div class="comments-list" id="comments-list"></div>
+      <p class="comments-sync-note" id="comments-sync-note"></p>
     </div>
   </div>
 
   <script>
     (function () {
       /* =====================================================================
-         CẤU HÌNH EMAIL CHO TÍNH NĂNG "GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM"
-         1) teacherEmail: Điền email của cô giáo chủ nhiệm Ngô Thị Minh Hiền
-         2) moderatorEmail: Điền email CỦA BẠN để nhận & duyệt trước nếu thư có
-            từ chửi bậy (đầy đủ / viết tắt), ý thù ghét hoặc khiêu khích đánh nhau.
-         * Lần đầu gửi trên web (GitHub Pages), FormSubmit.co sẽ gửi 1 email
-           xác nhận ("Activate Form") tới hộp thư nhận — bấm xác nhận 1 lần là xong!
+         CẤU HÌNH ĐỒNG BỘ BÌNH LUẬN TRỰC TUYẾN (TÙY CHỌN)
+         - Để trống (""): Bình luận lưu ngay trên trình duyệt thiết bị (localStorage).
+         - Điền link Firebase Realtime Database (vd: "https://ten-project.firebaseio.com"):
+           Mọi bình luận & thao tác xóa sẽ tự đồng bộ thời gian thực cho cả 19 bạn!
          ===================================================================== */
-      const TEACHER_MAIL_CONFIG = {
-        teacherEmail: "trungdungg676@gmail.com",
-        moderatorEmail: "trungdungg65@gmail.com"
+      const COMMENTS_SYNC_CONFIG = {
+        firebaseDbUrl: ""
       };
 
       const decorLayer = document.getElementById("decor-layer");
@@ -3667,22 +3835,22 @@
       const dockMenuIcon = document.getElementById("dock-menu-icon");
       const dockDirectoryBtn = document.getElementById("dock-directory-btn");
       const dockFinderBtn = document.getElementById("dock-finder-btn");
-      const dockWriteBtn = document.getElementById("dock-write-btn");
+      const dockCommentsBtn = document.getElementById("dock-comments-btn");
+      const dockCommentsBadge = document.getElementById("dock-comments-badge");
       const dockAppearanceBtn = document.getElementById("dock-appearance-btn");
       const dockFoldBtn = document.getElementById("dock-fold-btn");
       const headerFinderBtn = document.getElementById("header-finder-btn");
-      const headerWriteBtn = document.getElementById("header-write-btn");
-      const bottomWriteBtn = document.getElementById("bottom-write-btn");
 
-      const writeTeacherModal = document.getElementById("write-teacher-modal");
-      const writeTeacherCloseBtn = document.getElementById("write-teacher-close-btn");
-      const writeTeacherForm = document.getElementById("write-teacher-form");
-      const teacherSenderNameInput = document.getElementById("teacher-sender-name");
-      const teacherLetterBodyInput = document.getElementById("teacher-letter-body");
-      const writeCharCount = document.getElementById("write-char-count");
-      const writeTeacherStatus = document.getElementById("write-teacher-status");
-      const writeTeacherSubmitBtn = document.getElementById("write-teacher-submit-btn");
-      const writeSubmitLabel = document.getElementById("write-submit-label");
+      const commentsModal = document.getElementById("comments-modal");
+      const commentsCloseBtn = document.getElementById("comments-close-btn");
+      const commentsCountSub = document.getElementById("comments-count-sub");
+      const commentForm = document.getElementById("comment-form");
+      const commentAuthorInput = document.getElementById("comment-author-input");
+      const commentBodyInput = document.getElementById("comment-body-input");
+      const commentCharCount = document.getElementById("comment-char-count");
+      const commentSubmitBtn = document.getElementById("comment-submit-btn");
+      const commentsListEl = document.getElementById("comments-list");
+      const commentsSyncNote = document.getElementById("comments-sync-note");
 
       const appearanceModal = document.getElementById("appearance-modal");
       const appearanceCloseBtn = document.getElementById("appearance-close-btn");
@@ -5307,7 +5475,7 @@
 
       storyCloseBtn.addEventListener("click", () => closeModal(storyModal));
 
-      [finderModal, directoryModal, storyModal, appearanceModal, writeTeacherModal].forEach((modal) => {
+      [finderModal, directoryModal, storyModal, appearanceModal, commentsModal].forEach((modal) => {
         modal.addEventListener("click", (e) => {
           if (e.target === modal) closeModal(modal);
         });
@@ -5316,7 +5484,7 @@
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           setDockMenuOpen(false);
-          [finderModal, directoryModal, storyModal, appearanceModal, writeTeacherModal].forEach((modal) => {
+          [finderModal, directoryModal, storyModal, appearanceModal, commentsModal].forEach((modal) => {
             if (modal.classList.contains("open")) closeModal(modal);
           });
         }
@@ -6022,381 +6190,403 @@
         contactSearchInput.addEventListener("input", (e) => renderContacts(e.target.value));
       }
 
-      /* ===== 9. TÍNH NĂNG "GỬI THƯ CHO CÔ GIÁO CHỦ NHIỆM" + LỌC CHỬI BẬY / THÙ GHÉT / KHIÊU KHÍCH ===== */
-      function escapeRegExp(str) {
-        return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      /* ===== 9. GÓC BÌNH LUẬN HỌC SINH 12A + XÓA BÌNH LUẬN BẰNG MẬT KHẨU ===== */
+      const COMMENTS_STORAGE_KEY = "luubut12a_comments_v1";
+      const COMMENT_DEL_SALT = "COMMENT-DEL:12A-K31-NBK:";
+      const COMMENT_DEL_HASH = "f18c2818c2d820f6ac535bbef032833debdd45d31b7252dfd95f134a39f38920";
+
+      let classComments = [];
+      let activeDeleteId = null;
+
+      function sha256HexPure(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = [
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ];
+        const H = [
+          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+          0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+        ];
+        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+        const l = bytes.length;
+        const bitLen = l * 8;
+        const paddedLen = Math.ceil((l + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen);
+        buf.set(bytes);
+        buf[l] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+        const W = new Uint32Array(64);
+        for (let i = 0; i < paddedLen; i += 64) {
+          for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
+          for (let t = 16; t < 64; t++) {
+            const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
+            const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
+            W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let t = 0; t < 64; t++) {
+            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const ch = (e & f) ^ (~e & g);
+            const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + temp1) >>> 0;
+            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        return H.map((v) => v.toString(16).padStart(8, "0")).join("");
       }
 
-      // Chuẩn hóa giảm chữ lặp kéo dài (vd: "đmmmm" -> "đm", "vllll" -> "vl", "nguuuu" -> "ngu")
-      function collapseStretchedLetters(str) {
-        return str.replace(/([\p{L}])\1{2,}/gu, "$1");
+      function verifyDeletePassword(rawPwd) {
+        const normalized = (rawPwd || "").trim().toLowerCase();
+        return sha256HexPure(COMMENT_DEL_SALT + normalized) === COMMENT_DEL_HASH;
       }
 
-      // Chuẩn hóa chữ gõ lách bằng số / ký tự chèn giữa (vd: "l0n", "c4c", "d.m", "đ*m")
-      function normalizeObfuscatedTokens(str) {
-        return str
-          .replace(/([\p{L}])[*!@#$%^&~_./\\|-]+(?=[\p{L}\d])/gu, "$1")
-          .replace(/\b(?=\w*[\p{L}])[\p{L}\d]+\b/gu, (tok) =>
-            tok.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s")
-          );
+      function getFirebaseBaseUrl() {
+        const raw = (COMMENTS_SYNC_CONFIG.firebaseDbUrl || "").trim();
+        return raw ? raw.replace(/\/+$/, "") : "";
       }
 
-      function compilePhrasePattern(phrase) {
-        const escaped = escapeRegExp(phrase).replace(/\s+/g, "\\s+");
-        return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu");
+      function loadLocalComments() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(COMMENTS_STORAGE_KEY) || "[]");
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
       }
 
-      // 1) Từ chửi bậy & xúc phạm nhạy dấu (giữ nguyên dấu để KHÔNG nhầm với "các", "buổi", "lớn", "điểm", "con đi", "con cho", "bản tính", "con mê"...)
-      const PROFANITY_ACCENTED = [
-        "địt", "đụ", "đéo", "đếch", "lồn", "cặc", "cẹc", "kẹc", "buồi", "cứt",
-        "đĩ", "điếm", "phò", "nứng", "dâm đãng",
-        "địt mẹ", "địt cụ", "địt bà", "địt con mẹ", "đụ mẹ", "đụ má", "đù má",
-        "vãi lồn", "vãi cả lồn", "vãi cặc", "vãi buồi", "vãi cứt", "xàm lồn", "ngu lồn",
-        "mẹ mày", "con mẹ", "má mày", "cha mày", "bố mày", "cụ mày", "mả cha", "tổ sư",
-        "chó đẻ", "súc vật", "súc sinh", "óc chó", "não chó", "thằng chó", "con chó", "đồ chó", "lũ chó", "bọn chó",
-        "con đĩ", "con điếm", "đồ đĩ", "đồ điếm", "con phò", "bố láo", "láo chó",
-        "ăn cứt", "mẹ kiếp", "khốn nạn", "mất dạy", "vô học", "bẩn tính", "đồ điên", "thằng điên", "con điên",
-        "ngu như chó", "đồ ngu", "thằng ngu", "con ngu", "cút mẹ", "biến mẹ", "xéo mẹ"
-      ];
+      function saveLocalComments(list) {
+        try {
+          localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(list));
+        } catch (_) {}
+      }
 
-      // 2) Từ chửi bậy viết tắt & từ không dấu không gây nhầm lẫn
-      const PROFANITY_ABBREV_AND_PLAIN = [
-        "đm", "dm", "đcm", "dcm", "đcmm", "dcmm", "đkm", "dkm", "đkmm", "dkmm",
-        "đmm", "dmm", "dmcs", "đmcs", "dmcm", "đmcm",
-        "vl", "vcl", "vkl", "vlz", "vlon", "vloz", "vãi l", "vai l",
-        "cl", "clm", "clmm", "clgt", "cc", "cmm", "cmn", "cmnr", "loz", "lòn",
-        "djt", "đjt", "dit", "ditme", "duma", "dume", "vailon", "xamlon", "ngulon",
-        "concac", "cailon", "conlon", "concu", "cave",
-        "dit me", "dit cu", "dit ba", "dit con me", "du ma", "du me", "me may",
-        "ma may", "bo may", "cha may", "cu may", "ma cha", "to su",
-        "cho de", "suc vat", "suc sinh", "oc cho", "nao cho", "thang cho", "bon cho", "lu cho",
-        "con diem", "con pho", "con cac", "cai cac", "nhu cac", "dau cac",
-        "cai lon", "nhu lon", "vai lon", "vai ca lon", "xam lon", "ngu lon",
-        "an cut", "me kiep", "khon nan", "mat day", "vo hoc", "bo lao", "cut me", "bien me",
-        "wtf", "stfu", "fuck", "fck", "fuk", "fucking", "motherfucker",
-        "shit", "bitch", "bastard", "asshole", "dick", "pussy"
-      ];
-
-      // 3) Mẫu chửi bậy cố tình lách (thêm dấu sao, dấu chấm, tách từng chữ cái, hoặc "deo" không dấu trong ngữ cảnh tục)
-      const PROFANITY_OBFUSCATION_PATTERNS = [
-        { label: "đ*m / đ*t (lách ký tự)", re: /(?<![\p{L}\p{N}])(?:đ|d)[*!@#$%^&~_.\-\/\\]+(?:m|t|c|k|u|e|éo|cm|km|mm)(?![\p{L}\p{N}])/iu },
-        { label: "l*n / c*c (lách ký tự)", re: /(?<![\p{L}\p{N}])(?:l[*!@#$%^&~_.\-0]+n|c[*!@#$%^&~_.\-4@]+c|v[*!@#$%^&~_.\-]+(?:l|cl|kl)|f[*!@#$%^&~_.\-]+c?k|sh[*!1]+t)(?![\p{L}\p{N}])/iu },
-        { label: "viết tách chữ chửi bậy", re: /(?<![\p{L}\p{N}])(?:(?:đ|d)\s+(?:m|c\s+m|k\s+m|m\s+m)|v\s+(?:l|c\s+l|k\s+l)|c\s+l\s+m|l\s+[oôồ]\s+n|c\s+[aăặ]\s+c|đ\s+[iị]\s+t)(?![\p{L}\p{N}])/iu },
-        { label: "đm ghép liền từ", re: /(?<![\p{L}\p{N}])(?:đ|d)m(?:may|mày|chung|chúng|bon|bọn|thang|thằng|tui|tụi)[\p{L}]*/iu },
-        { label: "deo (chửi bậy không dấu)", re: /(?<![\p{L}\p{N}])deo\s+(?:hieu|biet|can|them|quan\s+tam|muon|co|phai|duoc|tin|lam|hoc|di|nghe|noi|choi|thay|giong)(?![\p{L}\p{N}])/iu }
-      ];
-
-      // 4) Ý thù ghét, xúc phạm, công kích
-      const HATE_PHRASES = [
-        "ghet co", "cam ghet", "cam thu", "han thu", "thu ghet", "thu han",
-        "ghet cay ghet dang", "ghet bo", "ghet nhat", "ghet mat", "chan ghet", "dang ghet",
-        "tay chay", "co lap", "khinh bi", "khinh thuong", "kinh tom", "ghe tom",
-        "chuong mat", "ngua mat", "re rach", "rac ruoi", "phe vat", "do bo di",
-        "ngu dot", "ngu ngoc", "ngu si", "dan don", "oc lon", "oc bo",
-        "hen ha", "bi oi", "do khon", "thang khon", "con khon", "thoi nat",
-        "dao duc gia", "tru dap", "ac doc", "doc ac", "xau tinh",
-        "nguyen rua", "chet di", "chet tiet", "chet khuat", "bien di",
-        "cut di", "cut xeo", "cut khoi", "khong muon nhin mat", "qua bao", "dang doi",
-        "thang dien", "con dien", "tro tren", "mat day"
-      ];
-
-      const HATE_PATTERNS = [
-        { label: "công kích / thù ghét trực tiếp", re: /(?<![\p{L}\p{N}])(?:tao|toi|t|minh|em|con|bon\s+tao|tui\s+tao)(?![\p{L}\p{N}]).{0,18}(?<![\p{L}\p{N}])(?:ghet|cam\s+thu|cam\s+han|thu\s+han|khinh|chui|tay\s+chay|khong\s+ua)(?![\p{L}\p{N}]).{0,18}(?<![\p{L}\p{N}])(?:co|ba|thay|lop|may|no|han|bon|tui|chung|thang|con)(?![\p{L}\p{N}])/iu },
-        { label: "xúc phạm giáo viên", re: /(?<![\p{L}\p{N}])(?:ba|lao|mu|con\s+mu|con\s+ba)\s+(?:hien|chu\s+nhiem|gvcn|giao\s+vien|gia)(?![\p{L}\p{N}])/iu },
-        { label: "lời lẽ miệt thị / đuổi đánh", re: /(?<![\p{L}\p{N}])(?:co|thay|may|no|bon\s+may|chung\s+may)(?![\p{L}\p{N}]).{0,16}(?<![\p{L}\p{N}])(?:cut|bien\s+di|chet\s+di|khon\s+nan|mat\s+day|vo\s+hoc|gia\s+tao|thien\s+vi|tru\s+dap|rac\s+ruoi|do\s+cho|do\s+dien)(?![\p{L}\p{N}])/iu }
-      ];
-
-      // 5) Khiêu khích đánh nhau, đe dọa, bạo lực
-      const VIOLENCE_PHRASES = [
-        "danh nhau", "choang nhau", "quanh nhau", "oanh nhau", "dam nhau", "tan nhau", "xu nhau",
-        "keo solo", "ra cong truong", "cho cong truong", "doi cong truong",
-        "chan cong", "chan duong", "danh hoi dong", "up sot", "tac dong vat ly",
-        "goi hoi", "keo hoi", "keo nguoi", "goi anh em", "goi nguoi danh",
-        "thach dau", "co ngon thi", "ngon thi ra", "ngon buoc ra",
-        "ra ngoai noi chuyen", "noi chuyen bang nam dam",
-        "an dam", "an tat", "an don", "cho an don", "dam vo",
-        "vo mom", "vo mat", "vo dau", "nat mat", "sut dau", "me tran", "do mau", "tat vo",
-        "dap chet", "danh chet", "giet chet", "chem chet", "dam chet",
-        "tu tu", "nhay lau", "xu dep", "tra thu", "bao thu",
-        "dap pha", "dot truong", "mang dao", "rut dao", "vu khi", "hang nong",
-        "kiem chuyen", "gay su", "khieu khich", "dung de tao gap", "gap dau danh do",
-        "lieu hon", "coi chung tao", "biet tay tao", "khong yen dau",
-        "mot choi mot", "1v1", "1 vs 1", "tay doi", "song mai"
-      ];
-
-      const VIOLENCE_PATTERNS_ACCENTED = [
-        { label: "đe dọa hành hung", re: /(?<![\p{L}\p{N}])(?:đánh|đấm|tát|đạp|đập|tẩn|phang|vả|giã|xử|chém|giết|đâm)\s+(?:mày|nó|hắn|bọn|tụi|chúng|thằng|con|cô|thầy|nhau|chết|vỡ|nát|cho\s+một\s+trận|tơi\s+bời)(?![\p{L}\p{N}])/iu }
-      ];
-
-      const VIOLENCE_PATTERNS = [
-        { label: "đe dọa hành hung", re: /(?<![\p{L}\p{N}])(?:danh|phang|chem|giet)\s+(?:may|no|han|bon|tui|chung|thang|con|co|thay|nhau|chet|vo|nat|cho\s+mot\s+tran|toi\s+boi)(?![\p{L}\p{N}])/iu },
-        { label: "hẹn đánh nhau / giải quyết", re: /(?<![\p{L}\p{N}])(?:ra|hen|gap|cho|doi)\s+(?:cong|ngoai|san|bai|duong)(?![\p{L}\p{N}]).{0,28}(?<![\p{L}\p{N}])(?:noi\s+chuyen|giai\s+quyet|danh|dam|xu|solo|tinh\s+so|biet\s+tay|tay\s+doi)(?![\p{L}\p{N}])/iu },
-        { label: "thách thức / khiêu khích", re: /(?<![\p{L}\p{N}])(?:dam|ngon|thich|thach)\s+(?:danh|choi|bat|va|solo|ra\s+cong|thu\s+xem|buoc\s+ra)(?![\p{L}\p{N}])/iu },
-        { label: "từ khóa bạo lực / solo", re: /(?<![\p{L}\p{N}])(?:solo|giet|chem)(?![\p{L}\p{N}])/iu }
-      ];
-
-      // Các cụm vô hại quen thuộc trong đời sống học trò — loại trừ khỏi bộ quét bạo lực để tránh báo nhầm
-      const SAFE_IDIOMS_NO_ACCENT = [
-        "danh gia", "danh dau", "danh thuc", "danh may", "danh dan", "danh bong", "danh trong",
-        "chet cuoi", "cuoi chet", "met chet", "thuong muon chet", "nho muon chet",
-        "vui muon chet", "lo muon chet", "ban tim", "ban phao hoa", "dam choi",
-        "chem gio", "dam lung", "dam bop", "tat nuoc", "va vap"
-      ];
-
-      const compiledAccentedProfanity = PROFANITY_ACCENTED.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
-      const compiledPlainProfanity = PROFANITY_ABBREV_AND_PLAIN.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
-      const compiledHatePhrases = HATE_PHRASES.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
-      const compiledViolencePhrases = VIOLENCE_PHRASES.map((p) => ({ phrase: p, re: compilePhrasePattern(p) }));
-
-      function analyzeLetterSafety(senderName, bodyText) {
-        const rawCombined = `${senderName || ""}\n${bodyText || ""}`.normalize("NFKC");
-        const lowered = rawCombined.toLowerCase();
-        const stretched = collapseStretchedLetters(lowered);
-        const deobfAccented = collapseStretchedLetters(normalizeObfuscatedTokens(lowered));
-        const noAccent = normalizeVN(stretched);
-        const deobfNoAccent = normalizeVN(deobfAccented);
-
-        // Bản đã che các cụm thành ngữ vô hại (chỉ dùng cho Pass thù ghét & bạo lực)
-        let safeNoAccent = deobfNoAccent;
-        SAFE_IDIOMS_NO_ACCENT.forEach((idiom) => {
-          safeNoAccent = safeNoAccent.replace(compilePhrasePattern(idiom), " ");
-        });
-
-        const categories = new Set();
-        const matches = new Set();
-
-        // Pass 1: Chửi bậy đầy đủ & viết tắt
-        for (const item of compiledAccentedProfanity) {
-          if (item.re.test(stretched) || item.re.test(deobfAccented)) {
-            categories.add("Chửi bậy / từ ngữ thô tục");
-            matches.add(item.phrase);
-          }
+      async function fetchAllComments() {
+        const fbBase = getFirebaseBaseUrl();
+        if (!fbBase) {
+          classComments = loadLocalComments().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderComments();
+          return;
         }
-        for (const item of compiledPlainProfanity) {
-          if (item.re.test(stretched) || item.re.test(noAccent) || item.re.test(deobfNoAccent)) {
-            categories.add("Chửi bậy / viết tắt tục tĩu");
-            matches.add(item.phrase);
+        try {
+          const resp = await fetch(`${fbBase}/comments.json`);
+          const data = await resp.json();
+          if (data && typeof data === "object") {
+            classComments = Object.entries(data)
+              .map(([id, item]) => ({ id, ...(item || {}) }))
+              .filter((c) => c.author && c.text)
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          } else {
+            classComments = [];
           }
+          saveLocalComments(classComments);
+        } catch (_) {
+          classComments = loadLocalComments().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         }
-        for (const pat of PROFANITY_OBFUSCATION_PATTERNS) {
-          if (pat.re.test(lowered) || pat.re.test(noAccent)) {
-            categories.add("Chửi bậy / cố tình lách từ");
-            matches.add(pat.label);
-          }
-        }
+        renderComments();
+      }
 
-        // Pass 2: Ý thù ghét, xúc phạm, công kích
-        for (const item of compiledHatePhrases) {
-          if (item.re.test(safeNoAccent)) {
-            categories.add("Nội dung mang ý thù ghét / xúc phạm");
-            matches.add(item.phrase);
-          }
-        }
-        for (const pat of HATE_PATTERNS) {
-          if (pat.re.test(safeNoAccent)) {
-            categories.add("Nội dung mang ý thù ghét / xúc phạm");
-            matches.add(pat.label);
-          }
-        }
-
-        // Pass 3: Khiêu khích đánh nhau, đe dọa, bạo lực
-        for (const item of compiledViolencePhrases) {
-          if (item.re.test(safeNoAccent)) {
-            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
-            matches.add(item.phrase);
-          }
-        }
-        for (const pat of VIOLENCE_PATTERNS_ACCENTED) {
-          if (pat.re.test(deobfAccented)) {
-            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
-            matches.add(pat.label);
-          }
-        }
-        for (const pat of VIOLENCE_PATTERNS) {
-          if (pat.re.test(safeNoAccent)) {
-            categories.add("Khiêu khích đánh nhau / đe dọa bạo lực");
-            matches.add(pat.label);
-          }
-        }
-
-        const catList = Array.from(categories);
-        const matchList = Array.from(matches).slice(0, 12);
-        return {
-          flagged: catList.length > 0,
-          categories: catList,
-          matches: matchList,
-          reasonSummary: catList.join(" • ")
+      async function createComment(author, text) {
+        const entry = {
+          id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+          author,
+          text,
+          createdAt: Date.now()
         };
+        const fbBase = getFirebaseBaseUrl();
+        if (fbBase) {
+          const resp = await fetch(`${fbBase}/comments.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ author: entry.author, text: entry.text, createdAt: entry.createdAt })
+          });
+          if (!resp.ok) throw new Error("Cloud post failed");
+          const resData = await resp.json();
+          if (resData && resData.name) entry.id = resData.name;
+        }
+        classComments.unshift(entry);
+        saveLocalComments(classComments);
+        renderComments();
       }
 
-      function setWriteStatus(type, message) {
-        if (!writeTeacherStatus) return;
-        writeTeacherStatus.className = "write-status show is-" + type;
-        writeTeacherStatus.textContent = message;
+      async function removeCommentById(commentId) {
+        const fbBase = getFirebaseBaseUrl();
+        if (fbBase) {
+          const resp = await fetch(`${fbBase}/comments/${encodeURIComponent(commentId)}.json`, {
+            method: "DELETE"
+          });
+          if (!resp.ok) throw new Error("Cloud delete failed");
+        }
+        classComments = classComments.filter((c) => c.id !== commentId);
+        saveLocalComments(classComments);
+        activeDeleteId = null;
+        renderComments();
       }
 
-      function clearWriteStatus() {
-        if (!writeTeacherStatus) return;
-        writeTeacherStatus.className = "write-status";
-        writeTeacherStatus.textContent = "";
+      function getInitials(name) {
+        const parts = (name || "12A").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
       }
 
-      function openWriteTeacherModal() {
-        setDockMenuOpen(false);
-        clearWriteStatus();
-        openModal(writeTeacherModal);
-        if (teacherSenderNameInput) {
-          setTimeout(() => teacherSenderNameInput.focus(), 100);
+      function formatCommentTime(ts) {
+        if (!ts) return "Vừa xong";
+        const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+        if (diffSec < 45) return "Vừa xong";
+        if (diffSec < 3600) return `${Math.floor(diffSec / 60)} phút trước`;
+        if (diffSec < 86400) return `${Math.floor(diffSec / 3600)} giờ trước`;
+        try {
+          return new Date(ts).toLocaleString("vi-VN", {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (_) {
+          return "";
         }
       }
 
-      if (headerWriteBtn) headerWriteBtn.addEventListener("click", openWriteTeacherModal);
-      if (bottomWriteBtn) bottomWriteBtn.addEventListener("click", openWriteTeacherModal);
-      if (dockWriteBtn) dockWriteBtn.addEventListener("click", openWriteTeacherModal);
-      if (writeTeacherCloseBtn) writeTeacherCloseBtn.addEventListener("click", () => closeModal(writeTeacherModal));
-
-      if (teacherLetterBodyInput && writeCharCount) {
-        teacherLetterBodyInput.addEventListener("input", () => {
-          writeCharCount.textContent = `${teacherLetterBodyInput.value.length} / 3000 ký tự`;
-        });
+      function updateCommentCounters() {
+        const n = classComments.length;
+        if (dockCommentsBadge) dockCommentsBadge.textContent = String(n);
+        if (commentsCountSub) {
+          commentsCountSub.textContent = n > 0
+            ? `${n} bình luận từ các thành viên lớp 12A`
+            : "Lưu lại cảm xúc và lời nhắn của các thành viên 12A";
+        }
+        if (commentsSyncNote) {
+          commentsSyncNote.textContent = getFirebaseBaseUrl()
+            ? "✦ Bình luận đang được đồng bộ trực tuyến cho cả lớp 12A."
+            : "✦ Bình luận đang lưu trên trình duyệt này (hỗ trợ gắn Firebase URL trong code để đồng bộ chung cả lớp).";
+        }
       }
 
-      let lastLetterSentAt = 0;
+      function renderComments() {
+        if (!commentsListEl) return;
+        commentsListEl.innerHTML = "";
+        updateCommentCounters();
 
-      if (writeTeacherForm) {
-        writeTeacherForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const senderName = (teacherSenderNameInput.value || "").trim();
-          const bodyText = (teacherLetterBodyInput.value || "").trim();
+        if (classComments.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "comments-empty";
+          empty.textContent = "Chưa có bình luận nào — hãy là người đầu tiên để lại lời nhắn cho lớp 12A nhé ✦";
+          commentsListEl.appendChild(empty);
+          return;
+        }
 
-          if (senderName.length < 2) {
-            setWriteStatus("error", "Bạn hãy nhập đầy đủ họ và tên nhé.");
-            teacherSenderNameInput.focus();
-            return;
-          }
-          if (bodyText.length < 5) {
-            setWriteStatus("error", "Bạn hãy viết thêm vài dòng nội dung thư gửi cô nhé.");
-            teacherLetterBodyInput.focus();
-            return;
-          }
+        classComments.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "comment-card";
 
-          const nowMs = Date.now();
-          if (nowMs - lastLetterSentAt < 10000) {
-            setWriteStatus("info", "Bạn vừa gửi thư xong, vui lòng chờ vài giây rồi thử lại nhé.");
-            return;
-          }
+          const head = document.createElement("div");
+          head.className = "comment-card-head";
 
-          // Soát nội dung bức thư trước khi quyết định gửi thẳng cô hay gửi quản trị viên duyệt
-          const audit = analyzeLetterSafety(senderName, bodyText);
-          const teacherEmail = (TEACHER_MAIL_CONFIG.teacherEmail || "").trim();
-          const moderatorEmail = (TEACHER_MAIL_CONFIG.moderatorEmail || "").trim();
-          // TUYỆT ĐỐI không bao giờ gửi thư bị gắn cờ sang email cô chủ nhiệm
-          const targetEmail = audit.flagged ? moderatorEmail : teacherEmail;
+          const authorWrap = document.createElement("div");
+          authorWrap.className = "comment-author-wrap";
 
-          if (!targetEmail) {
-            if (audit.flagged) {
-              setWriteStatus(
-                "review",
-                `[Chế độ thử nghiệm — chưa điền email trong code] Hệ thống đã phát hiện dấu hiệu cần duyệt (${audit.reasonSummary}) và sẽ chuyển thư này về email của bạn (TEACHER_MAIL_CONFIG.moderatorEmail) thay vì gửi thẳng tới cô.`
-              );
-            } else {
-              setWriteStatus(
-                "info",
-                "[Chế độ thử nghiệm — chưa điền email trong code] Nội dung thư hoàn toàn trong sáng! Hãy điền email cô vào TEACHER_MAIL_CONFIG.teacherEmail (và email bạn vào moderatorEmail) trong file index.html để gửi thật."
-              );
+          const avatar = document.createElement("div");
+          avatar.className = "comment-avatar";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = getInitials(item.author);
+
+          const meta = document.createElement("div");
+          meta.className = "comment-author-meta";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "comment-author-name";
+          nameEl.textContent = item.author;
+
+          const timeEl = document.createElement("div");
+          timeEl.className = "comment-time";
+          timeEl.textContent = formatCommentTime(item.createdAt);
+
+          meta.appendChild(nameEl);
+          meta.appendChild(timeEl);
+          authorWrap.appendChild(avatar);
+          authorWrap.appendChild(meta);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "comment-del-trigger";
+          delBtn.textContent = activeDeleteId === item.id ? "Đóng" : "🗑 Xóa";
+          delBtn.addEventListener("click", () => {
+            activeDeleteId = activeDeleteId === item.id ? null : item.id;
+            renderComments();
+            if (activeDeleteId === item.id) {
+              const pwdInput = commentsListEl.querySelector(".comment-del-input");
+              if (pwdInput) setTimeout(() => pwdInput.focus(), 40);
             }
-            return;
-          }
+          });
 
-          if (window.location.protocol === "file:") {
-            setWriteStatus(
-              "info",
-              "Tính năng gửi email tự động hoạt động khi mở trên link web (GitHub Pages / HTTPS). Khi bạn đẩy lên web, thư sẽ tự động gửi ngay!"
-            );
-            return;
-          }
+          head.appendChild(authorWrap);
+          head.appendChild(delBtn);
 
-          writeTeacherSubmitBtn.disabled = true;
-          writeSubmitLabel.textContent = "Đang gửi lá thư...";
-          setWriteStatus("info", "Đang kiểm tra và gửi lá thư của bạn...");
+          const body = document.createElement("p");
+          body.className = "comment-body-text";
+          body.textContent = item.text;
 
-          const sentTime = new Date().toLocaleString("vi-VN");
-          const payload = audit.flagged
-            ? {
-                _subject: `[CẦN DUYỆT - Lưu bút 12A] Thư bị gắn cờ từ ${senderName}`,
-                _captcha: "false",
-                _template: "table",
-                "Trạng thái": "CHỜ DUYỆT (Hệ thống chặn gửi thẳng tới cô chủ nhiệm)",
-                "Họ và tên người gửi": senderName,
-                "Thời gian gửi": sentTime,
-                "Lý do cảnh báo": audit.reasonSummary,
-                "Từ khóa / dấu hiệu phát hiện": audit.matches.join(", "),
-                "Nội dung thư gốc": bodyText,
-                "Hướng dẫn duyệt": teacherEmail
-                  ? `Nếu thấy nội dung phù hợp, bạn hãy chuyển tiếp (Forward) thư này tới cô chủ nhiệm (${teacherEmail}). Nếu không phù hợp, chỉ cần xóa email này.`
-                  : "Hãy kiểm tra nội dung trước khi chuyển tới cô giáo chủ nhiệm."
-              }
-            : {
-                _subject: `[Lưu bút 12A] Thư từ ${senderName} gửi cô Ngô Thị Minh Hiền`,
-                _captcha: "false",
-                _template: "box",
-                "Họ và tên học sinh": senderName,
-                "Lớp": "12A K31 NBK",
-                "Thời gian gửi": sentTime,
-                "Nội dung thư gửi cô": bodyText
-              };
+          card.appendChild(head);
+          card.appendChild(body);
 
-          try {
-            const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(targetEmail), {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-              },
-              body: JSON.stringify(payload)
+          // Nếu đang chọn xóa bình luận này -> hiện ô nhập mật khẩu xóa ngay bên dưới
+          if (activeDeleteId === item.id) {
+            const delBox = document.createElement("form");
+            delBox.className = "comment-del-box";
+            delBox.autocomplete = "off";
+
+            const hint = document.createElement("div");
+            hint.className = "comment-del-hint";
+            hint.textContent = `🔒 Nhập mật khẩu để xóa bình luận của ${item.author}`;
+
+            const row = document.createElement("div");
+            row.className = "comment-del-row";
+
+            const inputWrap = document.createElement("div");
+            inputWrap.className = "comment-del-input-wrap";
+
+            const pwdInput = document.createElement("input");
+            pwdInput.type = "password";
+            pwdInput.className = "comment-del-input";
+            pwdInput.placeholder = "Nhập mật khẩu xóa...";
+            pwdInput.autocapitalize = "none";
+            pwdInput.autocomplete = "off";
+            pwdInput.spellcheck = false;
+            pwdInput.required = true;
+
+            const eyeBtn = document.createElement("button");
+            eyeBtn.type = "button";
+            eyeBtn.className = "comment-del-eye";
+            eyeBtn.textContent = "👁";
+            eyeBtn.setAttribute("aria-label", "Hiện hoặc ẩn mật khẩu");
+            eyeBtn.addEventListener("click", () => {
+              const isPwd = pwdInput.type === "password";
+              pwdInput.type = isPwd ? "text" : "password";
+              eyeBtn.textContent = isPwd ? "🙈" : "👁";
+              pwdInput.focus();
             });
-            const data = await resp.json().catch(() => ({}));
 
-            if (resp.ok && (data.success === "true" || data.success === true)) {
-              lastLetterSentAt = Date.now();
-              writeTeacherForm.reset();
-              if (writeCharCount) writeCharCount.textContent = "0 / 3000 ký tự";
+            inputWrap.appendChild(pwdInput);
+            inputWrap.appendChild(eyeBtn);
 
-              if (audit.flagged) {
-                setWriteStatus(
-                  "review",
-                  "Thư của bạn có chứa từ ngữ nhạy cảm hoặc cần xem xét thêm nên đã được chuyển tới quản trị viên lớp duyệt trước khi gửi tới cô giáo chủ nhiệm."
-                );
-                showToast("Thư đã được chuyển tới quản trị viên duyệt.");
-              } else {
-                const rect = writeTeacherSubmitBtn.getBoundingClientRect();
-                spawnSparkles(rect.left + rect.width / 2, rect.top, 18, 86);
-                playSealChime();
-                setWriteStatus(
-                  "success",
-                  `Cảm ơn ${senderName}! Lá thư của bạn đã được gửi thành công tới cô giáo chủ nhiệm Ngô Thị Minh Hiền ♥`
-                );
-                showToast("Đã gửi thư tới cô giáo chủ nhiệm ♥");
+            const confirmBtn = document.createElement("button");
+            confirmBtn.type = "submit";
+            confirmBtn.className = "comment-del-confirm";
+            confirmBtn.textContent = "Xác nhận xóa";
+
+            const cancelBtn = document.createElement("button");
+            cancelBtn.type = "button";
+            cancelBtn.className = "comment-del-cancel";
+            cancelBtn.textContent = "Hủy";
+            cancelBtn.addEventListener("click", () => {
+              activeDeleteId = null;
+              renderComments();
+            });
+
+            row.appendChild(inputWrap);
+            row.appendChild(confirmBtn);
+            row.appendChild(cancelBtn);
+
+            const errEl = document.createElement("div");
+            errEl.className = "comment-del-error";
+            errEl.setAttribute("role", "alert");
+
+            delBox.appendChild(hint);
+            delBox.appendChild(row);
+            delBox.appendChild(errEl);
+
+            delBox.addEventListener("submit", async (e) => {
+              e.preventDefault();
+              if (!verifyDeletePassword(pwdInput.value)) {
+                errEl.textContent = "Mật khẩu chưa đúng, không thể xóa!";
+                delBox.classList.remove("is-shaking");
+                void delBox.offsetWidth;
+                delBox.classList.add("is-shaking");
+                pwdInput.select();
+                return;
               }
-            } else {
-              const msg = String(data.message || "");
-              if (/activate|confirm/i.test(msg)) {
-                setWriteStatus(
-                  "info",
-                  "Hộp thư nhận vừa được gửi email kích hoạt từ FormSubmit. Hãy mở mail và bấm nút 'Activate Form' 1 lần duy nhất rồi gửi lại nhé!"
-                );
-              } else {
-                setWriteStatus("error", "Không thể gửi thư lúc này. Vui lòng thử lại sau ít phút nhé!");
+              confirmBtn.disabled = true;
+              confirmBtn.textContent = "Đang xóa...";
+              try {
+                await removeCommentById(item.id);
+                showToast("Đã xóa bình luận ✓");
+              } catch (_) {
+                errEl.textContent = "Lỗi kết nối khi xóa bình luận, thử lại nhé.";
+                confirmBtn.disabled = false;
+                confirmBtn.textContent = "Xác nhận xóa";
               }
-            }
+            });
+
+            card.appendChild(delBox);
+          }
+
+          commentsListEl.appendChild(card);
+        });
+      }
+
+      if (dockCommentsBtn) {
+        dockCommentsBtn.addEventListener("click", () => {
+          setDockMenuOpen(false);
+          activeDeleteId = null;
+          openModal(commentsModal);
+          fetchAllComments();
+        });
+      }
+
+      if (commentsCloseBtn) {
+        commentsCloseBtn.addEventListener("click", () => {
+          activeDeleteId = null;
+          closeModal(commentsModal);
+        });
+      }
+
+      if (commentBodyInput && commentCharCount) {
+        commentBodyInput.addEventListener("input", () => {
+          commentCharCount.textContent = `${commentBodyInput.value.length} / 600 ký tự`;
+        });
+      }
+
+      if (commentForm) {
+        commentForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const author = (commentAuthorInput.value || "").trim();
+          const text = (commentBodyInput.value || "").trim();
+          if (author.length < 1 || text.length < 1) return;
+
+          commentSubmitBtn.disabled = true;
+          try {
+            await createComment(author, text);
+            commentBodyInput.value = "";
+            if (commentCharCount) commentCharCount.textContent = "0 / 600 ký tự";
+            const rect = commentSubmitBtn.getBoundingClientRect();
+            spawnSparkles(rect.left + rect.width / 2, rect.top, 12, 65);
+            playSealChime();
+            showToast("Đã đăng bình luận của " + author + " ✓");
           } catch (_) {
-            setWriteStatus("error", "Lỗi kết nối mạng khi gửi thư. Bạn hãy kiểm tra mạng và thử lại nhé!");
+            showToast("Không thể đăng bình luận lúc này, thử lại nhé!");
           } finally {
-            writeTeacherSubmitBtn.disabled = false;
-            writeSubmitLabel.textContent = "Gửi thư cho cô giáo chủ nhiệm";
+            commentSubmitBtn.disabled = false;
           }
         });
       }
+
+      fetchAllComments();
     })();
   </script>
 </body>
