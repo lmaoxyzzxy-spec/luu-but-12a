@@ -3418,8 +3418,8 @@
     }
 
     .flip-crest {
-      width: 54px;
-      height: 54px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
       color: #fff8ee;
@@ -3429,8 +3429,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px var(--btn-shadow), inset 0 0 0 3px rgba(255, 244, 224, 0.28);
+      box-shadow: 0 6px 14px var(--btn-shadow), 0 0 0 2.5px var(--accent-gold);
       margin: 2px 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .flip-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+      filter: sepia(0.14) contrast(1.04);
     }
 
     .flip-name {
@@ -3679,13 +3690,15 @@
     .sig-pad-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 2.4 / 1;
-      min-height: 165px;
+      height: 224px;
       border-radius: 10px;
       border: 1.5px dashed var(--border-subtle);
       background: var(--paper-light);
       overflow: hidden;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       cursor: crosshair;
       box-shadow: inset 0 0 20px var(--paper-inset-2);
     }
@@ -3699,18 +3712,26 @@
       height: 1px;
       background: var(--paper-inner-border);
       pointer-events: none;
+      z-index: 1;
     }
 
     #sig-canvas {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
+      z-index: 3;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: crosshair;
     }
 
     .sig-watermark {
       position: absolute;
       inset: 0;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3722,6 +3743,13 @@
       opacity: 0.45;
       pointer-events: none;
       transition: opacity 0.25s ease;
+    }
+
+    .sig-stroke-status {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      font-style: italic;
+      margin-right: auto;
     }
 
     .sig-watermark.hidden {
@@ -3801,7 +3829,10 @@
 
     .sig-submit-row {
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .signatures-grid {
@@ -4163,6 +4194,502 @@
       gap: 10px;
     }
 
+    /* =====================================================================
+       VINTAGE 16MM / SUPER-8 FILM TRAILER CINEMA OVERLAY
+       ===================================================================== */
+    .trailer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      background: #090705;
+      color: #f6ead4;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .trailer-overlay.active {
+      display: flex;
+    }
+
+    .trailer-overlay.visible {
+      opacity: 1;
+    }
+
+    /* Đường đục lỗ cuộn phim 16mm hai bên mép */
+    .film-sprocket {
+      position: absolute;
+      top: -64px;
+      bottom: -64px;
+      width: 28px;
+      z-index: 8;
+      background: #060403;
+      pointer-events: none;
+      opacity: 0.88;
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 14px,
+        rgba(224, 194, 146, 0.24) 14px,
+        rgba(224, 194, 146, 0.24) 30px,
+        transparent 30px,
+        transparent 48px
+      );
+      animation: sprocketRoll 1.4s linear infinite;
+    }
+
+    .film-sprocket.left {
+      left: 0;
+      border-right: 1px solid rgba(214, 174, 114, 0.16);
+    }
+
+    .film-sprocket.right {
+      right: 0;
+      border-left: 1px solid rgba(214, 174, 114, 0.16);
+    }
+
+    .trailer-overlay.is-paused .film-sprocket,
+    .trailer-overlay.is-paused .trailer-layer-img {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes sprocketRoll {
+      from { transform: translateY(0); }
+      to { transform: translateY(48px); }
+    }
+
+    .trailer-stage {
+      position: absolute;
+      inset: 0 28px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1b130d 0%, #090705 100%);
+    }
+
+    /* Hai lớp ảnh xen kẽ để chuyển cảnh mềm mượt không nhấp nháy */
+    .trailer-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.85s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .trailer-slide.is-shown {
+      opacity: 1;
+    }
+
+    .trailer-bg-blur {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(22px) sepia(0.5) brightness(0.34) contrast(1.08);
+      transform: scale(1.08);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .trailer-slide.is-portrait .trailer-bg-blur {
+      opacity: 1;
+    }
+
+    /* Chế độ ảnh ngang toàn màn hình kiểu 16mm Kodak */
+    .trailer-slide:not(.is-portrait) .trailer-layer-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 35%;
+      filter: sepia(0.34) contrast(1.1) saturate(0.84) brightness(0.92);
+      will-change: transform;
+    }
+
+    /* Chế độ ảnh chân dung từng thành viên (khung ảnh phim đứng sang trọng, không bao giờ cắt mặt) */
+    .trailer-portrait-frame {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .trailer-slide.is-portrait .trailer-portrait-frame {
+      width: min(410px, 74vw);
+      height: min(540px, 60vh);
+      height: min(540px, 60dvh);
+      margin-bottom: 62px;
+      padding: 10px 10px 14px;
+      border-radius: 6px;
+      background: linear-gradient(160deg, #f3e6ce, #dfd0b2);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 240, 206, 0.35),
+        inset 0 0 18px rgba(120, 82, 42, 0.24);
+      overflow: hidden;
+    }
+
+    .trailer-slide.is-portrait .trailer-layer-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 16%;
+      border-radius: 3px;
+      filter: sepia(0.24) contrast(1.08) saturate(0.9) brightness(0.96);
+      will-change: transform;
+    }
+
+    @keyframes kenZoomIn {
+      from { transform: scale(1.01) translate3d(0, 0, 0); }
+      to { transform: scale(1.11) translate3d(0, -1.2%, 0); }
+    }
+    @keyframes kenZoomOut {
+      from { transform: scale(1.11) translate3d(0, -1%, 0); }
+      to { transform: scale(1.01) translate3d(0, 0, 0); }
+    }
+    @keyframes kenPanRight {
+      from { transform: scale(1.08) translate3d(-2.2%, 0, 0); }
+      to { transform: scale(1.08) translate3d(2.2%, 0, 0); }
+    }
+    @keyframes kenPanLeft {
+      from { transform: scale(1.08) translate3d(2.2%, 0, 0); }
+      to { transform: scale(1.08) translate3d(-2.2%, 0, 0); }
+    }
+
+    .ken-zoom-in { animation: kenZoomIn 9s ease-out forwards; }
+    .ken-zoom-out { animation: kenZoomOut 9s ease-out forwards; }
+    .ken-pan-right { animation: kenPanRight 9.5s ease-in-out forwards; }
+    .ken-pan-left { animation: kenPanLeft 9.5s ease-in-out forwards; }
+
+    /* Ánh sáng cháy phim cổ điển (light leak) mỗi lần chuyển cảnh */
+    .trailer-light-leak {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 18% 35%, rgba(255, 166, 72, 0.62), transparent 52%),
+        radial-gradient(circle at 85% 65%, rgba(235, 92, 46, 0.45), transparent 55%);
+      mix-blend-mode: screen;
+      transition: opacity 0.42s ease;
+    }
+
+    .trailer-light-leak.flash {
+      opacity: 0.78;
+    }
+
+    /* Lớp canvas hạt phim 16mm, xước dọc, bụi & độ nhấp nháy đèn chiếu */
+    #trailer-film-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Viền tối ống kính vintage + scrim dưới cho phụ đề cực rõ */
+    .trailer-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 42%, rgba(8, 5, 3, 0.78) 100%),
+        linear-gradient(180deg, rgba(8, 5, 3, 0.62) 0%, transparent 22%, transparent 62%, rgba(8, 5, 3, 0.92) 100%);
+    }
+
+    /* Màn đếm ngược đầu cuộn phim 3-2-1 cổ điển */
+    .trailer-leader {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, #261d14 0%, #0d0906 78%);
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .trailer-leader.hidden {
+      opacity: 0;
+    }
+
+    .leader-ring {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(242, 218, 174, 0.65);
+      box-shadow: 0 0 0 12px rgba(242, 218, 174, 0.12), inset 0 0 0 10px rgba(242, 218, 174, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-family: "Playfair Display", serif;
+      font-size: 4.2rem;
+      font-weight: 700;
+      color: #f6e4c1;
+      text-shadow: 0 2px 18px rgba(236, 178, 86, 0.45);
+    }
+
+    .leader-ring::before,
+    .leader-ring::after {
+      content: "";
+      position: absolute;
+      background: rgba(242, 218, 174, 0.34);
+    }
+
+    .leader-ring::before { width: 100%; height: 1px; top: 50%; left: 0; }
+    .leader-ring::after { height: 100%; width: 1px; left: 50%; top: 0; }
+
+    .leader-label {
+      font-family: "Lora", serif;
+      font-size: 0.82rem;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: rgba(242, 218, 174, 0.8);
+    }
+
+    /* Thanh trên cùng của máy chiếu phim */
+    .trailer-top-hud {
+      position: absolute;
+      top: 16px;
+      left: 42px;
+      right: 42px;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .trailer-reel-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(18, 12, 8, 0.66);
+      border: 1px solid rgba(235, 198, 134, 0.34);
+      font-size: 0.72rem;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #ecd09e;
+      font-weight: 600;
+    }
+
+    .reel-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e05a47;
+      box-shadow: 0 0 8px #e05a47;
+      animation: recBlink 1.3s ease-in-out infinite;
+    }
+
+    @keyframes recBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .trailer-timecode {
+      font-family: "Lora", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 1px;
+      color: rgba(242, 222, 186, 0.85);
+      background: rgba(18, 12, 8, 0.56);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 198, 134, 0.22);
+    }
+
+    /* Bảng tên + Phụ đề điện ảnh cổ điển ở phần dưới */
+    .trailer-caption-zone {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 76px;
+      z-index: 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .trailer-era-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #e6b86a;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .trailer-name-badge {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.16rem, 3.2vw, 1.56rem);
+      font-weight: 700;
+      color: #fff6e4;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+      line-height: 1.25;
+    }
+
+    .trailer-subtitle {
+      max-width: min(740px, 92%);
+      margin: 2px 0 0;
+      font-family: "Lora", serif;
+      font-style: italic;
+      font-size: clamp(0.9rem, 2.3vw, 1.08rem);
+      line-height: 1.55;
+      color: #f4e6cc;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+    }
+
+    /* Nút bật tiếng dự phòng nếu trình duyệt chặn autoplay */
+    .trailer-unmute-prompt {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 206, 142, 0.7);
+      background: rgba(24, 16, 10, 0.88);
+      color: #fff5e1;
+      font-family: "Lora", serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+
+    .trailer-unmute-prompt.show {
+      display: inline-flex;
+    }
+
+    /* Nút SKIP BỎ QUA ở GÓC DƯỚI BÊN TRÁI MÀN HÌNH theo đúng yêu cầu */
+    .trailer-skip-btn {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 11;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 206, 142, 0.55);
+      background: rgba(24, 16, 10, 0.78);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      color: #fff3db;
+      font-family: "Lora", serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .trailer-skip-btn:hover {
+      background: rgba(152, 65, 44, 0.92);
+      border-color: #f6d598;
+      transform: translateY(-2px);
+    }
+
+    /* Cụm nút Tạm dừng / Tắt tiếng góc dưới phải của trailer */
+    .trailer-controls-right {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      z-index: 11;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trailer-ctrl-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 206, 142, 0.42);
+      background: rgba(24, 16, 10, 0.72);
+      color: #f8ebd2;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .trailer-ctrl-btn:hover {
+      background: rgba(152, 65, 44, 0.86);
+      transform: scale(1.06);
+    }
+
+    /* Thanh tiến độ cuộn phim sát mép dưới (có thể bấm tua) */
+    .trailer-progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      z-index: 12;
+      background: rgba(242, 212, 160, 0.18);
+      cursor: pointer;
+      transition: height 0.18s ease;
+    }
+
+    .trailer-progress-bar:hover {
+      height: 8px;
+    }
+
+    .trailer-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d89b42, #f4d38a);
+      box-shadow: 0 0 10px rgba(244, 211, 138, 0.6);
+      transition: width 0.12s linear;
+    }
+
+    @media (max-width: 560px) {
+      .film-sprocket { width: 14px; }
+      .trailer-stage { inset: 0 14px; }
+      .trailer-top-hud { top: 12px; left: 20px; right: 20px; }
+      .trailer-reel-tag { font-size: 0.62rem; padding: 3px 9px; letter-spacing: 0.9px; }
+      .trailer-caption-zone { left: 20px; right: 20px; bottom: 72px; }
+      .trailer-slide.is-portrait .trailer-portrait-frame {
+        width: min(310px, 78vw);
+        height: min(410px, 50dvh);
+        margin-bottom: 92px;
+      }
+      .trailer-skip-btn { left: 14px; bottom: 16px; padding: 8px 14px; font-size: 0.8rem; }
+      .trailer-controls-right { right: 14px; bottom: 16px; }
+      .sig-pad-wrap { height: 192px; }
+    }
+
     /* Thanh chỉnh âm lượng mini gắn liền đĩa nhạc */
     .music-dock-row {
       display: flex;
@@ -4275,6 +4802,7 @@
       .floating-dock,
       .spotlight-bar,
       .toast-banner,
+      .trailer-overlay,
       .modal-backdrop,
       .washi-tape,
       .header-finder-btn,
@@ -4387,6 +4915,73 @@
       <span class="chapter-pill-count" id="nav-comments-count">0</span>
     </button>
   </nav>
+
+  <!-- TRAILER PHIM CỔ ĐIỂN 16MM KHI MỞ LÁ THƯ (GIỌNG ĐỌC AI CÔ HIỀN + ẢNH LỚP & 19 CHÂN DUNG) -->
+  <audio id="trailer-voice-audio" preload="auto">
+    <source src="trailer-assets/trailer-voice.mp3" type="audio/mpeg" />
+  </audio>
+  <section class="trailer-overlay" id="trailer-overlay" role="dialog" aria-modal="true" aria-label="Trailer phim cổ điển Lưu bút 12A">
+    <div class="film-sprocket left" aria-hidden="true"></div>
+    <div class="film-sprocket right" aria-hidden="true"></div>
+
+    <div class="trailer-stage" id="trailer-stage">
+      <div class="trailer-slide" id="trailer-slide-a">
+        <img class="trailer-bg-blur" alt="" aria-hidden="true" />
+        <div class="trailer-portrait-frame">
+          <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+        </div>
+      </div>
+      <div class="trailer-slide" id="trailer-slide-b">
+        <img class="trailer-bg-blur" alt="" aria-hidden="true" />
+        <div class="trailer-portrait-frame">
+          <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+        </div>
+      </div>
+
+      <div class="trailer-light-leak" id="trailer-light-leak" aria-hidden="true"></div>
+      <canvas id="trailer-film-canvas" aria-hidden="true"></canvas>
+      <div class="trailer-vignette" aria-hidden="true"></div>
+
+      <div class="trailer-leader" id="trailer-leader" aria-hidden="true">
+        <div class="leader-ring" id="trailer-leader-num">3</div>
+        <div class="leader-label">REEL 12A • K31 NBK • 16MM FILM</div>
+      </div>
+    </div>
+
+    <div class="trailer-top-hud">
+      <div class="trailer-reel-tag">
+        <span class="reel-rec-dot" aria-hidden="true"></span>
+        <span>KODAK 16MM • LƯU BÚT 12A</span>
+      </div>
+      <div class="trailer-timecode" id="trailer-timecode">00:00 / 03:35</div>
+    </div>
+
+    <button class="trailer-unmute-prompt" id="trailer-unmute-prompt" type="button">
+      <span>🔊</span>
+      <span>Chạm để bật giọng đọc cô Hiền</span>
+    </button>
+
+    <div class="trailer-caption-zone">
+      <div class="trailer-era-kicker" id="trailer-era-kicker">CUỘN PHIM THANH XUÂN • 12A K31 NBK</div>
+      <div class="trailer-name-badge" id="trailer-name-badge">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</div>
+      <p class="trailer-subtitle" id="trailer-subtitle">“Chào các con của cô... cô là cô Hiền đây.”</p>
+    </div>
+
+    <!-- NÚT SKIP Ở GÓC DƯỚI BÊN TRÁI MÀN HÌNH -->
+    <button class="trailer-skip-btn" id="trailer-skip-btn" type="button" aria-label="Bỏ qua trailer để đọc thư ngay">
+      <span>⏭</span>
+      <span>Bỏ qua trailer</span>
+    </button>
+
+    <div class="trailer-controls-right">
+      <button class="trailer-ctrl-btn" id="trailer-pause-btn" type="button" title="Tạm dừng / Phát tiếp" aria-label="Tạm dừng hoặc phát tiếp trailer">⏸</button>
+      <button class="trailer-ctrl-btn" id="trailer-mute-btn" type="button" title="Bật / Tắt giọng đọc" aria-label="Bật hoặc tắt giọng đọc">🔊</button>
+    </div>
+
+    <div class="trailer-progress-bar" id="trailer-progress-bar" title="Bấm để tua cuộn phim">
+      <div class="trailer-progress-fill" id="trailer-progress-fill"></div>
+    </div>
+  </section>
 
 
   <!-- NHẠC NỀN TÙY CHỌN: Tải file nhac.mp3 lên cùng thư mục GitHub để dùng nhạc riêng -->
@@ -5077,6 +5672,7 @@
             </div>
 
             <div class="sig-submit-row">
+              <span class="sig-stroke-status" id="sig-stroke-status">Chạm giữ và kéo trong khung giấy để ký tên ✒</span>
               <button type="submit" class="comment-submit-btn" id="sig-submit-btn">
                 <span>✒</span>
                 <span>Lưu chữ ký lên sổ 12A</span>
@@ -5137,6 +5733,10 @@
           <span>✒</span>
           <span>Ký tên lưu bút</span>
           <span class="dock-count-badge" id="dock-sig-badge">0</span>
+        </button>
+        <button class="dock-menu-item" id="dock-trailer-btn" type="button" role="menuitem" aria-label="Xem lại Trailer phim cổ điển 12A">
+          <span>🎞</span>
+          <span>Xem lại Trailer 12A</span>
         </button>
         <button class="dock-menu-item" id="dock-appearance-btn" type="button" role="menuitem" aria-label="Tùy chỉnh giao diện">
           <span>🎨</span>
@@ -5552,7 +6152,28 @@
       const sigProgressFraction = document.getElementById("sig-progress-fraction");
       const sigProgressFill = document.getElementById("sig-progress-fill");
       const sigRosterChips = document.getElementById("sig-roster-chips");
+      const sigStrokeStatus = document.getElementById("sig-stroke-status");
+      const dockTrailerBtn = document.getElementById("dock-trailer-btn");
+      const trailerVoiceAudio = document.getElementById("trailer-voice-audio");
+      const trailerOverlay = document.getElementById("trailer-overlay");
+      const trailerSlideA = document.getElementById("trailer-slide-a");
+      const trailerSlideB = document.getElementById("trailer-slide-b");
+      const trailerLightLeak = document.getElementById("trailer-light-leak");
+      const trailerFilmCanvas = document.getElementById("trailer-film-canvas");
+      const trailerLeader = document.getElementById("trailer-leader");
+      const trailerLeaderNum = document.getElementById("trailer-leader-num");
+      const trailerEraKicker = document.getElementById("trailer-era-kicker");
+      const trailerNameBadge = document.getElementById("trailer-name-badge");
+      const trailerSubtitle = document.getElementById("trailer-subtitle");
+      const trailerTimecode = document.getElementById("trailer-timecode");
+      const trailerUnmutePrompt = document.getElementById("trailer-unmute-prompt");
+      const trailerSkipBtn = document.getElementById("trailer-skip-btn");
+      const trailerPauseBtn = document.getElementById("trailer-pause-btn");
+      const trailerMuteBtn = document.getElementById("trailer-mute-btn");
+      const trailerProgressBar = document.getElementById("trailer-progress-bar");
+      const trailerProgressFill = document.getElementById("trailer-progress-fill");
       let v2Ready = false;
+      let isTrailerPlaying = false;
       const reactionCounts = {};
       let classSignatures = [];
       let currentMusicVolume = 0.45;
@@ -6775,6 +7396,9 @@
         if (!isMusicPlaying && !userManuallyPaused) {
           startMusic(false);
         }
+        if (v2Ready && typeof primeTrailerAudio === "function") {
+          primeTrailerAudio();
+        }
 
         envelopeScreen.classList.add("ui-hidden");
         const nearestFrontY = Math.round(rotY / 360) * 360;
@@ -6829,31 +7453,43 @@
               "is-letter-lifting"
             );
 
-            letterScreen.classList.remove("is-folding");
-            letterScreen.classList.add("visible");
-            dockMenuWrap.classList.add("visible");
-            readingProgressTrack.classList.add("visible");
-            document.body.classList.add("letter-open");
-            if (chapterNav) chapterNav.classList.add("visible");
-            if (v2Ready && typeof resizeSigPad === "function") setTimeout(resizeSigPad, 120);
-            window.scrollTo(0, 0);
-            updateReadingProgress();
+            const revealLetterNow = () => {
+              letterScreen.classList.remove("is-folding");
+              letterScreen.classList.add("visible");
+              dockMenuWrap.classList.add("visible");
+              readingProgressTrack.classList.add("visible");
+              document.body.classList.add("letter-open");
+              if (chapterNav) chapterNav.classList.add("visible");
+              window.scrollTo(0, 0);
+              updateReadingProgress();
 
-            requestAnimationFrame(() => {
               requestAnimationFrame(() => {
-                letterScreen.classList.add("show-anim");
-                setupScrollReveal();
-                isAnimating = false;
+                requestAnimationFrame(() => {
+                  letterScreen.classList.add("show-anim");
+                  setupScrollReveal();
+                  isAnimating = false;
+                  if (v2Ready && typeof resizeSigPad === "function") {
+                    setTimeout(() => resizeSigPad(true), 120);
+                    setTimeout(() => resizeSigPad(true), 950);
+                  }
 
-                if (pendingDeepLinkMember) {
-                  const target = pendingDeepLinkMember;
-                  pendingDeepLinkMember = null;
-                  setTimeout(() => {
-                    highlightMember(target.blockId, target.name, false);
-                  }, 520);
-                }
+                  if (pendingDeepLinkMember) {
+                    const target = pendingDeepLinkMember;
+                    pendingDeepLinkMember = null;
+                    setTimeout(() => {
+                      highlightMember(target.blockId, target.name, false);
+                    }, 520);
+                  }
+                });
               });
-            });
+            };
+
+            if (v2Ready && typeof startVintageTrailer === "function") {
+              isAnimating = false;
+              startVintageTrailer(revealLetterNow);
+            } else {
+              revealLetterNow();
+            }
           }, prefersReducedMotion ? 180 : 1800);
         }, alignDelay);
       }
@@ -7218,6 +7854,10 @@
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+          if (isTrailerPlaying && typeof stopVintageTrailer === "function") {
+            stopVintageTrailer();
+            return;
+          }
           setDockMenuOpen(false);
           if (volumeDrawer) {
             volumeDrawer.classList.remove("open");
@@ -8546,27 +9186,27 @@
         });
       }
 
-      // 10.4 Thư viện 19 Gương Mặt 12A (3D Flip Yearbook Cards)
+      // 10.4 Thư viện 19 Gương Mặt 12A (3D Flip Yearbook Cards với ảnh chân dung thật)
       const ROSTER_DATA = [
-        { num: "01", name: "Ngân Hà", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, ngoan ngoãn, dễ thương & đáng mến", blockId: "member-5-co-gai" },
-        { num: "02", name: "Anh Thư", group: "girls", role: "5 Cô gái 12A", trait: "Dễ thương, ngoan hiền & niềm tự hào của cô", blockId: "member-5-co-gai" },
-        { num: "03", name: "Quỳnh Chi", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan ngoãn & luôn đáng mến", blockId: "member-5-co-gai" },
-        { num: "04", name: "Mai Chi", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, dễ thương & gắn bó cùng 12A", blockId: "member-5-co-gai" },
-        { num: "05", name: "Phương Linh", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan hiền & thật đáng yêu", blockId: "member-5-co-gai" },
-        { num: "06", name: "Quang Hưng", group: "boys", role: "Lớp trưởng 12A", trait: "Trách nhiệm, điềm đạm, khéo léo & MC chuyên nghiệp", blockId: "member-quang-hung" },
-        { num: "07", name: "Lê Huy", group: "boys", role: "Sáng tạo video", trait: "Thông minh, làm video sự kiện chuẩn truyền thông trường", blockId: "member-le-huy" },
-        { num: "08", name: "Ngọc Anh", group: "boys", role: "Ấm áp & dễ mến", trait: "Da trắng như trứng gà bóc, đẹp trai & sống tình cảm", blockId: "member-ngoc-anh" },
-        { num: "09", name: "Minh Điển", group: "boys", role: "Ông cụ non thưởng trà", trait: "Thông minh, giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn", blockId: "member-minh-dien" },
-        { num: "10", name: "Khắc Thành", group: "boys", role: "Uy tín & trách nhiệm", trait: "Đáng tin cậy, luôn nhận được sự yêu mến của mọi người", blockId: "member-khac-thanh" },
-        { num: "11", name: "Trần Dũng", group: "boys", role: "Bản lĩnh quyết tâm", trait: "Thông minh, nghịch ngợm & quyết tâm theo đuổi đến cùng", blockId: "member-tran-dung" },
-        { num: "12", name: "Bùi Dũng", group: "boys", role: "Duyên ngầm ga lăng", trait: "Rất ga lăng với bạn nữ, tiến bộ vượt bậc năm lớp 12", blockId: "member-bui-dung" },
-        { num: "13", name: "Đăng Duy", group: "boys", role: "Ham tìm tòi khám phá", trait: "Thông minh, yêu cái mới & bứt phá mạnh mẽ cuối cấp", blockId: "member-dang-duy" },
-        { num: "14", name: "Thanh Phong", group: "boys", role: "Lạc quan nhất lớp", trait: "Luôn vui vẻ, giữ nụ cười & nguồn năng lượng tích cực", blockId: "member-thanh-phong" },
-        { num: "15", name: "An Thiêm", group: "boys", role: "Chân thành & ấm áp", trait: "Hiền lành, tình cảm, luôn được thầy cô bạn bè yêu quý", blockId: "member-an-thiem" },
-        { num: "16", name: "Minh Nhật", group: "boys", role: "Chín chắn điềm đạm", trait: "Ngày càng trưởng thành, sống tình cảm & lễ phép", blockId: "member-minh-nhat" },
-        { num: "17", name: "Nguyễn Gia Huy", group: "boys", role: "Tử tế & chan hòa", trait: "Hiền lành, dễ mến, luôn giữ trái tim ấm áp", blockId: "member-nguyen-gia-huy" },
-        { num: "18", name: "Ngô Mạnh", group: "boys", role: "Ga lăng & lịch thiệp", trait: "Ngày càng trưởng thành, lịch thiệp dưới mái trường NBK", blockId: "member-ngo-manh" },
-        { num: "19", name: "Tùng Lâm", group: "boys", role: "Trùng sinh nhật cô", trait: "Đẹp trai, hiền lành & kỷ niệm khó quên mỗi lần phát đề Hóa", blockId: "member-tung-lam" }
+        { num: "01", name: "Ngân Hà", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, ngoan ngoãn, dễ thương & đáng mến", blockId: "member-5-co-gai", photo: "trailer-assets/p_ngan_ha.jpg" },
+        { num: "02", name: "Anh Thư", group: "girls", role: "5 Cô gái 12A", trait: "Dễ thương, ngoan hiền & niềm tự hào của cô", blockId: "member-5-co-gai", photo: "trailer-assets/p_anh_thu.jpg" },
+        { num: "03", name: "Quỳnh Chi", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan ngoãn & luôn đáng mến", blockId: "member-5-co-gai", photo: "trailer-assets/p_quynh_chi.jpg" },
+        { num: "04", name: "Mai Chi", group: "girls", role: "5 Cô gái 12A", trait: "Hiền lành, dễ thương & gắn bó cùng 12A", blockId: "member-5-co-gai", photo: "trailer-assets/p_mai_chi.jpg" },
+        { num: "05", name: "Phương Linh", group: "girls", role: "5 Cô gái 12A", trait: "Xinh đẹp, ngoan hiền & thật đáng yêu", blockId: "member-5-co-gai", photo: "trailer-assets/p_phuong_linh.jpg" },
+        { num: "06", name: "Quang Hưng", group: "boys", role: "Lớp trưởng 12A", trait: "Trách nhiệm, điềm đạm, khéo léo & MC chuyên nghiệp", blockId: "member-quang-hung", photo: "trailer-assets/p_quang_hung.jpg" },
+        { num: "07", name: "Lê Huy", group: "boys", role: "Sáng tạo video", trait: "Thông minh, làm video sự kiện chuẩn truyền thông trường", blockId: "member-le-huy", photo: "trailer-assets/p_le_huy.jpg" },
+        { num: "08", name: "Ngọc Anh", group: "boys", role: "Ấm áp & dễ mến", trait: "Da trắng như trứng gà bóc, đẹp trai & sống tình cảm", blockId: "member-ngoc-anh", photo: "trailer-assets/p_ngoc_anh.jpg" },
+        { num: "09", name: "Minh Điển", group: "boys", role: "Ông cụ non thưởng trà", trait: "Thông minh, giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn", blockId: "member-minh-dien", photo: "trailer-assets/p_minh_dien.jpg" },
+        { num: "10", name: "Khắc Thành", group: "boys", role: "Uy tín & trách nhiệm", trait: "Đáng tin cậy, luôn nhận được sự yêu mến của mọi người", blockId: "member-khac-thanh", photo: "trailer-assets/p_khac_thanh.jpg" },
+        { num: "11", name: "Trần Dũng", group: "boys", role: "Bản lĩnh quyết tâm", trait: "Thông minh, nghịch ngợm & quyết tâm theo đuổi đến cùng", blockId: "member-tran-dung", photo: "trailer-assets/p_tran_dung.jpg" },
+        { num: "12", name: "Bùi Dũng", group: "boys", role: "Duyên ngầm ga lăng", trait: "Rất ga lăng với bạn nữ, tiến bộ vượt bậc năm lớp 12", blockId: "member-bui-dung", photo: "trailer-assets/p_bui_dung.jpg" },
+        { num: "13", name: "Đăng Duy", group: "boys", role: "Ham tìm tòi khám phá", trait: "Thông minh, yêu cái mới & bứt phá mạnh mẽ cuối cấp", blockId: "member-dang-duy", photo: "trailer-assets/p_dang_duy.jpg" },
+        { num: "14", name: "Thanh Phong", group: "boys", role: "Lạc quan nhất lớp", trait: "Luôn vui vẻ, giữ nụ cười & nguồn năng lượng tích cực", blockId: "member-thanh-phong", photo: "trailer-assets/p_thanh_phong.jpg" },
+        { num: "15", name: "An Thiêm", group: "boys", role: "Chân thành & ấm áp", trait: "Hiền lành, tình cảm, luôn được thầy cô bạn bè yêu quý", blockId: "member-an-thiem", photo: "trailer-assets/p_an_thiem.jpg" },
+        { num: "16", name: "Minh Nhật", group: "boys", role: "Chín chắn điềm đạm", trait: "Ngày càng trưởng thành, sống tình cảm & lễ phép", blockId: "member-minh-nhat", photo: "trailer-assets/p_minh_nhat.jpg" },
+        { num: "17", name: "Nguyễn Gia Huy", group: "boys", role: "Tử tế & chan hòa", trait: "Hiền lành, dễ mến, luôn giữ trái tim ấm áp", blockId: "member-nguyen-gia-huy", photo: "trailer-assets/p_nguyen_gia_huy.jpg" },
+        { num: "18", name: "Ngô Mạnh", group: "boys", role: "Ga lăng & lịch thiệp", trait: "Ngày càng trưởng thành, lịch thiệp dưới mái trường NBK", blockId: "member-ngo-manh", photo: "trailer-assets/p_ngo_manh.jpg" },
+        { num: "19", name: "Tùng Lâm", group: "boys", role: "Trùng sinh nhật cô", trait: "Đẹp trai, hiền lành & kỷ niệm khó quên mỗi lần phát đề Hóa", blockId: "member-tung-lam", photo: "trailer-assets/p_tung_lam.jpg" }
       ];
 
       const rosterGridEl = document.getElementById("roster-grid");
@@ -8623,7 +9263,7 @@
               <span>12A • #${m.num}</span>
               <span class="flip-signed-tag">✒ Đã ký</span>
             </div>
-            <div class="flip-crest">${getInitials(m.name)}</div>
+            <div class="flip-crest"></div>
             <div>
               <h3 class="flip-name"></h3>
               <div class="flip-role"></div>
@@ -8631,6 +9271,18 @@
             </div>
             <div class="flip-hint">Chạm để lật thẻ ↻</div>
           `;
+          const crestEl = front.querySelector(".flip-crest");
+          if (m.photo) {
+            const av = document.createElement("img");
+            av.className = "flip-avatar-img";
+            av.src = m.photo;
+            av.alt = m.name;
+            av.loading = "lazy";
+            av.onerror = () => { crestEl.textContent = getInitials(m.name); };
+            crestEl.appendChild(av);
+          } else {
+            crestEl.textContent = getInitials(m.name);
+          }
           front.querySelector(".flip-name").textContent = m.name;
           front.querySelector(".flip-role").textContent = m.role;
           front.querySelector(".flip-trait").textContent = m.trait;
@@ -8909,9 +9561,19 @@
       let drawingStrokes = []; // [[ [nx, ny, width], ... ], ...]
       let currentStroke = null;
       let isDrawingSig = false;
+      let activeSigPointerId = null;
       let sigCtx = sigCanvas ? sigCanvas.getContext("2d") : null;
-      let sigPadW = 500;
-      let sigPadH = 208;
+      let sigPadW = 0;
+      let sigPadH = 0;
+      let sigDpr = 1;
+
+      function updateSigStrokeStatus() {
+        if (!sigStrokeStatus) return;
+        const cnt = drawingStrokes.length;
+        sigStrokeStatus.textContent = cnt > 0
+          ? `Đã vẽ ${cnt} nét — sẵn sàng lưu lên sổ 12A ✒`
+          : "Chạm giữ và kéo trong khung giấy để ký tên ✒";
+      }
 
       // Tự động đổi màu mực cổ điển (#3b2b1e) sang kem sáng (#eedfc7) khi xem ở chế độ Ánh đèn lưu bút
       function getDisplayInkColor(rawInk) {
@@ -8937,25 +9599,33 @@
         renderSignaturesWall();
       }
 
-      function resizeSigPad() {
+      function resizeSigPad(force = false) {
         if (!sigCanvas || !sigPadWrap || !sigCtx) return;
-        const rect = sigPadWrap.getBoundingClientRect();
+        if (isDrawingSig && !force) return;
+        const rect = sigCanvas.getBoundingClientRect();
         if (rect.width < 20 || rect.height < 20) return;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.round(rect.width * dpr);
+        const pxH = Math.round(rect.height * dpr);
+        if (!force && sigPadW > 20 && Math.abs(sigCanvas.width - pxW) <= 2 && Math.abs(sigCanvas.height - pxH) <= 2) {
+          return;
+        }
+        sigDpr = dpr;
         sigPadW = rect.width;
         sigPadH = rect.height;
-        sigCanvas.width = Math.floor(sigPadW * dpr);
-        sigCanvas.height = Math.floor(sigPadH * dpr);
+        sigCanvas.width = pxW;
+        sigCanvas.height = pxH;
         sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
         redrawSigPad();
       }
 
       if (sigPadWrap && "ResizeObserver" in window) {
-        const sigRo = new ResizeObserver(() => resizeSigPad());
+        const sigRo = new ResizeObserver(() => resizeSigPad(false));
         sigRo.observe(sigPadWrap);
       }
 
       function drawStrokesOnCtx(ctx, w, h, strokes, color, scaleMul = 1) {
+        if (w < 10 || h < 10) return;
         ctx.clearRect(0, 0, w, h);
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
@@ -8966,76 +9636,172 @@
           if (stroke.length === 1) {
             ctx.fillStyle = color;
             ctx.beginPath();
-            ctx.arc(stroke[0][0] * w, stroke[0][1] * h, Math.max(1.2, (stroke[0][2] || 2.8) * 0.5 * scaleMul), 0, Math.PI * 2);
+            ctx.arc(stroke[0][0] * w, stroke[0][1] * h, Math.max(1.4, (stroke[0][2] || 2.8) * 0.52 * scaleMul), 0, Math.PI * 2);
             ctx.fill();
             continue;
           }
           for (let i = 1; i < stroke.length; i++) {
             const p0 = stroke[i - 1];
             const p1 = stroke[i];
+            const x0 = p0[0] * w, y0 = p0[1] * h;
+            const x1 = p1[0] * w, y1 = p1[1] * h;
             ctx.lineWidth = Math.max(1.2, (p1[2] || 2.8) * scaleMul);
             ctx.beginPath();
-            ctx.moveTo(p0[0] * w, p0[1] * h);
-            ctx.lineTo(p1[0] * w, p1[1] * h);
+            if (i >= 2) {
+              const pm = stroke[i - 2];
+              const mx0 = ((pm[0] + p0[0]) / 2) * w;
+              const my0 = ((pm[1] + p0[1]) / 2) * h;
+              const mx1 = (x0 + x1) / 2;
+              const my1 = (y0 + y1) / 2;
+              ctx.moveTo(mx0, my0);
+              ctx.quadraticCurveTo(x0, y0, mx1, my1);
+            } else {
+              ctx.moveTo(x0, y0);
+              ctx.lineTo(x1, y1);
+            }
             ctx.stroke();
           }
+          const last = stroke[stroke.length - 1];
+          const prev = stroke[stroke.length - 2];
+          ctx.lineWidth = Math.max(1.2, (last[2] || 2.8) * scaleMul);
+          ctx.beginPath();
+          ctx.moveTo(((prev[0] + last[0]) / 2) * w, ((prev[1] + last[1]) / 2) * h);
+          ctx.lineTo(last[0] * w, last[1] * h);
+          ctx.stroke();
         }
       }
 
       function redrawSigPad() {
         if (!sigCtx) return;
-        drawStrokesOnCtx(sigCtx, sigPadW, sigPadH, drawingStrokes, getDisplayInkColor(penColor), 1);
+        if (sigPadW >= 20 && sigPadH >= 20) {
+          sigCtx.setTransform(sigDpr, 0, 0, sigDpr, 0, 0);
+          drawStrokesOnCtx(sigCtx, sigPadW, sigPadH, drawingStrokes, getDisplayInkColor(penColor), 1);
+        }
         if (sigWatermark) {
           sigWatermark.classList.toggle("hidden", drawingStrokes.length > 0);
         }
+        updateSigStrokeStatus();
       }
 
-      function getPadPoint(e) {
+      function getPadPointFromClient(clientX, clientY) {
         const rect = sigCanvas.getBoundingClientRect();
-        const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+        const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+        const ny = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
         return [Number(nx.toFixed(4)), Number(ny.toFixed(4))];
       }
 
-      if (sigCanvas) {
-        sigCanvas.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          if (sigPadW < 20) resizeSigPad();
-          isDrawingSig = true;
-          if (sigCanvas.setPointerCapture) sigCanvas.setPointerCapture(e.pointerId);
-          const [nx, ny] = getPadPoint(e);
-          currentStroke = [[nx, ny, penWidth]];
-          drawingStrokes.push(currentStroke);
-          redrawSigPad();
-        });
+      function startSigStrokeAt(clientX, clientY) {
+        resizeSigPad(false);
+        if (sigPadW < 20) resizeSigPad(true);
+        isDrawingSig = true;
+        const [nx, ny] = getPadPointFromClient(clientX, clientY);
+        currentStroke = [[nx, ny, penWidth]];
+        drawingStrokes.push(currentStroke);
+        redrawSigPad();
+      }
 
-        sigCanvas.addEventListener("pointermove", (e) => {
-          if (!isDrawingSig || !currentStroke) return;
-          const [nx, ny] = getPadPoint(e);
-          const prev = currentStroke[currentStroke.length - 1];
-          const dist = Math.hypot((nx - prev[0]) * sigPadW, (ny - prev[1]) * sigPadH);
-          if (dist < 2.2) return;
-          const dynamicW = Math.max(penWidth * 0.55, Math.min(penWidth * 1.25, penWidth * (1.18 - dist * 0.015)));
-          currentStroke.push([nx, ny, Number(dynamicW.toFixed(2))]);
-          if (sigCtx) {
-            sigCtx.lineCap = "round";
-            sigCtx.lineJoin = "round";
-            sigCtx.strokeStyle = getDisplayInkColor(penColor);
-            sigCtx.lineWidth = dynamicW;
-            sigCtx.beginPath();
+      function extendSigStrokeAt(clientX, clientY) {
+        if (!isDrawingSig || !currentStroke) return;
+        const [nx, ny] = getPadPointFromClient(clientX, clientY);
+        const prev = currentStroke[currentStroke.length - 1];
+        const dist = Math.hypot((nx - prev[0]) * sigPadW, (ny - prev[1]) * sigPadH);
+        if (dist < 1.6) return;
+        const dynamicW = Math.max(penWidth * 0.55, Math.min(penWidth * 1.25, penWidth * (1.16 - dist * 0.013)));
+        currentStroke.push([nx, ny, Number(dynamicW.toFixed(2))]);
+        if (sigCtx && sigPadW >= 20) {
+          sigCtx.setTransform(sigDpr, 0, 0, sigDpr, 0, 0);
+          sigCtx.lineCap = "round";
+          sigCtx.lineJoin = "round";
+          sigCtx.strokeStyle = getDisplayInkColor(penColor);
+          sigCtx.lineWidth = dynamicW;
+          sigCtx.beginPath();
+          if (currentStroke.length >= 3) {
+            const pPrev2 = currentStroke[currentStroke.length - 3];
+            const mx0 = ((pPrev2[0] + prev[0]) / 2) * sigPadW;
+            const my0 = ((pPrev2[1] + prev[1]) / 2) * sigPadH;
+            const mx1 = ((prev[0] + nx) / 2) * sigPadW;
+            const my1 = ((prev[1] + ny) / 2) * sigPadH;
+            sigCtx.moveTo(mx0, my0);
+            sigCtx.quadraticCurveTo(prev[0] * sigPadW, prev[1] * sigPadH, mx1, my1);
+          } else {
             sigCtx.moveTo(prev[0] * sigPadW, prev[1] * sigPadH);
             sigCtx.lineTo(nx * sigPadW, ny * sigPadH);
-            sigCtx.stroke();
           }
+          sigCtx.stroke();
+        }
+      }
+
+      function finishSigStroke() {
+        if (!isDrawingSig) return;
+        isDrawingSig = false;
+        activeSigPointerId = null;
+        currentStroke = null;
+        redrawSigPad();
+      }
+
+      if (sigCanvas) {
+        if ("PointerEvent" in window) {
+          sigCanvas.addEventListener("pointerdown", (e) => {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            e.preventDefault();
+            activeSigPointerId = e.pointerId;
+            try {
+              if (sigCanvas.setPointerCapture) sigCanvas.setPointerCapture(e.pointerId);
+            } catch (_) {}
+            startSigStrokeAt(e.clientX, e.clientY);
+          });
+
+          sigCanvas.addEventListener("pointermove", (e) => {
+            if (!isDrawingSig) return;
+            if (activeSigPointerId !== null && e.pointerId !== activeSigPointerId) return;
+            e.preventDefault();
+            if (e.getCoalescedEvents) {
+              const evs = e.getCoalescedEvents();
+              if (evs && evs.length > 0) {
+                for (const ce of evs) extendSigStrokeAt(ce.clientX, ce.clientY);
+                return;
+              }
+            }
+            extendSigStrokeAt(e.clientX, e.clientY);
+          });
+
+          sigCanvas.addEventListener("pointerup", finishSigStroke);
+          sigCanvas.addEventListener("pointercancel", finishSigStroke);
+          window.addEventListener("pointerup", finishSigStroke);
+        } else {
+          // Dự phòng cho trình duyệt cũ không hỗ trợ PointerEvent
+          sigCanvas.addEventListener("mousedown", (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault();
+            startSigStrokeAt(e.clientX, e.clientY);
+          });
+          window.addEventListener("mousemove", (e) => {
+            if (!isDrawingSig) return;
+            extendSigStrokeAt(e.clientX, e.clientY);
+          });
+          window.addEventListener("mouseup", finishSigStroke);
+        }
+
+        // Chặn tuyệt đối cuộn trang khi chạm ký trên iPhone Safari / Zalo / Messenger
+        sigCanvas.addEventListener("touchstart", (e) => {
+          if (e.cancelable) e.preventDefault();
+          if (!("PointerEvent" in window) && e.touches && e.touches[0]) {
+            startSigStrokeAt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+
+        sigCanvas.addEventListener("touchmove", (e) => {
+          if (e.cancelable) e.preventDefault();
+          if (!("PointerEvent" in window) && e.touches && e.touches[0]) {
+            extendSigStrokeAt(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+
+        sigCanvas.addEventListener("touchend", () => {
+          if (!("PointerEvent" in window)) finishSigStroke();
         });
 
-        const endSigDraw = () => {
-          isDrawingSig = false;
-          currentStroke = null;
-        };
-        sigCanvas.addEventListener("pointerup", endSigDraw);
-        sigCanvas.addEventListener("pointercancel", endSigDraw);
-        window.addEventListener("resize", resizeSigPad);
+        window.addEventListener("resize", () => resizeSigPad(false));
       }
 
       document.querySelectorAll(".ink-dot[data-ink]").forEach((dot) => {
@@ -9456,6 +10222,435 @@
           } finally {
             sigSubmitBtn.disabled = false;
           }
+        });
+      }
+
+      // 10.7 TRÌNH CHIẾU TRAILER PHIM CỔ ĐIỂN 16MM (ĐỒNG BỘ GIỌNG ĐỌC AI CÔ HIỀN + ẢNH LỚP & 19 CHÂN DUNG)
+      const TRAILER_DATA = {"duration":215.43,"scenes":[{"id":"s01_intro_teacher","start":1.35,"end":5.11,"photo":"trailer-assets/co_hien.jpg","portrait":true,"era":"CUỘN PHIM THANH XUÂN • 12A K31 NBK","badge":"Cô giáo chủ nhiệm: Ngô Thị Minh Hiền","subtitle":"“Chào các con của cô... cô là cô Hiền đây.”","ken":"zoom-in"},{"id":"s02_three_years","start":5.11,"end":16.77,"photo":"trailer-assets/tapthe_nbk.jpg","portrait":false,"era":"CHƯƠNG I • BA NĂM NHƯ MỘT CƠN GIÓ","badge":"Tập thể 12A • Mái trường NBK","subtitle":"Ba năm thanh xuân dưới mái trường Nguyễn Bỉnh Khiêm đã trôi qua nhanh như một cơn gió...","ken":"pan-right","altPhotos":["trailer-assets/film_park.jpg"]},{"id":"s03_twenty_years","start":16.77,"end":28.37,"photo":"trailer-assets/gvcn_desk.jpg","portrait":false,"era":"KÝ ỨC BỤC GIẢNG","badge":"Hơn 20 năm nghề giáo — Một hành trình rất riêng","subtitle":"Hơn 20 năm đứng trên bục giảng, nhưng 12A vẫn luôn là một hành trình thật đặc biệt trong cô.","ken":"zoom-out","altPhotos":["trailer-assets/nhom_selfie.jpg"]},{"id":"s04_warm_days","start":28.37,"end":41.75,"photo":"trailer-assets/lop10_class.jpg","portrait":false,"era":"NHỮNG NGÀY BÌNH DỊ","badge":"Sinh nhật bí mật • Boys' Day • 8/3 • 20/10","subtitle":"Nhớ những lần sinh nhật bí mật, Boys’ Day, 8/3, 20/10 thật chu đáo và ấm áp...","ken":"pan-left","altPhotos":["trailer-assets/dim_bench.jpg"]},{"id":"s05_camp","start":41.75,"end":51.17,"photo":"trailer-assets/camp_10.jpg","portrait":false,"era":"TRẠI ĐÔNG & TRẠI HÈ","badge":"Củ khoai, bắp ngô nướng bên đống lửa nhỏ","subtitle":"Những chuyến trại đông, trại hè, củ khoai bắp ngô nướng bên ánh lửa và những trận bóng nghẹt thở...","ken":"zoom-in","altPhotos":["trailer-assets/camp_11.jpg"]},{"id":"s06_film_youth","start":51.17,"end":59.03,"photo":"trailer-assets/film_jump.jpg","portrait":false,"era":"THƯỚC PHIM TUỔI 18","badge":"Những nụ cười không thể phai mờ","subtitle":"Những khoảnh khắc vô tư, rực rỡ và cả những phút giây lầy lội đời thường...","ken":"pan-right"},{"id":"s07_dim_fun","start":59.03,"end":67.96,"photo":"trailer-assets/dim_pot.jpg","portrait":true,"era":"KHOẢNH KHẮC ĐỜI THƯỜNG & ẢNH DÌM","badge":"Tuổi học trò thật hồn nhiên!","subtitle":"Để sau này nhìn lại những bức ảnh ngộ nghĩnh ấy, cô trò mình sẽ lại mỉm cười thật tươi.","ken":"zoom-out","altPhotos":["trailer-assets/dim_cool.jpg","trailer-assets/dim_hearts.jpg","trailer-assets/film_selfie.jpg"]},{"id":"s08_19_faces_intro","start":67.96,"end":79.55,"photo":"trailer-assets/gvcn_5girls.jpg","portrait":false,"era":"CHƯƠNG II • 19 GƯƠNG MẶT THÂN THƯƠNG","badge":"5 Cô gái hiền lành & đáng yêu của 12A","subtitle":"Cô luôn tự hào khi 12A có 5 cô con gái vừa ngoan, vừa xinh đẹp, vừa đáng mến...","ken":"zoom-in"},{"id":"s09_ngan_ha","start":79.55,"end":81.35,"photo":"trailer-assets/p_ngan_ha.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 01/19","badge":"Ngô Ngân Hà","subtitle":"Ngô Ngân Hà — Hiền lành, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s10_anh_thu","start":81.35,"end":83.07,"photo":"trailer-assets/p_anh_thu.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 02/19","badge":"Phạm Vũ Anh Thư","subtitle":"Phạm Vũ Anh Thư — Dễ thương & niềm tự hào của cô","ken":"zoom-out"},{"id":"s11_quynh_chi","start":83.07,"end":84.92,"photo":"trailer-assets/p_quynh_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 03/19","badge":"Đỗ Vũ Quỳnh Chi","subtitle":"Đỗ Vũ Quỳnh Chi — Xinh đẹp, ngoan hiền & đáng mến","ken":"zoom-in"},{"id":"s12_mai_chi","start":84.92,"end":86.82,"photo":"trailer-assets/p_mai_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 04/19","badge":"Nguyễn Mai Chi","subtitle":"Nguyễn Mai Chi — Dịu dàng & gắn bó cùng 12A","ken":"zoom-out"},{"id":"s13_phuong_linh","start":86.82,"end":88.9,"photo":"trailer-assets/p_phuong_linh.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 05/19","badge":"Ngô Phương Linh","subtitle":"Ngô Phương Linh — Xinh đẹp, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s14_quang_hung","start":88.9,"end":95.33,"photo":"trailer-assets/p_quang_hung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 06/19","badge":"Bùi Vũ Quang Hưng • Lớp trưởng","subtitle":"Quang Hưng — Cậu lớp trưởng trách nhiệm, điềm đạm & MC chuyên nghiệp.","ken":"zoom-in"},{"id":"s15_le_huy","start":95.33,"end":100.04,"photo":"trailer-assets/p_le_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 07/19","badge":"Lê Gia Huy","subtitle":"Lê Huy — Thông minh, sáng tạo, làm video chuẩn truyền thông trường.","ken":"zoom-out"},{"id":"s16_ngoc_anh","start":100.04,"end":106.44,"photo":"trailer-assets/p_ngoc_anh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 08/19","badge":"Ngọc Anh (Nguyễn Nam Anh)","subtitle":"Ngọc Anh — Đẹp trai, tình cảm, dễ mến và luôn ấm áp.","ken":"zoom-in"},{"id":"s17_minh_dien","start":106.44,"end":112.21,"photo":"trailer-assets/p_minh_dien.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 09/19","badge":"Phạm Minh Điển","subtitle":"Minh Điển — Giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn và thích thưởng trà.","ken":"zoom-out"},{"id":"s18_khac_thanh","start":112.21,"end":117.48,"photo":"trailer-assets/p_khac_thanh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 10/19","badge":"Đoàn Khắc Thành","subtitle":"Khắc Thành — Vô cùng uy tín, trách nhiệm và đáng tin cậy.","ken":"zoom-in"},{"id":"s19_tran_dung","start":117.48,"end":123.67,"photo":"trailer-assets/p_tran_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 11/19","badge":"Trần Trung Dũng","subtitle":"Trần Dũng — Thông minh, nghịch ngợm & giàu bản lĩnh quyết tâm.","ken":"zoom-out"},{"id":"s20_bui_dung","start":123.67,"end":129.43,"photo":"trailer-assets/p_bui_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 12/19","badge":"Bùi Trung Dũng","subtitle":"Bùi Dũng — Duyên ngầm, ga lăng & tiến bộ vượt bậc năm lớp 12.","ken":"zoom-in"},{"id":"s21_dang_duy","start":129.43,"end":134.94,"photo":"trailer-assets/p_dang_duy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 13/19","badge":"Phạm Đăng Duy","subtitle":"Đăng Duy — Thông minh, ham khám phá & bứt phá mạnh mẽ cuối cấp.","ken":"zoom-out"},{"id":"s22_thanh_phong","start":134.94,"end":140.7,"photo":"trailer-assets/p_thanh_phong.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 14/19","badge":"Nguyễn Thanh Phong","subtitle":"Thanh Phong — Vui vẻ, lạc quan nhất lớp & luôn lan tỏa năng lượng tích cực.","ken":"zoom-in"},{"id":"s23_an_thiem","start":140.7,"end":146.72,"photo":"trailer-assets/p_an_thiem.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 15/19","badge":"Nguyễn An Thiêm","subtitle":"An Thiêm — Hiền lành, tình cảm, chân thành & ấm áp.","ken":"zoom-out"},{"id":"s24_minh_nhat","start":146.72,"end":152.28,"photo":"trailer-assets/p_minh_nhat.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 16/19","badge":"Lê Minh Nhật","subtitle":"Minh Nhật — Điềm đạm, chín chắn, lễ phép & trưởng thành từng ngày.","ken":"zoom-in"},{"id":"s25_nguyen_gia_huy","start":152.28,"end":158.07,"photo":"trailer-assets/p_nguyen_gia_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 17/19","badge":"Nguyễn Gia Huy","subtitle":"Nguyễn Gia Huy — Hiền lành, tử tế & trái tim ấm áp chan hòa.","ken":"zoom-out"},{"id":"s26_ngo_manh","start":158.07,"end":163.72,"photo":"trailer-assets/p_ngo_manh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 18/19","badge":"Ngô Đức Mạnh","subtitle":"Ngô Mạnh — Ngày càng trưởng thành, ga lăng & lịch thiệp.","ken":"zoom-in"},{"id":"s27_tung_lam","start":163.72,"end":172.75,"photo":"trailer-assets/p_tung_lam.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 19/19","badge":"Trần Hưng Tùng Lâm","subtitle":"Tùng Lâm — Trùng sinh nhật cô & những kỷ niệm phát đề Hóa không thể quên.","ken":"zoom-out"},{"id":"s28_hard_days","start":172.75,"end":185.38,"photo":"trailer-assets/study_nap1.jpg","portrait":false,"era":"CHƯƠNG III • LỬA THỬ VÀNG, GIAN NAN THỬ SỨC","badge":"Thương các con lắm chứ!","subtitle":"Có những bữa ăn vội, những giấc ngủ cũng vội... Thương các con lắm chứ!","ken":"zoom-in","altPhotos":["trailer-assets/study_nap2.jpg"]},{"id":"s29_proud_promise","start":185.38,"end":201.14,"photo":"trailer-assets/tapthe_12a_room.jpg","portrait":false,"era":"LỜI NHẮN TỪ TRÁI TIM CÔ HIỀN","badge":"19 người con 12A K31 NBK","subtitle":"“Nếu mai sau trên đường đời các con có cảm thấy áp lực, hãy luôn nhớ cô sẽ luôn tự hào về các con.”","ken":"pan-right"},{"id":"s30_finale","start":201.14,"end":215.44,"photo":"trailer-assets/tapthe_red_nbk.jpg","portrait":false,"era":"THANH XUÂN CHỈ CÓ MỘT LẦN","badge":"Yêu thương các con rất nhiều — Cô Hiền của 12A","subtitle":"Thanh xuân chỉ có một lần — Cô Hiền yêu thương 19 người con 12A rất nhiều! ♥","ken":"zoom-out","altPhotos":["trailer-assets/tapthe_hands.jpg","trailer-assets/film_sunset.jpg"]}],"portraits":{"p_ngan_ha":"trailer-assets/p_ngan_ha.jpg","p_anh_thu":"trailer-assets/p_anh_thu.jpg","p_quynh_chi":"trailer-assets/p_quynh_chi.jpg","p_mai_chi":"trailer-assets/p_mai_chi.jpg","p_phuong_linh":"trailer-assets/p_phuong_linh.jpg","p_quang_hung":"trailer-assets/p_quang_hung.jpg","p_le_huy":"trailer-assets/p_le_huy.jpg","p_ngoc_anh":"trailer-assets/p_ngoc_anh.jpg","p_minh_dien":"trailer-assets/p_minh_dien.jpg","p_khac_thanh":"trailer-assets/p_khac_thanh.jpg","p_tran_dung":"trailer-assets/p_tran_dung.jpg","p_bui_dung":"trailer-assets/p_bui_dung.jpg","p_dang_duy":"trailer-assets/p_dang_duy.jpg","p_thanh_phong":"trailer-assets/p_thanh_phong.jpg","p_an_thiem":"trailer-assets/p_an_thiem.jpg","p_minh_nhat":"trailer-assets/p_minh_nhat.jpg","p_nguyen_gia_huy":"trailer-assets/p_nguyen_gia_huy.jpg","p_ngo_manh":"trailer-assets/p_ngo_manh.jpg","p_tung_lam":"trailer-assets/p_tung_lam.jpg"}};
+      const preloadedTrailerUrls = new Set();
+      let trailerOnDone = null;
+      let trailerRafId = null;
+      let trailerFilmRafId = null;
+      let trailerPaused = false;
+      let trailerMuted = false;
+      let trailerActiveSlot = "a";
+      let trailerCurrentKey = "";
+      let trailerFallbackStartMs = 0;
+      let trailerFallbackElapsed = 0;
+      let trailerUsingFallbackClock = false;
+      let trailerVoicePrimed = false;
+
+      function preloadTrailerUrl(src) {
+        if (!src || preloadedTrailerUrls.has(src)) return;
+        preloadedTrailerUrls.add(src);
+        const im = new Image();
+        im.src = src;
+      }
+
+      function preloadAroundScene(sceneIdx) {
+        for (let i = sceneIdx; i < Math.min(TRAILER_DATA.scenes.length, sceneIdx + 4); i++) {
+          const s = TRAILER_DATA.scenes[i];
+          preloadTrailerUrl(s.photo);
+          if (Array.isArray(s.altPhotos)) s.altPhotos.forEach(preloadTrailerUrl);
+        }
+      }
+
+      function primeTrailerAudio() {
+        preloadAroundScene(0);
+        if (!trailerVoiceAudio || trailerVoicePrimed) return;
+        trailerVoicePrimed = true;
+        try {
+          // Mở khóa phần tử audio ngay trong cú chạm "Mở lá thư" để iOS Safari / Chrome phát giọng cô Hiền tự động
+          trailerVoiceAudio.muted = true;
+          const up = trailerVoiceAudio.play();
+          if (up && up.then) {
+            up.then(() => {
+              trailerVoiceAudio.pause();
+              trailerVoiceAudio.currentTime = 0;
+              trailerVoiceAudio.muted = trailerMuted;
+            }).catch(() => {
+              trailerVoiceAudio.muted = trailerMuted;
+            });
+          } else {
+            trailerVoiceAudio.muted = trailerMuted;
+          }
+        } catch (_) {}
+      }
+
+      function formatTrailerTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const mm = String(Math.floor(s / 60)).padStart(2, "0");
+        const ss = String(s % 60).padStart(2, "0");
+        return mm + ":" + ss;
+      }
+
+      function duckBgMusicForTrailer(shouldDuck) {
+        if (!isMusicPlaying) return;
+        const target = shouldDuck ? Math.min(0.14, currentMusicVolume * 0.34) : currentMusicVolume;
+        if (musicMode === "mp3") {
+          fadeAudioVolume(target, 550);
+        } else if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(Math.max(0.001, target * 1.4), audioCtx.currentTime, 0.2);
+        }
+      }
+
+      function flashFilmLightLeak() {
+        if (!trailerLightLeak || prefersReducedMotion) return;
+        trailerLightLeak.classList.add("flash");
+        setTimeout(() => trailerLightLeak.classList.remove("flash"), 360);
+      }
+
+      function applyTrailerPhoto(src, isPortrait, kenClass) {
+        const nextSlot = trailerActiveSlot === "a" ? "b" : "a";
+        const showEl = nextSlot === "a" ? trailerSlideA : trailerSlideB;
+        const hideEl = nextSlot === "a" ? trailerSlideB : trailerSlideA;
+        if (!showEl || !hideEl) return;
+
+        showEl.classList.toggle("is-portrait", Boolean(isPortrait));
+        const bgBlur = showEl.querySelector(".trailer-bg-blur");
+        const mainImg = showEl.querySelector(".trailer-layer-img");
+        if (bgBlur) bgBlur.src = src;
+        if (mainImg) {
+          mainImg.classList.remove("ken-zoom-in", "ken-zoom-out", "ken-pan-right", "ken-pan-left");
+          mainImg.src = src;
+          void mainImg.offsetWidth;
+          if (!prefersReducedMotion) {
+            mainImg.classList.add("ken-" + (kenClass || "zoom-in"));
+          }
+        }
+
+        showEl.classList.add("is-shown");
+        hideEl.classList.remove("is-shown");
+        trailerActiveSlot = nextSlot;
+        flashFilmLightLeak();
+      }
+
+      // Hiệu ứng hạt phim 16mm, vết xước dọc & nhấp nháy máy chiếu trên canvas 60fps
+      function startFilmArtifactLoop() {
+        if (!trailerFilmCanvas) return;
+        const fctx = trailerFilmCanvas.getContext("2d");
+        let fw = 0, fh = 0;
+        const scratches = Array.from({ length: 4 }, () => ({
+          x: Math.random(),
+          vx: (Math.random() - 0.5) * 0.0014,
+          alpha: 0.08 + Math.random() * 0.12,
+          life: Math.random() * 60
+        }));
+
+        const syncSize = () => {
+          const rect = trailerFilmCanvas.getBoundingClientRect();
+          if (rect.width < 20 || rect.height < 20) return;
+          fw = Math.round(rect.width * 0.5);
+          fh = Math.round(rect.height * 0.5);
+          trailerFilmCanvas.width = fw;
+          trailerFilmCanvas.height = fh;
+        };
+        syncSize();
+
+        let lastTick = 0;
+        function renderFilm(now) {
+          if (!isTrailerPlaying) {
+            trailerFilmRafId = null;
+            return;
+          }
+          trailerFilmRafId = requestAnimationFrame(renderFilm);
+          if (trailerPaused || prefersReducedMotion) return;
+          if (now - lastTick < 55) return; // ~18fps chuẩn nhịp máy chiếu phim nhựa cổ điển!
+          lastTick = now;
+
+          if (fw < 20) syncSize();
+          if (fw < 20) return;
+          fctx.clearRect(0, 0, fw, fh);
+
+          // 1. Nhấp nháy ánh đèn máy chiếu siêu nhẹ
+          const flicker = (Math.random() - 0.5) * 0.045;
+          if (flicker > 0) {
+            fctx.fillStyle = `rgba(255, 226, 174, ${flicker.toFixed(3)})`;
+            fctx.fillRect(0, 0, fw, fh);
+          }
+
+          // 2. Hạt bụi & nhiễu cuộn phim hữu cơ
+          for (let i = 0; i < 48; i++) {
+            const gx = Math.random() * fw;
+            const gy = Math.random() * fh;
+            const gs = Math.random() < 0.8 ? 1 : 1.8;
+            fctx.fillStyle = Math.random() < 0.55
+              ? `rgba(255, 238, 206, ${(0.05 + Math.random() * 0.14).toFixed(2)})`
+              : `rgba(24, 15, 8, ${(0.07 + Math.random() * 0.15).toFixed(2)})`;
+            fctx.fillRect(gx, gy, gs, gs);
+          }
+
+          // 3. Vết xước dọc mảnh đặc trưng của phim 16mm
+          for (const sc of scratches) {
+            sc.x += sc.vx;
+            sc.life -= 1;
+            if (sc.life <= 0 || sc.x < 0 || sc.x > 1) {
+              sc.x = Math.random();
+              sc.vx = (Math.random() - 0.5) * 0.0018;
+              sc.life = 18 + Math.random() * 48;
+            }
+            if (Math.random() < 0.65) {
+              fctx.strokeStyle = `rgba(246, 224, 184, ${sc.alpha.toFixed(2)})`;
+              fctx.lineWidth = 0.7;
+              fctx.beginPath();
+              fctx.moveTo(sc.x * fw, 0);
+              fctx.lineTo((sc.x + (Math.random() - 0.5) * 0.004) * fw, fh);
+              fctx.stroke();
+            }
+          }
+        }
+        trailerFilmRafId = requestAnimationFrame(renderFilm);
+      }
+
+      function getTrailerCurrentSec() {
+        if (!trailerUsingFallbackClock && trailerVoiceAudio && !trailerVoiceAudio.error && trailerVoiceAudio.readyState >= 1) {
+          return trailerVoiceAudio.currentTime || 0;
+        }
+        if (trailerPaused) return trailerFallbackElapsed;
+        return trailerFallbackElapsed + (performance.now() - trailerFallbackStartMs) / 1000;
+      }
+
+      function syncTrailerFrame() {
+        if (!isTrailerPlaying) {
+          trailerRafId = null;
+          return;
+        }
+        trailerRafId = requestAnimationFrame(syncTrailerFrame);
+
+        const totalDur = (trailerVoiceAudio && trailerVoiceAudio.duration && isFinite(trailerVoiceAudio.duration))
+          ? trailerVoiceAudio.duration
+          : TRAILER_DATA.duration;
+        const t = getTrailerCurrentSec();
+
+        if (trailerTimecode) {
+          trailerTimecode.textContent = `${formatTrailerTime(t)} / ${formatTrailerTime(totalDur)}`;
+        }
+        if (trailerProgressFill && totalDur > 0) {
+          trailerProgressFill.style.width = Math.min(100, (t / totalDur) * 100).toFixed(2) + "%";
+        }
+
+        // 0.00s -> 1.35s: Đếm ngược đầu cuộn phim 3 • 2 • 1
+        if (t < 1.35) {
+          if (trailerLeader) trailerLeader.classList.remove("hidden");
+          if (trailerLeaderNum) {
+            trailerLeaderNum.textContent = t < 0.45 ? "3" : (t < 0.9 ? "2" : "1");
+          }
+          return;
+        }
+        if (trailerLeader && !trailerLeader.classList.contains("hidden")) {
+          trailerLeader.classList.add("hidden");
+        }
+
+        // Kết thúc trailer khi phát hết cuộn phim
+        if (t >= totalDur - 0.15) {
+          stopVintageTrailer();
+          return;
+        }
+
+        // Tìm đúng cảnh khớp với mốc thời gian t
+        const scenes = TRAILER_DATA.scenes;
+        let idx = scenes.length - 1;
+        for (let i = 0; i < scenes.length; i++) {
+          if (t < scenes[i].end) {
+            idx = i;
+            break;
+          }
+        }
+        const sc = scenes[idx];
+        preloadAroundScene(idx + 1);
+
+        // Nếu cảnh có nhiều ảnh (ví dụ ảnh dìm / tập thể / lớp 10A-11A) thì tự chia đều khung hình
+        const photoPool = Array.isArray(sc.altPhotos) && sc.altPhotos.length > 0
+          ? [sc.photo, ...sc.altPhotos]
+          : [sc.photo];
+        const segDur = Math.max(0.5, sc.end - sc.start);
+        const rel = Math.max(0, Math.min(0.999, (t - sc.start) / segDur));
+        const subIdx = Math.floor(rel * photoPool.length);
+        const activeSrc = photoPool[subIdx];
+        const stateKey = sc.id + "::" + subIdx;
+
+        if (stateKey !== trailerCurrentKey) {
+          trailerCurrentKey = stateKey;
+          const isPortraitPhoto = sc.portrait || activeSrc.includes("/dim_") || activeSrc.includes("/p_");
+          applyTrailerPhoto(activeSrc, isPortraitPhoto, sc.ken);
+          if (trailerEraKicker) trailerEraKicker.textContent = sc.era || "";
+          if (trailerNameBadge) trailerNameBadge.textContent = sc.badge || "";
+          if (trailerSubtitle) trailerSubtitle.textContent = sc.subtitle || "";
+        }
+      }
+
+      function startVintageTrailer(onDone) {
+        if (!trailerOverlay) {
+          if (onDone) onDone();
+          return;
+        }
+        trailerOnDone = typeof onDone === "function" ? onDone : null;
+        isTrailerPlaying = true;
+        trailerPaused = false;
+        trailerCurrentKey = "";
+        trailerUsingFallbackClock = false;
+        trailerFallbackElapsed = 0;
+        trailerFallbackStartMs = performance.now();
+
+        if (trailerPauseBtn) trailerPauseBtn.textContent = "⏸";
+        if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
+        trailerOverlay.classList.remove("is-paused");
+        trailerOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+
+        // Nạp trước ảnh đầu tiên & 3 cảnh kế tiếp
+        preloadAroundScene(0);
+        const firstSc = TRAILER_DATA.scenes[0];
+        if (firstSc) {
+          if (trailerEraKicker) trailerEraKicker.textContent = firstSc.era;
+          if (trailerNameBadge) trailerNameBadge.textContent = firstSc.badge;
+          if (trailerSubtitle) trailerSubtitle.textContent = firstSc.subtitle;
+        }
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            trailerOverlay.classList.add("visible");
+          });
+        });
+
+        duckBgMusicForTrailer(true);
+
+        if (trailerVoiceAudio) {
+          trailerVoiceAudio.currentTime = 0;
+          trailerVoiceAudio.muted = trailerMuted;
+          trailerVoiceAudio.volume = 1;
+          const p = trailerVoiceAudio.play();
+          if (p !== undefined) {
+            p.catch(() => {
+              // Nếu trình duyệt chặn autoplay âm thanh -> chạy đồng hồ dự phòng + hiện nút chạm bật tiếng
+              trailerUsingFallbackClock = true;
+              trailerFallbackStartMs = performance.now();
+              if (trailerUnmutePrompt) trailerUnmutePrompt.classList.add("show");
+            });
+          }
+        } else {
+          trailerUsingFallbackClock = true;
+        }
+
+        startFilmArtifactLoop();
+        if (trailerRafId) cancelAnimationFrame(trailerRafId);
+        trailerRafId = requestAnimationFrame(syncTrailerFrame);
+      }
+
+      function stopVintageTrailer() {
+        if (!isTrailerPlaying) return;
+        isTrailerPlaying = false;
+        trailerPaused = false;
+
+        if (trailerRafId) {
+          cancelAnimationFrame(trailerRafId);
+          trailerRafId = null;
+        }
+        if (trailerFilmRafId) {
+          cancelAnimationFrame(trailerFilmRafId);
+          trailerFilmRafId = null;
+        }
+        if (trailerVoiceAudio) {
+          try {
+            trailerVoiceAudio.pause();
+            trailerVoiceAudio.currentTime = 0;
+          } catch (_) {}
+        }
+
+        duckBgMusicForTrailer(false);
+        if (trailerOverlay) {
+          trailerOverlay.classList.remove("visible", "is-paused");
+        }
+        document.body.style.overflow = "";
+
+        const doneCb = trailerOnDone;
+        trailerOnDone = null;
+        setTimeout(() => {
+          if (trailerOverlay) trailerOverlay.classList.remove("active");
+          if (doneCb) doneCb();
+        }, prefersReducedMotion ? 50 : 460);
+      }
+
+      if (trailerSkipBtn) {
+        trailerSkipBtn.addEventListener("click", () => {
+          stopVintageTrailer();
+        });
+      }
+
+      if (trailerPauseBtn) {
+        trailerPauseBtn.addEventListener("click", () => {
+          if (!isTrailerPlaying) return;
+          trailerPaused = !trailerPaused;
+          trailerOverlay.classList.toggle("is-paused", trailerPaused);
+          trailerPauseBtn.textContent = trailerPaused ? "▶" : "⏸";
+          if (trailerPaused) {
+            if (trailerUsingFallbackClock) {
+              trailerFallbackElapsed += (performance.now() - trailerFallbackStartMs) / 1000;
+            } else if (trailerVoiceAudio) {
+              trailerVoiceAudio.pause();
+            }
+          } else {
+            if (trailerUsingFallbackClock) {
+              trailerFallbackStartMs = performance.now();
+            } else if (trailerVoiceAudio) {
+              trailerVoiceAudio.play().catch(() => {});
+            }
+          }
+        });
+      }
+
+      if (trailerMuteBtn) {
+        trailerMuteBtn.addEventListener("click", () => {
+          trailerMuted = !trailerMuted;
+          if (trailerVoiceAudio) trailerVoiceAudio.muted = trailerMuted;
+          trailerMuteBtn.textContent = trailerMuted ? "🔇" : "🔊";
+        });
+      }
+
+      if (trailerUnmutePrompt) {
+        trailerUnmutePrompt.addEventListener("click", () => {
+          if (!trailerVoiceAudio) return;
+          const cur = getTrailerCurrentSec();
+          trailerVoiceAudio.currentTime = Math.min(cur, Math.max(0, (trailerVoiceAudio.duration || TRAILER_DATA.duration) - 0.5));
+          trailerVoiceAudio.muted = false;
+          trailerMuted = false;
+          if (trailerMuteBtn) trailerMuteBtn.textContent = "🔊";
+          trailerVoiceAudio.play().then(() => {
+            trailerUsingFallbackClock = false;
+            trailerUnmutePrompt.classList.remove("show");
+          }).catch(() => {});
+        });
+      }
+
+      if (trailerProgressBar) {
+        trailerProgressBar.addEventListener("click", (e) => {
+          if (!isTrailerPlaying) return;
+          const rect = trailerProgressBar.getBoundingClientRect();
+          const ratio = Math.max(0, Math.min(0.995, (e.clientX - rect.left) / Math.max(1, rect.width)));
+          const totalDur = (trailerVoiceAudio && trailerVoiceAudio.duration && isFinite(trailerVoiceAudio.duration))
+            ? trailerVoiceAudio.duration
+            : TRAILER_DATA.duration;
+          const seekTo = ratio * totalDur;
+          if (!trailerUsingFallbackClock && trailerVoiceAudio && trailerVoiceAudio.readyState >= 1) {
+            trailerVoiceAudio.currentTime = seekTo;
+          } else {
+            trailerFallbackElapsed = seekTo;
+            trailerFallbackStartMs = performance.now();
+          }
+          trailerCurrentKey = "";
+        });
+      }
+
+      if (trailerVoiceAudio) {
+        trailerVoiceAudio.addEventListener("ended", () => {
+          if (isTrailerPlaying) stopVintageTrailer();
+        });
+      }
+
+      if (dockTrailerBtn) {
+        dockTrailerBtn.addEventListener("click", () => {
+          setDockMenuOpen(false);
+          startVintageTrailer(null);
         });
       }
 
