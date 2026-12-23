@@ -3835,6 +3835,63 @@
       gap: 10px;
     }
 
+    #sig-submit-btn {
+      margin-left: auto;
+    }
+
+    /* Dấu ngày tháng kiểu máy ảnh film cổ điển (LED cam dịu góc khung hình) */
+    .trailer-date-stamp {
+      position: absolute;
+      right: 36px;
+      bottom: 162px;
+      z-index: 8;
+      font-family: "Courier New", monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255, 162, 68, 0.82);
+      text-shadow: 0 0 8px rgba(255, 118, 36, 0.65), 0 1px 2px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Màn kết lắng đọng 2.3 giây cuối cuộn phim trước khi mở lá thư */
+    .trailer-outro-card {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: radial-gradient(circle at center, rgba(28, 19, 12, 0.88) 0%, rgba(9, 7, 5, 0.97) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s ease;
+    }
+
+    .trailer-outro-card.show {
+      opacity: 1;
+    }
+
+    .trailer-outro-title {
+      font-family: "Dancing Script", "Playfair Display", serif;
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      font-weight: 700;
+      color: #f6dfaf;
+      text-shadow: 0 3px 22px rgba(226, 164, 68, 0.42);
+    }
+
+    .trailer-outro-sub {
+      font-family: "Lora", serif;
+      font-style: italic;
+      font-size: clamp(0.92rem, 2.5vw, 1.12rem);
+      color: rgba(246, 234, 212, 0.86);
+    }
+
     .signatures-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
@@ -4687,7 +4744,8 @@
       }
       .trailer-skip-btn { left: 14px; bottom: 16px; padding: 8px 14px; font-size: 0.8rem; }
       .trailer-controls-right { right: 14px; bottom: 16px; }
-      .sig-pad-wrap { height: 192px; }
+      .trailer-date-stamp { right: 20px; bottom: 158px; font-size: 0.72rem; }
+      .sig-pad-wrap { height: 196px; }
     }
 
     /* Thanh chỉnh âm lượng mini gắn liền đĩa nhạc */
@@ -4945,6 +5003,13 @@
       <div class="trailer-leader" id="trailer-leader" aria-hidden="true">
         <div class="leader-ring" id="trailer-leader-num">3</div>
         <div class="leader-label">REEL 12A • K31 NBK • 16MM FILM</div>
+      </div>
+
+      <div class="trailer-date-stamp" id="trailer-date-stamp" aria-hidden="true">'26 11 17</div>
+
+      <div class="trailer-outro-card" id="trailer-outro-card" aria-hidden="true">
+        <div class="trailer-outro-title">Gửi các con 12A yêu thương</div>
+        <div class="trailer-outro-sub">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền • K31 NBK</div>
       </div>
     </div>
 
@@ -5622,7 +5687,7 @@
             <div class="sig-roster-chips" id="sig-roster-chips"></div>
           </div>
 
-          <form class="sig-composer" id="sig-form" autocomplete="off">
+          <form class="sig-composer" id="sig-form" autocomplete="off" novalidate>
             <div class="sig-pad-wrap" id="sig-pad-wrap">
               <canvas id="sig-canvas"></canvas>
               <div class="sig-watermark" id="sig-watermark">Ký tên của bạn bằng chuột hoặc ngón tay vào đây...</div>
@@ -6162,6 +6227,8 @@
       const trailerFilmCanvas = document.getElementById("trailer-film-canvas");
       const trailerLeader = document.getElementById("trailer-leader");
       const trailerLeaderNum = document.getElementById("trailer-leader-num");
+      const trailerDateStamp = document.getElementById("trailer-date-stamp");
+      const trailerOutroCard = document.getElementById("trailer-outro-card");
       const trailerEraKicker = document.getElementById("trailer-era-kicker");
       const trailerNameBadge = document.getElementById("trailer-name-badge");
       const trailerSubtitle = document.getElementById("trailer-subtitle");
@@ -10181,14 +10248,21 @@
             return;
           }
 
-          let compact = drawingStrokes;
+          let compact = drawingStrokes.map((st) =>
+            st.map((pt) => [Number(pt[0].toFixed(3)), Number(pt[1].toFixed(3)), Number((pt[2] || 2.8).toFixed(1))])
+          );
           let payloadStr = JSON.stringify(compact);
-          if (payloadStr.length > 40000) {
-            compact = drawingStrokes.map((st) => st.filter((_, idx) => idx % 2 === 0 || idx === st.length - 1));
+          while (payloadStr.length > 40000) {
+            compact = compact.map((st) =>
+              st.length <= 2 ? st : st.filter((_, idx) => idx % 2 === 0 || idx === st.length - 1)
+            );
             payloadStr = JSON.stringify(compact);
+            if (compact.every((st) => st.length <= 2)) break;
           }
 
           sigSubmitBtn.disabled = true;
+          const prevSubmitHtml = sigSubmitBtn.innerHTML;
+          sigSubmitBtn.textContent = "Đang lưu chữ ký...";
           try {
             const resp = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/signatures`, {
               method: "POST",
@@ -10220,13 +10294,14 @@
           } catch (_) {
             showToast("Không thể lưu chữ ký lúc này, kiểm tra mạng rồi thử lại nhé!");
           } finally {
+            sigSubmitBtn.innerHTML = prevSubmitHtml;
             sigSubmitBtn.disabled = false;
           }
         });
       }
 
       // 10.7 TRÌNH CHIẾU TRAILER PHIM CỔ ĐIỂN 16MM (ĐỒNG BỘ GIỌNG ĐỌC AI CÔ HIỀN + ẢNH LỚP & 19 CHÂN DUNG)
-      const TRAILER_DATA = {"duration":215.43,"scenes":[{"id":"s01_intro_teacher","start":1.35,"end":5.11,"photo":"trailer-assets/co_hien.jpg","portrait":true,"era":"CUỘN PHIM THANH XUÂN • 12A K31 NBK","badge":"Cô giáo chủ nhiệm: Ngô Thị Minh Hiền","subtitle":"“Chào các con của cô... cô là cô Hiền đây.”","ken":"zoom-in"},{"id":"s02_three_years","start":5.11,"end":16.77,"photo":"trailer-assets/tapthe_nbk.jpg","portrait":false,"era":"CHƯƠNG I • BA NĂM NHƯ MỘT CƠN GIÓ","badge":"Tập thể 12A • Mái trường NBK","subtitle":"Ba năm thanh xuân dưới mái trường Nguyễn Bỉnh Khiêm đã trôi qua nhanh như một cơn gió...","ken":"pan-right","altPhotos":["trailer-assets/film_park.jpg"]},{"id":"s03_twenty_years","start":16.77,"end":28.37,"photo":"trailer-assets/gvcn_desk.jpg","portrait":false,"era":"KÝ ỨC BỤC GIẢNG","badge":"Hơn 20 năm nghề giáo — Một hành trình rất riêng","subtitle":"Hơn 20 năm đứng trên bục giảng, nhưng 12A vẫn luôn là một hành trình thật đặc biệt trong cô.","ken":"zoom-out","altPhotos":["trailer-assets/nhom_selfie.jpg"]},{"id":"s04_warm_days","start":28.37,"end":41.75,"photo":"trailer-assets/lop10_class.jpg","portrait":false,"era":"NHỮNG NGÀY BÌNH DỊ","badge":"Sinh nhật bí mật • Boys' Day • 8/3 • 20/10","subtitle":"Nhớ những lần sinh nhật bí mật, Boys’ Day, 8/3, 20/10 thật chu đáo và ấm áp...","ken":"pan-left","altPhotos":["trailer-assets/dim_bench.jpg"]},{"id":"s05_camp","start":41.75,"end":51.17,"photo":"trailer-assets/camp_10.jpg","portrait":false,"era":"TRẠI ĐÔNG & TRẠI HÈ","badge":"Củ khoai, bắp ngô nướng bên đống lửa nhỏ","subtitle":"Những chuyến trại đông, trại hè, củ khoai bắp ngô nướng bên ánh lửa và những trận bóng nghẹt thở...","ken":"zoom-in","altPhotos":["trailer-assets/camp_11.jpg"]},{"id":"s06_film_youth","start":51.17,"end":59.03,"photo":"trailer-assets/film_jump.jpg","portrait":false,"era":"THƯỚC PHIM TUỔI 18","badge":"Những nụ cười không thể phai mờ","subtitle":"Những khoảnh khắc vô tư, rực rỡ và cả những phút giây lầy lội đời thường...","ken":"pan-right"},{"id":"s07_dim_fun","start":59.03,"end":67.96,"photo":"trailer-assets/dim_pot.jpg","portrait":true,"era":"KHOẢNH KHẮC ĐỜI THƯỜNG & ẢNH DÌM","badge":"Tuổi học trò thật hồn nhiên!","subtitle":"Để sau này nhìn lại những bức ảnh ngộ nghĩnh ấy, cô trò mình sẽ lại mỉm cười thật tươi.","ken":"zoom-out","altPhotos":["trailer-assets/dim_cool.jpg","trailer-assets/dim_hearts.jpg","trailer-assets/film_selfie.jpg"]},{"id":"s08_19_faces_intro","start":67.96,"end":79.55,"photo":"trailer-assets/gvcn_5girls.jpg","portrait":false,"era":"CHƯƠNG II • 19 GƯƠNG MẶT THÂN THƯƠNG","badge":"5 Cô gái hiền lành & đáng yêu của 12A","subtitle":"Cô luôn tự hào khi 12A có 5 cô con gái vừa ngoan, vừa xinh đẹp, vừa đáng mến...","ken":"zoom-in"},{"id":"s09_ngan_ha","start":79.55,"end":81.35,"photo":"trailer-assets/p_ngan_ha.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 01/19","badge":"Ngô Ngân Hà","subtitle":"Ngô Ngân Hà — Hiền lành, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s10_anh_thu","start":81.35,"end":83.07,"photo":"trailer-assets/p_anh_thu.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 02/19","badge":"Phạm Vũ Anh Thư","subtitle":"Phạm Vũ Anh Thư — Dễ thương & niềm tự hào của cô","ken":"zoom-out"},{"id":"s11_quynh_chi","start":83.07,"end":84.92,"photo":"trailer-assets/p_quynh_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 03/19","badge":"Đỗ Vũ Quỳnh Chi","subtitle":"Đỗ Vũ Quỳnh Chi — Xinh đẹp, ngoan hiền & đáng mến","ken":"zoom-in"},{"id":"s12_mai_chi","start":84.92,"end":86.82,"photo":"trailer-assets/p_mai_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 04/19","badge":"Nguyễn Mai Chi","subtitle":"Nguyễn Mai Chi — Dịu dàng & gắn bó cùng 12A","ken":"zoom-out"},{"id":"s13_phuong_linh","start":86.82,"end":88.9,"photo":"trailer-assets/p_phuong_linh.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 05/19","badge":"Ngô Phương Linh","subtitle":"Ngô Phương Linh — Xinh đẹp, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s14_quang_hung","start":88.9,"end":95.33,"photo":"trailer-assets/p_quang_hung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 06/19","badge":"Bùi Vũ Quang Hưng • Lớp trưởng","subtitle":"Quang Hưng — Cậu lớp trưởng trách nhiệm, điềm đạm & MC chuyên nghiệp.","ken":"zoom-in"},{"id":"s15_le_huy","start":95.33,"end":100.04,"photo":"trailer-assets/p_le_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 07/19","badge":"Lê Gia Huy","subtitle":"Lê Huy — Thông minh, sáng tạo, làm video chuẩn truyền thông trường.","ken":"zoom-out"},{"id":"s16_ngoc_anh","start":100.04,"end":106.44,"photo":"trailer-assets/p_ngoc_anh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 08/19","badge":"Ngọc Anh (Nguyễn Nam Anh)","subtitle":"Ngọc Anh — Đẹp trai, tình cảm, dễ mến và luôn ấm áp.","ken":"zoom-in"},{"id":"s17_minh_dien","start":106.44,"end":112.21,"photo":"trailer-assets/p_minh_dien.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 09/19","badge":"Phạm Minh Điển","subtitle":"Minh Điển — Giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn và thích thưởng trà.","ken":"zoom-out"},{"id":"s18_khac_thanh","start":112.21,"end":117.48,"photo":"trailer-assets/p_khac_thanh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 10/19","badge":"Đoàn Khắc Thành","subtitle":"Khắc Thành — Vô cùng uy tín, trách nhiệm và đáng tin cậy.","ken":"zoom-in"},{"id":"s19_tran_dung","start":117.48,"end":123.67,"photo":"trailer-assets/p_tran_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 11/19","badge":"Trần Trung Dũng","subtitle":"Trần Dũng — Thông minh, nghịch ngợm & giàu bản lĩnh quyết tâm.","ken":"zoom-out"},{"id":"s20_bui_dung","start":123.67,"end":129.43,"photo":"trailer-assets/p_bui_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 12/19","badge":"Bùi Trung Dũng","subtitle":"Bùi Dũng — Duyên ngầm, ga lăng & tiến bộ vượt bậc năm lớp 12.","ken":"zoom-in"},{"id":"s21_dang_duy","start":129.43,"end":134.94,"photo":"trailer-assets/p_dang_duy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 13/19","badge":"Phạm Đăng Duy","subtitle":"Đăng Duy — Thông minh, ham khám phá & bứt phá mạnh mẽ cuối cấp.","ken":"zoom-out"},{"id":"s22_thanh_phong","start":134.94,"end":140.7,"photo":"trailer-assets/p_thanh_phong.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 14/19","badge":"Nguyễn Thanh Phong","subtitle":"Thanh Phong — Vui vẻ, lạc quan nhất lớp & luôn lan tỏa năng lượng tích cực.","ken":"zoom-in"},{"id":"s23_an_thiem","start":140.7,"end":146.72,"photo":"trailer-assets/p_an_thiem.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 15/19","badge":"Nguyễn An Thiêm","subtitle":"An Thiêm — Hiền lành, tình cảm, chân thành & ấm áp.","ken":"zoom-out"},{"id":"s24_minh_nhat","start":146.72,"end":152.28,"photo":"trailer-assets/p_minh_nhat.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 16/19","badge":"Lê Minh Nhật","subtitle":"Minh Nhật — Điềm đạm, chín chắn, lễ phép & trưởng thành từng ngày.","ken":"zoom-in"},{"id":"s25_nguyen_gia_huy","start":152.28,"end":158.07,"photo":"trailer-assets/p_nguyen_gia_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 17/19","badge":"Nguyễn Gia Huy","subtitle":"Nguyễn Gia Huy — Hiền lành, tử tế & trái tim ấm áp chan hòa.","ken":"zoom-out"},{"id":"s26_ngo_manh","start":158.07,"end":163.72,"photo":"trailer-assets/p_ngo_manh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 18/19","badge":"Ngô Đức Mạnh","subtitle":"Ngô Mạnh — Ngày càng trưởng thành, ga lăng & lịch thiệp.","ken":"zoom-in"},{"id":"s27_tung_lam","start":163.72,"end":172.75,"photo":"trailer-assets/p_tung_lam.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 19/19","badge":"Trần Hưng Tùng Lâm","subtitle":"Tùng Lâm — Trùng sinh nhật cô & những kỷ niệm phát đề Hóa không thể quên.","ken":"zoom-out"},{"id":"s28_hard_days","start":172.75,"end":185.38,"photo":"trailer-assets/study_nap1.jpg","portrait":false,"era":"CHƯƠNG III • LỬA THỬ VÀNG, GIAN NAN THỬ SỨC","badge":"Thương các con lắm chứ!","subtitle":"Có những bữa ăn vội, những giấc ngủ cũng vội... Thương các con lắm chứ!","ken":"zoom-in","altPhotos":["trailer-assets/study_nap2.jpg"]},{"id":"s29_proud_promise","start":185.38,"end":201.14,"photo":"trailer-assets/tapthe_12a_room.jpg","portrait":false,"era":"LỜI NHẮN TỪ TRÁI TIM CÔ HIỀN","badge":"19 người con 12A K31 NBK","subtitle":"“Nếu mai sau trên đường đời các con có cảm thấy áp lực, hãy luôn nhớ cô sẽ luôn tự hào về các con.”","ken":"pan-right"},{"id":"s30_finale","start":201.14,"end":215.44,"photo":"trailer-assets/tapthe_red_nbk.jpg","portrait":false,"era":"THANH XUÂN CHỈ CÓ MỘT LẦN","badge":"Yêu thương các con rất nhiều — Cô Hiền của 12A","subtitle":"Thanh xuân chỉ có một lần — Cô Hiền yêu thương 19 người con 12A rất nhiều! ♥","ken":"zoom-out","altPhotos":["trailer-assets/tapthe_hands.jpg","trailer-assets/film_sunset.jpg"]}],"portraits":{"p_ngan_ha":"trailer-assets/p_ngan_ha.jpg","p_anh_thu":"trailer-assets/p_anh_thu.jpg","p_quynh_chi":"trailer-assets/p_quynh_chi.jpg","p_mai_chi":"trailer-assets/p_mai_chi.jpg","p_phuong_linh":"trailer-assets/p_phuong_linh.jpg","p_quang_hung":"trailer-assets/p_quang_hung.jpg","p_le_huy":"trailer-assets/p_le_huy.jpg","p_ngoc_anh":"trailer-assets/p_ngoc_anh.jpg","p_minh_dien":"trailer-assets/p_minh_dien.jpg","p_khac_thanh":"trailer-assets/p_khac_thanh.jpg","p_tran_dung":"trailer-assets/p_tran_dung.jpg","p_bui_dung":"trailer-assets/p_bui_dung.jpg","p_dang_duy":"trailer-assets/p_dang_duy.jpg","p_thanh_phong":"trailer-assets/p_thanh_phong.jpg","p_an_thiem":"trailer-assets/p_an_thiem.jpg","p_minh_nhat":"trailer-assets/p_minh_nhat.jpg","p_nguyen_gia_huy":"trailer-assets/p_nguyen_gia_huy.jpg","p_ngo_manh":"trailer-assets/p_ngo_manh.jpg","p_tung_lam":"trailer-assets/p_tung_lam.jpg"}};
+      const TRAILER_DATA = {"duration":216.93,"scenes":[{"id":"s01_intro_teacher","start":1.35,"end":5.11,"photo":"trailer-assets/co_hien.jpg","portrait":true,"era":"CUỘN PHIM THANH XUÂN • 12A K31 NBK","badge":"Cô giáo chủ nhiệm: Ngô Thị Minh Hiền","date":"'26 11 17","subtitle":"“Chào các con của cô... cô là cô Hiền đây.”","ken":"zoom-in"},{"id":"s02_three_years","start":5.11,"end":16.77,"photo":"trailer-assets/tapthe_nbk.jpg","portrait":false,"era":"CHƯƠNG I • BA NĂM NHƯ MỘT CƠN GIÓ","badge":"Tập thể 12A • Mái trường NBK","date":"'24 09 05","subtitle":"Ba năm thanh xuân dưới mái trường Nguyễn Bỉnh Khiêm đã trôi qua nhanh như một cơn gió...","ken":"pan-right","altPhotos":[{"src":"trailer-assets/tapthe_room2.jpg","portrait":false},{"src":"trailer-assets/film_park.jpg","portrait":false}]},{"id":"s03_twenty_years","start":16.77,"end":28.37,"photo":"trailer-assets/gvcn_desk.jpg","portrait":false,"era":"KÝ ỨC BỤC GIẢNG","badge":"Hơn 20 năm nghề giáo — Một hành trình rất riêng","date":"'25 09 18","subtitle":"Hơn 20 năm đứng trên bục giảng, nhưng 12A vẫn luôn là một hành trình thật đặc biệt trong cô.","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/lop11_co.jpg","portrait":true},{"src":"trailer-assets/gvcn_red2.jpg","portrait":false}]},{"id":"s04_warm_days","start":28.37,"end":41.75,"photo":"trailer-assets/lop10_class.jpg","portrait":false,"era":"NHỮNG NGÀY BÌNH DỊ","badge":"Sinh nhật bí mật • Boys' Day • 8/3 • 20/10","date":"'25 01 08","subtitle":"Nhớ những lần sinh nhật bí mật, Boys’ Day, 8/3, 20/10 thật chu đáo và ấm áp...","ken":"pan-left","altPhotos":[{"src":"trailer-assets/nhom_board.jpg","portrait":false},{"src":"trailer-assets/nhom_selfie.jpg","portrait":false},{"src":"trailer-assets/dim_class.jpg","portrait":false}]},{"id":"s05_camp","start":41.75,"end":51.17,"photo":"trailer-assets/camp_10.jpg","portrait":false,"era":"TRẠI ĐÔNG & TRẠI HÈ","badge":"Củ khoai, bắp ngô nướng bên đống lửa nhỏ","date":"'25 07 17","subtitle":"Những chuyến trại đông, trại hè, củ khoai bắp ngô nướng bên ánh lửa và những trận bóng nghẹt thở...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/camp_11.jpg","portrait":false},{"src":"trailer-assets/dim_bench.jpg","portrait":false}]},{"id":"s06_film_youth","start":51.17,"end":59.03,"photo":"trailer-assets/film_jump.jpg","portrait":false,"era":"THƯỚC PHIM TUỔI 18","badge":"Những nụ cười không thể phai mờ","date":"'26 11 16","subtitle":"Những khoảnh khắc vô tư, rực rỡ và cả những phút giây lầy lội đời thường...","ken":"pan-right","altPhotos":[{"src":"trailer-assets/film_girls.jpg","portrait":false},{"src":"trailer-assets/nhom_piggy.jpg","portrait":false}]},{"id":"s07_dim_fun","start":59.03,"end":67.96,"photo":"trailer-assets/dim_pot.jpg","portrait":true,"era":"KHOẢNH KHẮC ĐỜI THƯỜNG & ẢNH DÌM","badge":"Tuổi học trò thật hồn nhiên!","date":"'25 08 22","subtitle":"Để sau này nhìn lại những bức ảnh ngộ nghĩnh ấy, cô trò mình sẽ lại mỉm cười thật tươi.","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/dim_cool.jpg","portrait":true},{"src":"trailer-assets/dim_mouth.jpg","portrait":true},{"src":"trailer-assets/dim_hearts.jpg","portrait":true},{"src":"trailer-assets/film_selfie.jpg","portrait":false}]},{"id":"s08_19_faces_intro","start":67.96,"end":79.55,"photo":"trailer-assets/gvcn_5girls.jpg","portrait":false,"era":"CHƯƠNG II • 19 GƯƠNG MẶT THÂN THƯƠNG","badge":"5 Cô gái hiền lành & đáng yêu của 12A","date":"'26 11 17","subtitle":"Cô luôn tự hào khi 12A có 5 cô con gái vừa ngoan, vừa xinh đẹp, vừa đáng mến...","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/nhom_hug.jpg","portrait":false},{"src":"trailer-assets/gvcn_red3.jpg","portrait":false}]},{"id":"s09_ngan_ha","start":79.55,"end":81.35,"photo":"trailer-assets/p_ngan_ha.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 01/19","badge":"Ngô Ngân Hà","date":"'26 11 17","subtitle":"Ngô Ngân Hà — Hiền lành, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s10_anh_thu","start":81.35,"end":83.07,"photo":"trailer-assets/p_anh_thu.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 02/19","badge":"Phạm Vũ Anh Thư","date":"'26 11 17","subtitle":"Phạm Vũ Anh Thư — Dễ thương & niềm tự hào của cô","ken":"zoom-out"},{"id":"s11_quynh_chi","start":83.07,"end":84.92,"photo":"trailer-assets/p_quynh_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 03/19","badge":"Đỗ Vũ Quỳnh Chi","date":"'26 11 17","subtitle":"Đỗ Vũ Quỳnh Chi — Xinh đẹp, ngoan hiền & đáng mến","ken":"zoom-in"},{"id":"s12_mai_chi","start":84.92,"end":86.82,"photo":"trailer-assets/p_mai_chi.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 04/19","badge":"Nguyễn Mai Chi","date":"'26 11 17","subtitle":"Nguyễn Mai Chi — Dịu dàng & gắn bó cùng 12A","ken":"zoom-out"},{"id":"s13_phuong_linh","start":86.82,"end":88.9,"photo":"trailer-assets/p_phuong_linh.jpg","portrait":true,"era":"5 CÔ GÁI 12A • 05/19","badge":"Ngô Phương Linh","date":"'26 11 17","subtitle":"Ngô Phương Linh — Xinh đẹp, ngoan ngoãn & đáng yêu","ken":"zoom-in"},{"id":"s14_quang_hung","start":88.9,"end":95.33,"photo":"trailer-assets/p_quang_hung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 06/19","badge":"Bùi Vũ Quang Hưng • Lớp trưởng","date":"'26 11 17","subtitle":"Quang Hưng — Cậu lớp trưởng trách nhiệm, điềm đạm & MC chuyên nghiệp.","ken":"zoom-in"},{"id":"s15_le_huy","start":95.33,"end":100.04,"photo":"trailer-assets/p_le_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 07/19","badge":"Lê Gia Huy","date":"'26 11 17","subtitle":"Lê Huy — Thông minh, sáng tạo, làm video chuẩn truyền thông trường.","ken":"zoom-out"},{"id":"s16_ngoc_anh","start":100.04,"end":106.44,"photo":"trailer-assets/p_ngoc_anh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 08/19","badge":"Ngọc Anh (Nguyễn Nam Anh)","date":"'26 11 17","subtitle":"Ngọc Anh — Đẹp trai, tình cảm, dễ mến và luôn ấm áp.","ken":"zoom-in"},{"id":"s17_minh_dien","start":106.44,"end":112.21,"photo":"trailer-assets/p_minh_dien.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 09/19","badge":"Phạm Minh Điển","date":"'26 11 17","subtitle":"Minh Điển — Giỏi Hóa & Tiếng Anh, nét riêng đầy bí ẩn và thích thưởng trà.","ken":"zoom-out"},{"id":"s18_khac_thanh","start":112.21,"end":117.48,"photo":"trailer-assets/p_khac_thanh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 10/19","badge":"Đoàn Khắc Thành","date":"'26 11 17","subtitle":"Khắc Thành — Vô cùng uy tín, trách nhiệm và đáng tin cậy.","ken":"zoom-in"},{"id":"s19_tran_dung","start":117.48,"end":123.67,"photo":"trailer-assets/p_tran_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 11/19","badge":"Trần Trung Dũng","date":"'26 11 17","subtitle":"Trần Dũng — Thông minh, nghịch ngợm & giàu bản lĩnh quyết tâm.","ken":"zoom-out"},{"id":"s20_bui_dung","start":123.67,"end":129.43,"photo":"trailer-assets/p_bui_dung.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 12/19","badge":"Bùi Trung Dũng","date":"'26 11 17","subtitle":"Bùi Dũng — Duyên ngầm, ga lăng & tiến bộ vượt bậc năm lớp 12.","ken":"zoom-in"},{"id":"s21_dang_duy","start":129.43,"end":134.94,"photo":"trailer-assets/p_dang_duy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 13/19","badge":"Phạm Đăng Duy","date":"'26 11 17","subtitle":"Đăng Duy — Thông minh, ham khám phá & bứt phá mạnh mẽ cuối cấp.","ken":"zoom-out"},{"id":"s22_thanh_phong","start":134.94,"end":140.7,"photo":"trailer-assets/p_thanh_phong.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 14/19","badge":"Nguyễn Thanh Phong","date":"'26 11 17","subtitle":"Thanh Phong — Vui vẻ, lạc quan nhất lớp & luôn lan tỏa năng lượng tích cực.","ken":"zoom-in"},{"id":"s23_an_thiem","start":140.7,"end":146.72,"photo":"trailer-assets/p_an_thiem.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 15/19","badge":"Nguyễn An Thiêm","date":"'26 11 17","subtitle":"An Thiêm — Hiền lành, tình cảm, chân thành & ấm áp.","ken":"zoom-out"},{"id":"s24_minh_nhat","start":146.72,"end":152.28,"photo":"trailer-assets/p_minh_nhat.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 16/19","badge":"Lê Minh Nhật","date":"'26 11 17","subtitle":"Minh Nhật — Điềm đạm, chín chắn, lễ phép & trưởng thành từng ngày.","ken":"zoom-in"},{"id":"s25_nguyen_gia_huy","start":152.28,"end":158.07,"photo":"trailer-assets/p_nguyen_gia_huy.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 17/19","badge":"Nguyễn Gia Huy","date":"'26 11 17","subtitle":"Nguyễn Gia Huy — Hiền lành, tử tế & trái tim ấm áp chan hòa.","ken":"zoom-out"},{"id":"s26_ngo_manh","start":158.07,"end":163.72,"photo":"trailer-assets/p_ngo_manh.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 18/19","badge":"Ngô Đức Mạnh","date":"'26 11 17","subtitle":"Ngô Mạnh — Ngày càng trưởng thành, ga lăng & lịch thiệp.","ken":"zoom-in"},{"id":"s27_tung_lam","start":163.72,"end":172.75,"photo":"trailer-assets/p_tung_lam.jpg","portrait":true,"era":"14 CHÀNG TRAI 12A • 19/19","badge":"Trần Hưng Tùng Lâm","date":"'26 11 17","subtitle":"Tùng Lâm — Trùng sinh nhật cô & những kỷ niệm phát đề Hóa không thể quên.","ken":"zoom-out"},{"id":"s28_hard_days","start":172.75,"end":185.38,"photo":"trailer-assets/study_nap1.jpg","portrait":false,"era":"CHƯƠNG III • LỬA THỬ VÀNG, GIAN NAN THỬ SỨC","badge":"Thương các con lắm chứ!","date":"'26 04 12","subtitle":"Có những bữa ăn vội, những giấc ngủ cũng vội... Thương các con lắm chứ!","ken":"zoom-in","altPhotos":[{"src":"trailer-assets/study_nap2.jpg","portrait":false},{"src":"trailer-assets/img_camp_nap.jpg","portrait":true}]},{"id":"s29_proud_promise","start":185.38,"end":201.14,"photo":"trailer-assets/tapthe_12a_room.jpg","portrait":false,"era":"LỜI NHẮN TỪ TRÁI TIM CÔ HIỀN","badge":"19 người con 12A K31 NBK","date":"'26 11 17","subtitle":"“Nếu mai sau trên đường đời các con có cảm thấy áp lực, hãy luôn nhớ cô sẽ luôn tự hào về các con.”","ken":"pan-right","altPhotos":[{"src":"trailer-assets/tapthe_white.jpg","portrait":false},{"src":"trailer-assets/tapthe_fisheye.jpg","portrait":false}]},{"id":"s30_finale","start":201.14,"end":216.94,"photo":"trailer-assets/tapthe_red_nbk.jpg","portrait":false,"era":"THANH XUÂN CHỈ CÓ MỘT LẦN","badge":"Yêu thương các con rất nhiều — Cô Hiền của 12A","date":"'26 05 28","subtitle":"Thanh xuân chỉ có một lần — Cô Hiền yêu thương 19 người con 12A rất nhiều! ♥","ken":"zoom-out","altPhotos":[{"src":"trailer-assets/tapthe_hands.jpg","portrait":false},{"src":"trailer-assets/film_sunset.jpg","portrait":false},{"src":"trailer-assets/gvcn_red1.jpg","portrait":true}]}],"portraits":{"p_ngan_ha":"trailer-assets/p_ngan_ha.jpg","p_anh_thu":"trailer-assets/p_anh_thu.jpg","p_quynh_chi":"trailer-assets/p_quynh_chi.jpg","p_mai_chi":"trailer-assets/p_mai_chi.jpg","p_phuong_linh":"trailer-assets/p_phuong_linh.jpg","p_quang_hung":"trailer-assets/p_quang_hung.jpg","p_le_huy":"trailer-assets/p_le_huy.jpg","p_ngoc_anh":"trailer-assets/p_ngoc_anh.jpg","p_minh_dien":"trailer-assets/p_minh_dien.jpg","p_khac_thanh":"trailer-assets/p_khac_thanh.jpg","p_tran_dung":"trailer-assets/p_tran_dung.jpg","p_bui_dung":"trailer-assets/p_bui_dung.jpg","p_dang_duy":"trailer-assets/p_dang_duy.jpg","p_thanh_phong":"trailer-assets/p_thanh_phong.jpg","p_an_thiem":"trailer-assets/p_an_thiem.jpg","p_minh_nhat":"trailer-assets/p_minh_nhat.jpg","p_nguyen_gia_huy":"trailer-assets/p_nguyen_gia_huy.jpg","p_ngo_manh":"trailer-assets/p_ngo_manh.jpg","p_tung_lam":"trailer-assets/p_tung_lam.jpg"}};
       const preloadedTrailerUrls = new Set();
       let trailerOnDone = null;
       let trailerRafId = null;
@@ -10239,8 +10314,10 @@
       let trailerFallbackElapsed = 0;
       let trailerUsingFallbackClock = false;
       let trailerVoicePrimed = false;
+      let bgMusicWasPlayingBeforeTrailer = false;
 
-      function preloadTrailerUrl(src) {
+      function preloadTrailerUrl(item) {
+        const src = typeof item === "string" ? item : (item && item.src);
         if (!src || preloadedTrailerUrls.has(src)) return;
         preloadedTrailerUrls.add(src);
         const im = new Image();
@@ -10284,13 +10361,34 @@
         return mm + ":" + ss;
       }
 
-      function duckBgMusicForTrailer(shouldDuck) {
-        if (!isMusicPlaying) return;
-        const target = shouldDuck ? Math.min(0.14, currentMusicVolume * 0.34) : currentMusicVolume;
-        if (musicMode === "mp3") {
-          fadeAudioVolume(target, 550);
-        } else if (masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(Math.max(0.001, target * 1.4), audioCtx.currentTime, 0.2);
+      // Vì bản thu trailer-voice.mp3 đã được trộn sẵn nhạc nền nhac.mp3 bằng sidechain,
+      // ta tạm dừng hẳn #bg-audio lúc chiếu trailer để đảm bảo chuẩn tuyệt đối trên cả iPhone Safari/Zalo!
+      function duckBgMusicForTrailer(enteringTrailer) {
+        if (enteringTrailer) {
+          bgMusicWasPlayingBeforeTrailer = isMusicPlaying && !userManuallyPaused;
+          if (isMusicPlaying) {
+            if (musicMode === "mp3") {
+              fadeAudioVolume(0, 320, () => {
+                if (isTrailerPlaying) bgAudio.pause();
+              });
+            } else {
+              stopSynthLoop();
+            }
+          }
+        } else {
+          if (bgMusicWasPlayingBeforeTrailer && !userManuallyPaused) {
+            if (musicMode === "mp3") {
+              bgAudio.volume = 0.01;
+              bgAudio.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicUI();
+                fadeAudioVolume(currentMusicVolume, 750);
+              }).catch(() => {});
+            } else {
+              startSynthLoop();
+            }
+          }
+          bgMusicWasPlayingBeforeTrailer = false;
         }
       }
 
@@ -10441,8 +10539,11 @@
           trailerLeader.classList.add("hidden");
         }
 
-        // Kết thúc trailer khi phát hết cuộn phim
-        if (t >= totalDur - 0.15) {
+        // Kết thúc trailer khi phát hết cuộn phim (hiện màn kết nhẹ ở 2.1 giây cuối)
+        if (trailerOutroCard) {
+          trailerOutroCard.classList.toggle("show", t >= totalDur - 2.15);
+        }
+        if (t >= totalDur - 0.12) {
           stopVintageTrailer();
           return;
         }
@@ -10459,23 +10560,30 @@
         const sc = scenes[idx];
         preloadAroundScene(idx + 1);
 
-        // Nếu cảnh có nhiều ảnh (ví dụ ảnh dìm / tập thể / lớp 10A-11A) thì tự chia đều khung hình
-        const photoPool = Array.isArray(sc.altPhotos) && sc.altPhotos.length > 0
-          ? [sc.photo, ...sc.altPhotos]
-          : [sc.photo];
+        // Nếu cảnh có nhiều ảnh (tập thể / lớp 10A-11A / ảnh dìm) thì tự chia đều khung hình
+        const photoPool = [{ src: sc.photo, portrait: Boolean(sc.portrait) }];
+        if (Array.isArray(sc.altPhotos)) {
+          sc.altPhotos.forEach((ap) => {
+            if (typeof ap === "string") {
+              photoPool.push({ src: ap, portrait: ap.includes("/dim_") || ap.includes("/p_") });
+            } else if (ap && ap.src) {
+              photoPool.push({ src: ap.src, portrait: Boolean(ap.portrait) });
+            }
+          });
+        }
         const segDur = Math.max(0.5, sc.end - sc.start);
         const rel = Math.max(0, Math.min(0.999, (t - sc.start) / segDur));
         const subIdx = Math.floor(rel * photoPool.length);
-        const activeSrc = photoPool[subIdx];
+        const activePhoto = photoPool[subIdx];
         const stateKey = sc.id + "::" + subIdx;
 
         if (stateKey !== trailerCurrentKey) {
           trailerCurrentKey = stateKey;
-          const isPortraitPhoto = sc.portrait || activeSrc.includes("/dim_") || activeSrc.includes("/p_");
-          applyTrailerPhoto(activeSrc, isPortraitPhoto, sc.ken);
+          applyTrailerPhoto(activePhoto.src, activePhoto.portrait, sc.ken);
           if (trailerEraKicker) trailerEraKicker.textContent = sc.era || "";
           if (trailerNameBadge) trailerNameBadge.textContent = sc.badge || "";
           if (trailerSubtitle) trailerSubtitle.textContent = sc.subtitle || "";
+          if (trailerDateStamp) trailerDateStamp.textContent = sc.date || "'26 11 17";
         }
       }
 
@@ -10494,6 +10602,7 @@
 
         if (trailerPauseBtn) trailerPauseBtn.textContent = "⏸";
         if (trailerUnmutePrompt) trailerUnmutePrompt.classList.remove("show");
+        if (trailerOutroCard) trailerOutroCard.classList.remove("show");
         trailerOverlay.classList.remove("is-paused");
         trailerOverlay.classList.add("active");
         document.body.style.overflow = "hidden";
