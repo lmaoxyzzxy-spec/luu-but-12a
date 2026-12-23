@@ -2942,6 +2942,33 @@
       top: 66px;
     }
 
+    /* Tối ưu khoảng thở màn hình 1 để trọn vẹn trong 1 khung hình máy tính & điện thoại */
+    #envelope-screen {
+      padding: 18px 16px 28px;
+    }
+
+    .intro-sub {
+      margin-bottom: 18px;
+    }
+
+    .envelope-stage {
+      margin-bottom: 20px;
+      padding: 12px 18px 20px;
+    }
+
+    @media (max-width: 480px) {
+      .envelope-wrap {
+        width: min(326px, 82vw);
+      }
+      .back-postage-sub {
+        white-space: nowrap;
+        font-size: 0.46rem;
+      }
+      .floating-sticker {
+        opacity: 0.26;
+      }
+    }
+
     /* Dải chọn nhanh 6 phong cách ngay màn hình phong bì */
     .env-quick-themes {
       display: inline-flex;
@@ -2992,14 +3019,18 @@
 
     .env-live-stats {
       margin-top: 10px;
-      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface-card-soft);
+      border: 1px solid var(--paper-inner-border);
+      font-size: 0.78rem;
       color: var(--ink-soft);
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 6px 10px;
-      opacity: 0.94;
+      gap: 4px 10px;
+      box-shadow: 0 3px 10px rgba(56, 34, 14, 0.08);
       transition: opacity 0.42s ease, transform 0.42s ease;
     }
 
@@ -5230,6 +5261,10 @@
       const commentsRefreshBtn = document.getElementById("comments-refresh-btn");
       const sigRefreshBtn = document.getElementById("sig-refresh-btn");
       const inkDotClassic = document.getElementById("ink-dot-classic");
+      let v2Ready = false;
+      const reactionCounts = {};
+      let classSignatures = [];
+      let currentMusicVolume = 0.45;
       const dockAppearanceBtn = document.getElementById("dock-appearance-btn");
       const dockFoldBtn = document.getElementById("dock-fold-btn");
       const headerFinderBtn = document.getElementById("header-finder-btn");
@@ -5506,7 +5541,7 @@
             dot.classList.toggle("active", dot.dataset.theme === valid);
           });
         }
-        if (typeof onV2ThemeChange === "function") {
+        if (v2Ready && typeof onV2ThemeChange === "function") {
           onV2ThemeChange(valid);
         }
         if (typeof recolorPetalsForTheme === "function") {
@@ -5934,7 +5969,7 @@
       let synthTimer = null;
       let synthStep = 0;
       let mp3FadeRaf = null;
-      let currentMusicVolume = Math.max(0, Math.min(1, Number(safeStorageGet("luubut12a_vol", "45")) / 100));
+      currentMusicVolume = Math.max(0, Math.min(1, Number(safeStorageGet("luubut12a_vol", "45")) / 100));
 
       // Giai điệu ballad lưu bút êm dịu (C - Am - F - G)
       const melodyNotes = [
@@ -6509,7 +6544,7 @@
             readingProgressTrack.classList.add("visible");
             document.body.classList.add("letter-open");
             if (chapterNav) chapterNav.classList.add("visible");
-            if (typeof resizeSigPad === "function") setTimeout(resizeSigPad, 120);
+            if (v2Ready && typeof resizeSigPad === "function") setTimeout(resizeSigPad, 120);
             window.scrollTo(0, 0);
             updateReadingProgress();
 
@@ -6826,7 +6861,7 @@
       function renderKeepsakeBtn() {
         keepsakeHeartBtn.classList.toggle("is-kept", isKept);
         keepsakeHeartIcon.textContent = isKept ? "♥" : "♡";
-        const letterHearts = (typeof reactionCounts !== "undefined" && reactionCounts.letter_main) ? reactionCounts.letter_main : 0;
+        const letterHearts = reactionCounts.letter_main || 0;
         const suffix = letterHearts > 0 ? ` (${letterHearts})` : "";
         keepsakeHeartLabel.textContent = (isKept ? "Đã lưu trong ký ức 12A" : "Lưu giữ trong ký ức") + suffix;
       }
@@ -7412,7 +7447,7 @@
       }
 
       function findSignatureForName(name) {
-        if (!name || typeof classSignatures === "undefined") return null;
+        if (!name || !Array.isArray(classSignatures)) return null;
         const target = normalizeVN(name.trim());
         if (!target) return null;
         return classSignatures.find((s) => {
@@ -8338,7 +8373,6 @@
       }
 
       // 10.5 Bộ đếm thả tim kỷ niệm chung (Supabase yearbook_reactions)
-      const reactionCounts = {};
       const likedKeys = new Set(JSON.parse(safeStorageGet("luubut12a_liked_keys", "[]") || "[]"));
 
       function saveLikedKeys() {
@@ -8442,7 +8476,6 @@
       const signaturesGridEl = document.getElementById("signatures-grid");
 
       const SIG_CACHE_KEY = "luubut12a_sigs_cache_v1";
-      let classSignatures = [];
       let activeSigDeleteId = null;
       let isSigsLoading = false;
 
@@ -8959,6 +8992,7 @@
       }
 
       // Khởi chạy dữ liệu v2
+      v2Ready = true;
       syncClassicInkDotForTheme();
       renderRosterCards();
       renderReactionUI();
