@@ -2937,9 +2937,25 @@
        HANDWRITTEN SIGNATURE WALL, STORY SIGNATURE TOGGLE, VOLUME DRAWER & PRINT
        ===================================================================== */
 
-    /* Khi đã mở thư, hạ nhẹ vị trí Toast để không bao giờ che thanh chuyển chương */
+    /* Khi đã mở thư, đặt Toast ở phía dưới để không bao giờ che tiêu đề chương hay thanh chuyển chương */
     body.letter-open .toast-banner {
-      top: 66px;
+      top: auto;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+    }
+
+    body.letter-open .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Chặn triệt để tràn ngang 2px trên mobile mà vẫn giữ trọn washi-tape */
+    html, body {
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    #letter-screen {
+      overflow-x: clip;
     }
 
     /* Tối ưu khoảng thở màn hình 1 để trọn vẹn trong 1 khung hình máy tính & điện thoại */
@@ -3717,13 +3733,18 @@
     .sig-edit-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .sig-ink-group {
+      gap: 9px;
     }
 
     .sig-tool-label {
       font-size: 0.74rem;
       color: var(--ink-soft);
       font-weight: 600;
+      margin-right: 5px;
     }
 
     .ink-dot {
@@ -3938,6 +3959,201 @@
       color: #fff8ee;
     }
 
+    /* ===== HỘP KÝ ỨC NGẪU NHIÊN 12A (MEMORY KEEPSAKE CARD) ===== */
+    .memory-box {
+      margin-top: 22px;
+      padding: 18px 18px 16px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, var(--surface-pill), var(--surface-card-soft));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 22px rgba(48, 28, 10, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .memory-box::before {
+      content: "“";
+      position: absolute;
+      top: -14px;
+      right: 16px;
+      font-family: "Playfair Display", serif;
+      font-size: 4.8rem;
+      line-height: 1;
+      color: var(--accent-gold);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .memory-box-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .memory-box-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .memory-box-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--glow-bg);
+      color: var(--ink-heading);
+    }
+
+    .memory-box-quote {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--ink-main);
+      text-align: left !important;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .memory-box-quote.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .memory-box-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .memory-box-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .memory-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-pill);
+      color: var(--ink-heading);
+      font-family: "Lora", serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .memory-btn:hover {
+      background: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #fff8ee;
+      transform: translateY(-1px);
+    }
+
+    .memory-btn.primary {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      border-color: transparent;
+      color: #fff8ee;
+      box-shadow: 0 4px 12px var(--btn-shadow);
+    }
+
+    /* ===== BẢNG TIẾN ĐỘ KÝ LƯU BÚT 19/19 THÀNH VIÊN 12A ===== */
+    .sig-progress-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: var(--surface-card-soft);
+      border: 1px solid var(--paper-inner-border);
+      margin-bottom: 16px;
+    }
+
+    .sig-progress-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .sig-progress-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-heading);
+    }
+
+    .sig-progress-fraction {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .sig-progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--paper-inner-border);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .sig-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-crimson));
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sig-roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .sig-roster-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-subtle);
+      background: var(--surface-pill);
+      color: var(--ink-soft);
+      font-family: "Lora", serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sig-roster-chip:hover {
+      border-style: solid;
+      border-color: var(--accent-crimson);
+      color: var(--ink-heading);
+      transform: translateY(-1px);
+    }
+
+    .sig-roster-chip.is-signed {
+      background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2));
+      border: 1px solid transparent;
+      color: #fff8ee;
+      box-shadow: 0 2px 8px var(--btn-shadow);
+    }
+
+    .letter-actions {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     /* Thanh chỉnh âm lượng mini gắn liền đĩa nhạc */
     .music-dock-row {
       display: flex;
@@ -3998,10 +4214,27 @@
     }
 
     @media (max-width: 560px) {
+      .chapter-nav {
+        padding-right: 16px;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+      }
       .class-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sig-fields-row { grid-template-columns: 1fr; }
       .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .flip-card { height: 228px; }
+      .flip-card { height: 246px; }
+      .flip-face { padding: 12px 10px 10px; }
+      .flip-back-title { font-size: 0.88rem; margin-bottom: 4px; }
+      .flip-back-quote { font-size: 0.73rem; line-height: 1.44; -webkit-line-clamp: 6; }
+      .flip-back-actions { gap: 5px; margin-top: 7px; }
+      .flip-action-btn {
+        padding: 5px 4px;
+        font-size: 0.67rem;
+        white-space: nowrap;
+        border-radius: 999px;
+      }
+      .timeline-head { flex-wrap: nowrap; align-items: center; }
+      .timeline-era { font-size: 0.68rem; }
       .roster-search { max-width: none; }
       .spotlight-bar {
         left: 12px;
@@ -4014,7 +4247,7 @@
       }
     }
 
-    @media (max-width: 380px) {
+    @media (max-width: 360px) {
       .roster-grid { grid-template-columns: 1fr; }
       .chapter-pill { padding: 5px 10px; font-size: 0.75rem; }
     }
@@ -4723,6 +4956,25 @@
             </div>
           </div>
 
+          <!-- HỘP KÝ ỨC NGẪU NHIÊN 12A -->
+          <div class="memory-box" id="memory-box" aria-live="polite">
+            <div class="memory-box-top">
+              <span class="memory-box-badge">✦ Hộp ký ức ngẫu nhiên 12A</span>
+              <span class="memory-box-tag" id="memory-box-tag">Cô Hiền nhắn 12A</span>
+            </div>
+            <p class="memory-box-quote" id="memory-box-quote">“Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy.”</p>
+            <div class="memory-box-actions">
+              <button class="memory-btn primary" id="memory-shuffle-btn" type="button">
+                <span>🎲</span>
+                <span>Rút mảnh ký ức khác</span>
+              </button>
+              <div class="memory-box-links">
+                <button class="memory-btn" id="memory-jump-btn" type="button">📖 Xem trong thư</button>
+                <button class="memory-btn" id="memory-story-btn" type="button">✦ Tạo Story</button>
+              </div>
+            </div>
+          </div>
+
           <div class="class-stats-strip" aria-label="Thống kê lưu bút lớp 12A">
             <div class="stat-tile">
               <div class="stat-num">19</div>
@@ -4752,6 +5004,18 @@
             <h2 class="sheet-title" id="sig-wall-title">Tường Chữ Ký Tay 12A</h2>
             <p class="sheet-sub">Tự tay ký tên bằng bút máy lên sổ lưu bút chung của lớp — chữ ký còn có thể ghép thẳng vào thẻ Story 9:16 của bạn!</p>
             <button class="sheet-refresh-btn" id="sig-refresh-btn" type="button">↻ Cập nhật chữ ký mới</button>
+          </div>
+
+          <!-- BẢNG TIẾN ĐỘ 19/19 THÀNH VIÊN KÝ LƯU BÚT -->
+          <div class="sig-progress-card" id="sig-progress-card">
+            <div class="sig-progress-head">
+              <span class="sig-progress-title">✦ Hành trình ký lưu bút 12A (chạm tên để chọn nhanh hoặc xem chữ ký)</span>
+              <span class="sig-progress-fraction" id="sig-progress-fraction">0 / 19 thành viên</span>
+            </div>
+            <div class="sig-progress-bar" aria-hidden="true">
+              <div class="sig-progress-fill" id="sig-progress-fill"></div>
+            </div>
+            <div class="sig-roster-chips" id="sig-roster-chips"></div>
           </div>
 
           <form class="sig-composer" id="sig-form" autocomplete="off">
@@ -4798,7 +5062,7 @@
                 id="sig-note-input"
                 class="comment-input"
                 maxlength="160"
-                placeholder="1 dòng lưu bút ngắn (không bắt buộc)..."
+                placeholder="Lời nhắn ngắn (tùy chọn)..."
                 aria-label="Lời nhắn ngắn kèm chữ ký"
               />
             </div>
@@ -4816,6 +5080,14 @@
       </section>
 
       <div class="letter-actions">
+        <button class="close-btn" id="back-top-btn" type="button">
+          <span>↑</span>
+          <span>Về đầu lá thư</span>
+        </button>
+        <button class="close-btn" id="footer-comments-btn" type="button">
+          <span>💬</span>
+          <span>Góc bình luận 12A</span>
+        </button>
         <button class="close-btn" id="close-letter-btn" type="button">
           <span>✉</span>
           <span>Gấp lại phong bì</span>
@@ -5261,6 +5533,16 @@
       const commentsRefreshBtn = document.getElementById("comments-refresh-btn");
       const sigRefreshBtn = document.getElementById("sig-refresh-btn");
       const inkDotClassic = document.getElementById("ink-dot-classic");
+      const backTopBtn = document.getElementById("back-top-btn");
+      const footerCommentsBtn = document.getElementById("footer-comments-btn");
+      const memoryBoxTag = document.getElementById("memory-box-tag");
+      const memoryBoxQuote = document.getElementById("memory-box-quote");
+      const memoryShuffleBtn = document.getElementById("memory-shuffle-btn");
+      const memoryJumpBtn = document.getElementById("memory-jump-btn");
+      const memoryStoryBtn = document.getElementById("memory-story-btn");
+      const sigProgressFraction = document.getElementById("sig-progress-fraction");
+      const sigProgressFill = document.getElementById("sig-progress-fill");
+      const sigRosterChips = document.getElementById("sig-roster-chips");
       let v2Ready = false;
       const reactionCounts = {};
       let classSignatures = [];
@@ -7340,6 +7622,36 @@
           startY += lineHeight;
         }
 
+        // Hoa văn tinh tế 4 góc khung trong của thẻ Story 9:16
+        (function drawStoryCornerFiligree() {
+          const inset = 36;
+          const arm = 46;
+          const corners = [
+            [px + inset, py + inset, 1, 1],
+            [px + pw - inset, py + inset, -1, 1],
+            [px + inset, py + ph - inset, 1, -1],
+            [px + pw - inset, py + ph - inset, -1, -1]
+          ];
+          ctx.save();
+          ctx.strokeStyle = T.accent;
+          ctx.lineWidth = 2.2;
+          ctx.globalAlpha = 0.52;
+          corners.forEach(([cx, cy, sx, sy]) => {
+            ctx.beginPath();
+            ctx.moveTo(cx, cy + sy * arm);
+            ctx.lineTo(cx, cy + sy * 12);
+            ctx.quadraticCurveTo(cx, cy, cx + sx * 12, cy);
+            ctx.lineTo(cx + sx * arm, cy);
+            ctx.stroke();
+
+            ctx.fillStyle = T.accent;
+            ctx.beginPath();
+            ctx.arc(cx + sx * 11, cy + sy * 11, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        })();
+
         // Chữ ký & lời chúc cuối thẻ
         ctx.fillStyle = T.accent;
         ctx.font = '600 26px "Lora", serif';
@@ -8177,7 +8489,11 @@
                 if (entry.isIntersecting) {
                   const activeId = entry.target.id;
                   chapterNav.querySelectorAll(".chapter-pill[data-target]").forEach((p) => {
-                    p.classList.toggle("active", p.dataset.target === activeId);
+                    const isAct = p.dataset.target === activeId;
+                    p.classList.toggle("active", isAct);
+                    if (isAct && window.innerWidth < 720) {
+                      try { p.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
+                    }
                   });
                 }
               });
@@ -8204,6 +8520,20 @@
           setDockMenuOpen(false);
           const sigSec = document.getElementById("chapter-signatures");
           if (sigSec) sigSec.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        });
+      }
+
+      if (backTopBtn) {
+        backTopBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+        });
+      }
+
+      if (footerCommentsBtn) {
+        footerCommentsBtn.addEventListener("click", () => {
+          activeDeleteId = null;
+          openModal(commentsModal);
+          fetchAllComments();
         });
       }
 
@@ -8370,6 +8700,92 @@
 
       if (rosterSearchEl) {
         rosterSearchEl.addEventListener("input", renderRosterCards);
+      }
+
+      // 10.4b Hộp Ký Ức Ngẫu Nhiên 12A (Rút lời nhắn & trích dẫn thanh xuân)
+      const MEMORY_CARDS = [
+        {
+          tag: "Lời cô nhắn cả lớp",
+          storyName: "19 người con 12A",
+          isGirl: false,
+          blockId: "chapter-letter",
+          text: "Thanh xuân của các con chỉ có một lần, và cô thật sự hạnh phúc vì đã được hiện diện trong một phần thanh xuân đẹp đẽ ấy."
+        },
+        {
+          tag: "Lời nhắn vượt khó",
+          storyName: "19 người con 12A",
+          isGirl: false,
+          blockId: "chapter-letter",
+          text: "“Lửa thử vàng, Gian nan thử sức.” Mỗi ngày nỗ lực, mỗi lần vượt qua sự mệt mỏi đều là một bước tiến đưa các con đến gần hơn với ước mơ của mình."
+        },
+        {
+          tag: "Ký ức đêm trại",
+          storyName: "19 người con 12A",
+          isGirl: false,
+          blockId: "chapter-letter",
+          text: "Rồi những kỷ niệm của các chuyến trại đông, trại hè, những củ khoai, bắp ngô được nướng bên đống lửa nhỏ; những trận bóng hồi hộp đến nghẹt thở..."
+        },
+        ...ROSTER_DATA.map((m) => ({
+          tag: `Lời cô nhắn • ${m.name}`,
+          storyName: m.name,
+          isGirl: m.group === "girls",
+          blockId: m.blockId,
+          memberName: m.name,
+          text: "" // điền động từ đoạn thư nguyên bản để luôn chuẩn 100%
+        }))
+      ];
+      let currentMemoryIdx = 0;
+
+      function getMemoryText(item) {
+        if (item.text) return item.text;
+        return getMemberParagraphText(item.blockId);
+      }
+
+      function renderMemoryBox(idx, animate) {
+        if (!memoryBoxTag || !memoryBoxQuote) return;
+        currentMemoryIdx = ((idx % MEMORY_CARDS.length) + MEMORY_CARDS.length) % MEMORY_CARDS.length;
+        const item = MEMORY_CARDS[currentMemoryIdx];
+        const applyText = () => {
+          memoryBoxTag.textContent = item.tag;
+          memoryBoxQuote.textContent = "“" + getMemoryText(item) + "”";
+          memoryBoxQuote.classList.remove("is-swapping");
+        };
+        if (animate) {
+          memoryBoxQuote.classList.add("is-swapping");
+          setTimeout(applyText, 170);
+        } else {
+          applyText();
+        }
+      }
+
+      if (memoryShuffleBtn) {
+        memoryShuffleBtn.addEventListener("click", () => {
+          let next = Math.floor(Math.random() * MEMORY_CARDS.length);
+          if (next === currentMemoryIdx) next = (next + 1) % MEMORY_CARDS.length;
+          renderMemoryBox(next, true);
+          playSealChime();
+          const rect = memoryShuffleBtn.getBoundingClientRect();
+          spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10, 58);
+        });
+      }
+
+      if (memoryJumpBtn) {
+        memoryJumpBtn.addEventListener("click", () => {
+          const item = MEMORY_CARDS[currentMemoryIdx];
+          if (item.memberName) {
+            highlightMember(item.blockId, item.memberName);
+          } else {
+            const el = document.getElementById("chapter-letter");
+            if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+          }
+        });
+      }
+
+      if (memoryStoryBtn) {
+        memoryStoryBtn.addEventListener("click", () => {
+          const item = MEMORY_CARDS[currentMemoryIdx];
+          openStoryFor(item.storyName, getMemoryText(item), item.isGirl);
+        });
       }
 
       // 10.5 Bộ đếm thả tim kỷ niệm chung (Supabase yearbook_reactions)
@@ -8702,6 +9118,48 @@
         if (dockSigBadge) dockSigBadge.textContent = String(n);
         if (envStatSigs) envStatSigs.textContent = String(n);
         if (tileSigCount) tileSigCount.textContent = String(n);
+
+        // Cập nhật bảng tiến độ 19/19 thành viên 12A đã ký lưu bút
+        if (sigRosterChips) {
+          sigRosterChips.innerHTML = "";
+          let signedMembersCount = 0;
+          ROSTER_DATA.forEach((m) => {
+            const matchedSig = findSignatureForName(m.name);
+            const isSigned = Boolean(matchedSig);
+            if (isSigned) signedMembersCount++;
+
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "sig-roster-chip" + (isSigned ? " is-signed" : "");
+            chip.textContent = (isSigned ? "✓ " : "") + m.name;
+            chip.title = isSigned
+              ? `${m.name} đã ký lưu bút — chạm để xem chữ ký`
+              : `Chạm để điền tên ${m.name} vào khung ký`;
+
+            chip.addEventListener("click", () => {
+              if (isSigned && matchedSig) {
+                const targetCard = signaturesGridEl ? signaturesGridEl.querySelector(`[data-sig-id="${matchedSig.id}"]`) : null;
+                if (targetCard) {
+                  targetCard.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+                  const replay = targetCard.querySelector(".sig-replay-btn");
+                  if (replay) setTimeout(() => replay.click(), 350);
+                }
+              } else if (sigAuthorInput) {
+                sigAuthorInput.value = m.name;
+                sigAuthorInput.focus();
+                showToast(`Đã chọn ${m.name} — ký tên vào khung giấy phía trên nhé ✒`);
+              }
+            });
+            sigRosterChips.appendChild(chip);
+          });
+
+          if (sigProgressFraction) {
+            sigProgressFraction.textContent = `${signedMembersCount} / 19 thành viên`;
+          }
+          if (sigProgressFill) {
+            sigProgressFill.style.width = ((signedMembersCount / 19) * 100).toFixed(1) + "%";
+          }
+        }
       }
 
       function renderSignaturesWall() {
@@ -8726,6 +9184,7 @@
         classSignatures.forEach((sig, i) => {
           const card = document.createElement("div");
           card.className = "sig-card";
+          card.dataset.sigId = String(sig.id);
           card.style.setProperty("--card-tilt", tilts[i % tilts.length] + "deg");
 
           const canvasEl = document.createElement("canvas");
@@ -8995,6 +9454,7 @@
       v2Ready = true;
       syncClassicInkDotForTheme();
       renderRosterCards();
+      renderMemoryBox(0, false);
       renderReactionUI();
       fetchReactions();
       fetchSignatures();
