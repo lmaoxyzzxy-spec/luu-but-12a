@@ -3799,13 +3799,11 @@
   <script>
     (function () {
       /* =====================================================================
-         CẤU HÌNH ĐỒNG BỘ BÌNH LUẬN TRỰC TUYẾN (TÙY CHỌN)
-         - Để trống (""): Bình luận lưu ngay trên trình duyệt thiết bị (localStorage).
-         - Điền link Firebase Realtime Database (vd: "https://ten-project.firebaseio.com"):
-           Mọi bình luận & thao tác xóa sẽ tự đồng bộ thời gian thực cho cả 19 bạn!
+         CẤU HÌNH SUPABASE CHO GÓC BÌNH LUẬN LỚP 12A (ĐỒNG BỘ TRỰC TUYẾN)
          ===================================================================== */
-      const COMMENTS_SYNC_CONFIG = {
-        firebaseDbUrl: ""
+      const SUPABASE_CONFIG = {
+        url: "https://enuhtiioxaavlgtptiky.supabase.co",
+        publishableKey: "sb_publishable_NS_POBxvrna4-kNFP_WkMg_T1x0lz7K"
       };
 
       const decorLayer = document.getElementById("decor-layer");
@@ -6190,152 +6188,106 @@
         contactSearchInput.addEventListener("input", (e) => renderContacts(e.target.value));
       }
 
-      /* ===== 9. GÓC BÌNH LUẬN HỌC SINH 12A + XÓA BÌNH LUẬN BẰNG MẬT KHẨU ===== */
-      const COMMENTS_STORAGE_KEY = "luubut12a_comments_v1";
-      const COMMENT_DEL_SALT = "COMMENT-DEL:12A-K31-NBK:";
-      const COMMENT_DEL_HASH = "f18c2818c2d820f6ac535bbef032833debdd45d31b7252dfd95f134a39f38920";
-
+      /* ===== 9. GÓC BÌNH LUẬN HỌC SINH 12A (ĐỒNG BỘ SUPABASE + XÓA MẬT KHẨU SERVER-SIDE) ===== */
+      const COMMENTS_CACHE_KEY = "luubut12a_comments_cache_v2";
       let classComments = [];
       let activeDeleteId = null;
+      let isCommentsLoading = false;
 
-      function sha256HexPure(str) {
-        const bytes = new TextEncoder().encode(str);
-        const K = [
-          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-        ];
-        const H = [
-          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
-          0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
-        ];
-        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
-        const l = bytes.length;
-        const bitLen = l * 8;
-        const paddedLen = Math.ceil((l + 9) / 64) * 64;
-        const buf = new Uint8Array(paddedLen);
-        buf.set(bytes);
-        buf[l] = 0x80;
-        const view = new DataView(buf.buffer);
-        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
-        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
-        const W = new Uint32Array(64);
-        for (let i = 0; i < paddedLen; i += 64) {
-          for (let t = 0; t < 16; t++) W[t] = view.getUint32(i + t * 4, false);
-          for (let t = 16; t < 64; t++) {
-            const s0 = rotr(7, W[t - 15]) ^ rotr(18, W[t - 15]) ^ (W[t - 15] >>> 3);
-            const s1 = rotr(17, W[t - 2]) ^ rotr(19, W[t - 2]) ^ (W[t - 2] >>> 10);
-            W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
-          }
-          let [a, b, c, d, e, f, g, h] = H;
-          for (let t = 0; t < 64; t++) {
-            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-            const ch = (e & f) ^ (~e & g);
-            const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
-            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-            const maj = (a & b) ^ (a & c) ^ (b & c);
-            const temp2 = (S0 + maj) >>> 0;
-            h = g; g = f; f = e; e = (d + temp1) >>> 0;
-            d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-          }
-          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
-          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
-          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
-          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
-        }
-        return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+      function getSupabaseHeaders(extra) {
+        return Object.assign(
+          {
+            apikey: SUPABASE_CONFIG.publishableKey,
+            "Content-Type": "application/json"
+          },
+          extra || {}
+        );
       }
 
-      function verifyDeletePassword(rawPwd) {
-        const normalized = (rawPwd || "").trim().toLowerCase();
-        return sha256HexPure(COMMENT_DEL_SALT + normalized) === COMMENT_DEL_HASH;
+      function normalizeCommentRow(row) {
+        return {
+          id: row.id,
+          author: row.author || "Thành viên 12A",
+          text: row.body !== undefined ? row.body : (row.text || ""),
+          createdAt: row.created_at ? new Date(row.created_at).getTime() : (row.createdAt || Date.now())
+        };
       }
 
-      function getFirebaseBaseUrl() {
-        const raw = (COMMENTS_SYNC_CONFIG.firebaseDbUrl || "").trim();
-        return raw ? raw.replace(/\/+$/, "") : "";
-      }
-
-      function loadLocalComments() {
+      function loadCachedComments() {
         try {
-          const parsed = JSON.parse(localStorage.getItem(COMMENTS_STORAGE_KEY) || "[]");
+          const parsed = JSON.parse(localStorage.getItem(COMMENTS_CACHE_KEY) || "[]");
           return Array.isArray(parsed) ? parsed : [];
         } catch (_) {
           return [];
         }
       }
 
-      function saveLocalComments(list) {
+      function saveCachedComments(list) {
         try {
-          localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(list));
+          localStorage.setItem(COMMENTS_CACHE_KEY, JSON.stringify(list));
         } catch (_) {}
       }
 
       async function fetchAllComments() {
-        const fbBase = getFirebaseBaseUrl();
-        if (!fbBase) {
-          classComments = loadLocalComments().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        isCommentsLoading = true;
+        if (classComments.length === 0) {
+          classComments = loadCachedComments();
           renderComments();
-          return;
         }
         try {
-          const resp = await fetch(`${fbBase}/comments.json`);
-          const data = await resp.json();
-          if (data && typeof data === "object") {
-            classComments = Object.entries(data)
-              .map(([id, item]) => ({ id, ...(item || {}) }))
-              .filter((c) => c.author && c.text)
-              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          } else {
-            classComments = [];
-          }
-          saveLocalComments(classComments);
+          const resp = await fetch(
+            `${SUPABASE_CONFIG.url}/rest/v1/comments?select=id,author,body,created_at&order=created_at.desc,id.desc&limit=200`,
+            { headers: { apikey: SUPABASE_CONFIG.publishableKey } }
+          );
+          if (!resp.ok) throw new Error("Load failed");
+          const rows = await resp.json();
+          classComments = Array.isArray(rows) ? rows.map(normalizeCommentRow) : [];
+          saveCachedComments(classComments);
         } catch (_) {
-          classComments = loadLocalComments().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          if (classComments.length === 0) {
+            classComments = loadCachedComments();
+          }
+        } finally {
+          isCommentsLoading = false;
+          renderComments();
         }
-        renderComments();
       }
 
       async function createComment(author, text) {
-        const entry = {
-          id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
-          author,
-          text,
-          createdAt: Date.now()
-        };
-        const fbBase = getFirebaseBaseUrl();
-        if (fbBase) {
-          const resp = await fetch(`${fbBase}/comments.json`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ author: entry.author, text: entry.text, createdAt: entry.createdAt })
-          });
-          if (!resp.ok) throw new Error("Cloud post failed");
-          const resData = await resp.json();
-          if (resData && resData.name) entry.id = resData.name;
-        }
-        classComments.unshift(entry);
-        saveLocalComments(classComments);
+        const resp = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/comments`, {
+          method: "POST",
+          headers: getSupabaseHeaders({ Prefer: "return=representation" }),
+          body: JSON.stringify({ author, body: text })
+        });
+        if (!resp.ok) throw new Error("Create failed");
+        const inserted = await resp.json();
+        const row = Array.isArray(inserted) && inserted[0]
+          ? normalizeCommentRow(inserted[0])
+          : { id: Date.now(), author, text, createdAt: Date.now() };
+        classComments.unshift(row);
+        saveCachedComments(classComments);
         renderComments();
       }
 
-      async function removeCommentById(commentId) {
-        const fbBase = getFirebaseBaseUrl();
-        if (fbBase) {
-          const resp = await fetch(`${fbBase}/comments/${encodeURIComponent(commentId)}.json`, {
-            method: "DELETE"
-          });
-          if (!resp.ok) throw new Error("Cloud delete failed");
+      async function removeCommentWithPassword(commentId, rawPassword) {
+        const resp = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/rpc/delete_comment_with_password`, {
+          method: "POST",
+          headers: getSupabaseHeaders(),
+          body: JSON.stringify({
+            p_comment_id: Number(commentId),
+            p_password: String(rawPassword || "")
+          })
+        });
+        if (!resp.ok) throw new Error("Delete RPC failed");
+        const deleted = await resp.json();
+        if (deleted === true) {
+          classComments = classComments.filter((c) => String(c.id) !== String(commentId));
+          saveCachedComments(classComments);
+          activeDeleteId = null;
+          renderComments();
+          return true;
         }
-        classComments = classComments.filter((c) => c.id !== commentId);
-        saveLocalComments(classComments);
-        activeDeleteId = null;
-        renderComments();
+        return false;
       }
 
       function getInitials(name) {
@@ -6372,9 +6324,7 @@
             : "Lưu lại cảm xúc và lời nhắn của các thành viên 12A";
         }
         if (commentsSyncNote) {
-          commentsSyncNote.textContent = getFirebaseBaseUrl()
-            ? "✦ Bình luận đang được đồng bộ trực tuyến cho cả lớp 12A."
-            : "✦ Bình luận đang lưu trên trình duyệt này (hỗ trợ gắn Firebase URL trong code để đồng bộ chung cả lớp).";
+          commentsSyncNote.textContent = "✦ Bình luận được lưu trực tuyến chung cho cả lớp 12A qua Supabase.";
         }
       }
 
@@ -6386,7 +6336,9 @@
         if (classComments.length === 0) {
           const empty = document.createElement("div");
           empty.className = "comments-empty";
-          empty.textContent = "Chưa có bình luận nào — hãy là người đầu tiên để lại lời nhắn cho lớp 12A nhé ✦";
+          empty.textContent = isCommentsLoading
+            ? "Đang tải bình luận của lớp 12A..."
+            : "Chưa có bình luận nào — hãy là người đầu tiên để lại lời nhắn cho lớp 12A nhé ✦";
           commentsListEl.appendChild(empty);
           return;
         }
@@ -6425,11 +6377,11 @@
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "comment-del-trigger";
-          delBtn.textContent = activeDeleteId === item.id ? "Đóng" : "🗑 Xóa";
+          delBtn.textContent = String(activeDeleteId) === String(item.id) ? "Đóng" : "🗑 Xóa";
           delBtn.addEventListener("click", () => {
-            activeDeleteId = activeDeleteId === item.id ? null : item.id;
+            activeDeleteId = String(activeDeleteId) === String(item.id) ? null : item.id;
             renderComments();
-            if (activeDeleteId === item.id) {
+            if (String(activeDeleteId) === String(item.id)) {
               const pwdInput = commentsListEl.querySelector(".comment-del-input");
               if (pwdInput) setTimeout(() => pwdInput.focus(), 40);
             }
@@ -6445,8 +6397,8 @@
           card.appendChild(head);
           card.appendChild(body);
 
-          // Nếu đang chọn xóa bình luận này -> hiện ô nhập mật khẩu xóa ngay bên dưới
-          if (activeDeleteId === item.id) {
+          // Hộp nhập mật khẩu xóa (kiểm tra mật khẩu trực tiếp trên server Supabase)
+          if (String(activeDeleteId) === String(item.id)) {
             const delBox = document.createElement("form");
             delBox.className = "comment-del-box";
             delBox.autocomplete = "off";
@@ -6513,21 +6465,24 @@
 
             delBox.addEventListener("submit", async (e) => {
               e.preventDefault();
-              if (!verifyDeletePassword(pwdInput.value)) {
-                errEl.textContent = "Mật khẩu chưa đúng, không thể xóa!";
-                delBox.classList.remove("is-shaking");
-                void delBox.offsetWidth;
-                delBox.classList.add("is-shaking");
-                pwdInput.select();
-                return;
-              }
               confirmBtn.disabled = true;
-              confirmBtn.textContent = "Đang xóa...";
+              confirmBtn.textContent = "Đang kiểm tra...";
+              errEl.textContent = "";
               try {
-                await removeCommentById(item.id);
-                showToast("Đã xóa bình luận ✓");
+                const ok = await removeCommentWithPassword(item.id, pwdInput.value);
+                if (ok) {
+                  showToast("Đã xóa bình luận ✓");
+                } else {
+                  errEl.textContent = "Mật khẩu chưa đúng, không thể xóa!";
+                  delBox.classList.remove("is-shaking");
+                  void delBox.offsetWidth;
+                  delBox.classList.add("is-shaking");
+                  confirmBtn.disabled = false;
+                  confirmBtn.textContent = "Xác nhận xóa";
+                  pwdInput.select();
+                }
               } catch (_) {
-                errEl.textContent = "Lỗi kết nối khi xóa bình luận, thử lại nhé.";
+                errEl.textContent = "Lỗi kết nối tới máy chủ, thử lại nhé.";
                 confirmBtn.disabled = false;
                 confirmBtn.textContent = "Xác nhận xóa";
               }
@@ -6579,7 +6534,7 @@
             playSealChime();
             showToast("Đã đăng bình luận của " + author + " ✓");
           } catch (_) {
-            showToast("Không thể đăng bình luận lúc này, thử lại nhé!");
+            showToast("Không thể đăng bình luận lúc này, kiểm tra mạng và thử lại nhé!");
           } finally {
             commentSubmitBtn.disabled = false;
           }
