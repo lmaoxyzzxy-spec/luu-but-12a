@@ -4294,13 +4294,204 @@
     }
 
     /* =====================================================================
-       VINTAGE 16MM / SUPER-8 FILM TRAILER CINEMA OVERLAY
+       HỘP THOẠI CHỌN THIẾT BỊ XEM TRAILER (ĐIỆN THOẠI 9:16 / MÁY TÍNH 16:9)
+       ===================================================================== */
+    .trailer-device-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: radial-gradient(circle at center, rgba(24, 16, 10, 0.88) 0%, rgba(7, 5, 3, 0.96) 100%);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      transition: opacity 0.38s ease;
+    }
+
+    .trailer-device-modal.active {
+      display: flex;
+    }
+
+    .trailer-device-modal.visible {
+      opacity: 1;
+    }
+
+    .trailer-device-card {
+      width: min(500px, 100%);
+      padding: 26px 22px 20px;
+      border-radius: 16px;
+      background: linear-gradient(165deg, #241911 0%, #160f0a 100%);
+      border: 1px solid rgba(235, 196, 130, 0.42);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.72),
+        inset 0 0 32px rgba(214, 158, 78, 0.08);
+      text-align: center;
+      color: #f6ead4;
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .trailer-device-modal.visible .trailer-device-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .device-modal-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(235, 196, 130, 0.14);
+      border: 1px solid rgba(235, 196, 130, 0.32);
+      color: #e9be72;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .device-modal-title {
+      margin: 0 0 6px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.26rem, 4vw, 1.55rem);
+      color: #fff5e0;
+      line-height: 1.3;
+    }
+
+    .device-modal-sub {
+      margin: 0 0 20px;
+      font-size: 0.86rem;
+      font-style: italic;
+      color: rgba(244, 228, 198, 0.76);
+      line-height: 1.5;
+    }
+
+    .device-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .device-choice-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      padding: 18px 12px 15px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(235, 196, 130, 0.3);
+      background: rgba(255, 244, 222, 0.05);
+      color: #fff6e4;
+      font-family: "Lora", serif;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .device-choice-btn:hover {
+      transform: translateY(-3px);
+      border-color: #f0c97e;
+      background: rgba(235, 184, 102, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .device-choice-btn.is-recommended {
+      border-color: rgba(242, 198, 114, 0.78);
+      background: linear-gradient(165deg, rgba(168, 86, 48, 0.26), rgba(235, 184, 102, 0.12));
+      box-shadow: 0 0 0 1px rgba(242, 198, 114, 0.25), 0 10px 26px rgba(0, 0, 0, 0.42);
+    }
+
+    .device-rec-pill {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c97f36, #964128);
+      color: #fff8eb;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .device-choice-btn.is-recommended .device-rec-pill {
+      display: inline-block;
+    }
+
+    .device-choice-icon {
+      font-size: 1.9rem;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .device-choice-name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #fff5e1;
+    }
+
+    .device-choice-ratio {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(235, 196, 130, 0.16);
+      color: #f2cb80;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .device-choice-desc {
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: rgba(242, 224, 192, 0.74);
+      margin-top: 2px;
+    }
+
+    .device-skip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(242, 222, 186, 0.68);
+      font-family: "Lora", serif;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .device-skip-link:hover {
+      color: #fff3db;
+      background: rgba(255, 244, 222, 0.08);
+    }
+
+    @media (max-width: 420px) {
+      .trailer-device-card { padding: 22px 16px 16px; }
+      .device-choice-grid { gap: 9px; }
+      .device-choice-btn { padding: 16px 8px 13px; }
+      .device-choice-desc { font-size: 0.69rem; }
+    }
+
+    /* =====================================================================
+       VINTAGE 16MM / SUPER-8 FILM TRAILER CINEMA OVERLAY (9:16 & 16:9)
        ===================================================================== */
     .trailer-overlay {
       position: fixed;
       inset: 0;
       z-index: 92;
-      background: #090705;
+      background: #060403;
       color: #f6ead4;
       display: none;
       flex-direction: column;
@@ -4319,6 +4510,84 @@
 
     .trailer-overlay.visible {
       opacity: 1;
+    }
+
+    /* Khung rạp chiếu tự căn tỉ lệ chuẩn theo thiết bị đã chọn (16:9 Máy tính / 9:16 Điện thoại) */
+    .trailer-frame-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090705;
+      transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), height 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    }
+
+    .trailer-overlay.mode-desktop .trailer-frame-shell {
+      width: min(100vw, calc(100vh * 16 / 9));
+      width: min(100vw, calc(100dvh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      height: min(100dvh, calc(100vw * 9 / 16));
+      box-shadow: 0 0 0 1px rgba(235, 198, 134, 0.24), 0 24px 72px rgba(0, 0, 0, 0.85);
+    }
+
+    .trailer-overlay.mode-mobile .trailer-frame-shell {
+      height: min(100vh, calc(100vw * 16 / 9));
+      height: min(100dvh, calc(100vw * 16 / 9));
+      width: min(100vw, calc(100vh * 9 / 16));
+      width: min(100vw, calc(100dvh * 9 / 16));
+      box-shadow: 0 0 0 1px rgba(235, 198, 134, 0.28), 0 24px 72px rgba(0, 0, 0, 0.88);
+    }
+
+    /* Tối ưu hiển thị chế độ Điện thoại (khung dọc 9:16) — kể cả khi xem thử trên màn hình lớn! */
+    .trailer-overlay.mode-mobile .film-sprocket { width: 14px; }
+    .trailer-overlay.mode-mobile .trailer-stage { inset: 0 14px; }
+    .trailer-overlay.mode-mobile .trailer-top-hud { top: 12px; left: 20px; right: 20px; }
+    .trailer-overlay.mode-mobile .trailer-reel-tag { font-size: 0.62rem; padding: 3px 9px; letter-spacing: 0.7px; }
+    .trailer-overlay.mode-mobile .trailer-timecode { font-size: 0.7rem; padding: 3px 8px; }
+    .trailer-overlay.mode-mobile .trailer-caption-zone { left: 18px; right: 18px; bottom: 68px; }
+    .trailer-overlay.mode-mobile .trailer-caption-zone.is-lyric-mode .trailer-name-badge { font-size: 1.02rem; }
+    .trailer-overlay.mode-mobile .trailer-caption-zone.is-lyric-mode .trailer-subtitle { font-size: 0.78rem; }
+    .trailer-overlay.mode-mobile .trailer-skip-btn { left: 12px; bottom: 16px; padding: 7px 13px; font-size: 0.78rem; }
+    .trailer-overlay.mode-mobile .trailer-controls-right { right: 12px; bottom: 16px; gap: 5px; }
+    .trailer-overlay.mode-mobile .trailer-phase-btn { height: 34px; padding: 0 9px; font-size: 0.71rem; }
+    .trailer-overlay.mode-mobile .trailer-ctrl-btn { width: 34px; height: 34px; font-size: 0.84rem; }
+    .trailer-overlay.mode-mobile .trailer-date-stamp { top: 72px; bottom: auto; right: 20px; font-size: 0.72rem; }
+    .trailer-overlay.mode-mobile .trailer-slide.is-portrait .trailer-portrait-frame {
+      width: 82%;
+      max-width: 340px;
+      height: 52%;
+      margin-bottom: 84px;
+    }
+    /* Ảnh tập thể ngang trong chế độ Điện thoại 9:16: hiển thị trọn chiều ngang trên nền mờ, KHÔNG CẮT BẠN NÀO! */
+    .trailer-overlay.mode-mobile .trailer-slide:not(.is-portrait) .trailer-bg-blur {
+      opacity: 1;
+    }
+    .trailer-overlay.mode-mobile .trailer-slide:not(.is-portrait) .trailer-portrait-frame {
+      width: 92%;
+      height: auto;
+      max-height: 44%;
+      margin-bottom: 74px;
+      padding: 7px 7px 9px;
+      border-radius: 5px;
+      background: linear-gradient(160deg, #f3e6ce, #dfd0b2);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 240, 206, 0.32);
+      overflow: hidden;
+    }
+    .trailer-overlay.mode-mobile .trailer-slide:not(.is-portrait) .trailer-layer-img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 3px;
+    }
+
+    /* Tối ưu khung ảnh chân dung trong chế độ Máy tính (16:9) */
+    .trailer-overlay.mode-desktop .trailer-slide.is-portrait .trailer-portrait-frame {
+      width: auto;
+      aspect-ratio: 3 / 4;
+      height: 60%;
+      max-width: 68%;
+      margin-bottom: 62px;
     }
 
     /* Đường đục lỗ cuộn phim 16mm hai bên mép */
@@ -5115,6 +5384,38 @@
     </button>
   </nav>
 
+  <!-- HỘP THOẠI CHỌN THIẾT BỊ TRƯỚC KHI CHIẾU TRAILER (ĐIỆN THOẠI 9:16 / MÁY TÍNH 16:9) -->
+  <div class="trailer-device-modal" id="trailer-device-modal" role="dialog" aria-modal="true" aria-labelledby="device-modal-title">
+    <div class="trailer-device-card">
+      <div class="device-modal-badge">✦ KODAK 16MM • LƯU BÚT 12A ✦</div>
+      <h3 class="device-modal-title" id="device-modal-title">Bạn đang xem trên thiết bị nào?</h3>
+      <p class="device-modal-sub">Chọn thiết bị để căn chuẩn tỉ lệ khung hình cuộn phim kỷ niệm của lớp 12A</p>
+
+      <div class="device-choice-grid">
+        <button class="device-choice-btn" id="device-pick-mobile" type="button" data-device="mobile">
+          <span class="device-rec-pill">✦ Gợi ý cho bạn</span>
+          <span class="device-choice-icon" aria-hidden="true">📱</span>
+          <span class="device-choice-name">Điện thoại</span>
+          <span class="device-choice-ratio">Khung dọc 9:16</span>
+          <span class="device-choice-desc">Tối ưu màn hình dọc, ảnh tập thể & ảnh dìm hiển thị trọn khung</span>
+        </button>
+
+        <button class="device-choice-btn" id="device-pick-desktop" type="button" data-device="desktop">
+          <span class="device-rec-pill">✦ Gợi ý cho bạn</span>
+          <span class="device-choice-icon" aria-hidden="true">💻</span>
+          <span class="device-choice-name">Máy tính</span>
+          <span class="device-choice-ratio">Khung ngang 16:9</span>
+          <span class="device-choice-desc">Màn ảnh rộng điện ảnh, cuộn phim 16mm hai bên mép</span>
+        </button>
+      </div>
+
+      <button class="device-skip-link" id="device-pick-skip" type="button">
+        <span>⏭</span>
+        <span>Bỏ qua trailer, đọc lá thư ngay</span>
+      </button>
+    </div>
+  </div>
+
   <!-- TRAILER PHIM CỔ ĐIỂN 16MM: PHẦN I (CHỈ GIỌNG ĐỌC TỰ NHIÊN CÔ HIỀN) + PHẦN II (TỔNG HỢP ẢNH DÌM & ĐỜI THƯỜNG + EM ĐỪNG KHÓC) -->
   <audio id="trailer-voice-audio" preload="auto">
     <source src="trailer-assets/trailer-voice.mp3" type="audio/mpeg" />
@@ -5122,83 +5423,86 @@
   <div id="yt-part2-host" aria-hidden="true" style="position:fixed;left:-9999px;bottom:0;width:260px;height:150px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;">
     <div id="yt-part2-player"></div>
   </div>
-  <section class="trailer-overlay" id="trailer-overlay" role="dialog" aria-modal="true" aria-label="Trailer phim cổ điển Lưu bút 12A">
-    <div class="film-sprocket left" aria-hidden="true"></div>
-    <div class="film-sprocket right" aria-hidden="true"></div>
+  <section class="trailer-overlay mode-desktop" id="trailer-overlay" role="dialog" aria-modal="true" aria-label="Trailer phim cổ điển Lưu bút 12A">
+    <div class="trailer-frame-shell" id="trailer-frame-shell">
+      <div class="film-sprocket left" aria-hidden="true"></div>
+      <div class="film-sprocket right" aria-hidden="true"></div>
 
-    <div class="trailer-stage" id="trailer-stage">
-      <div class="trailer-slide" id="trailer-slide-a">
-        <img class="trailer-bg-blur" alt="" aria-hidden="true" />
-        <div class="trailer-portrait-frame">
-          <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+      <div class="trailer-stage" id="trailer-stage">
+        <div class="trailer-slide" id="trailer-slide-a">
+          <img class="trailer-bg-blur" alt="" aria-hidden="true" />
+          <div class="trailer-portrait-frame">
+            <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+          </div>
         </div>
-      </div>
-      <div class="trailer-slide" id="trailer-slide-b">
-        <img class="trailer-bg-blur" alt="" aria-hidden="true" />
-        <div class="trailer-portrait-frame">
-          <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+        <div class="trailer-slide" id="trailer-slide-b">
+          <img class="trailer-bg-blur" alt="" aria-hidden="true" />
+          <div class="trailer-portrait-frame">
+            <img class="trailer-layer-img" alt="Khoảnh khắc lớp 12A" />
+          </div>
         </div>
-      </div>
 
-      <div class="trailer-light-leak" id="trailer-light-leak" aria-hidden="true"></div>
-      <canvas id="trailer-film-canvas" aria-hidden="true"></canvas>
-      <div class="trailer-vignette" aria-hidden="true"></div>
+        <div class="trailer-light-leak" id="trailer-light-leak" aria-hidden="true"></div>
+        <canvas id="trailer-film-canvas" aria-hidden="true"></canvas>
+        <div class="trailer-vignette" aria-hidden="true"></div>
 
-      <div class="trailer-leader" id="trailer-leader" aria-hidden="true">
-        <canvas id="trailer-intro-canvas" aria-hidden="true"></canvas>
-        <div class="intro-cinema-title" id="trailer-intro-title">
-          <div class="intro-cinema-kicker">✦ KODAK 16MM • KÝ ỨC THANH XUÂN ✦</div>
-          <div class="intro-cinema-main">LỚP 12A • K31 NBK</div>
-          <div class="intro-cinema-sub">“Những thước phim không bao giờ phai...”</div>
+        <div class="trailer-leader" id="trailer-leader" aria-hidden="true">
+          <canvas id="trailer-intro-canvas" aria-hidden="true"></canvas>
+          <div class="intro-cinema-title" id="trailer-intro-title">
+            <div class="intro-cinema-kicker">✦ KODAK 16MM • KÝ ỨC THANH XUÂN ✦</div>
+            <div class="intro-cinema-main">LỚP 12A • K31 NBK</div>
+            <div class="intro-cinema-sub">“Những thước phim không bao giờ phai...”</div>
+          </div>
         </div>
+
+        <div class="trailer-date-stamp" id="trailer-date-stamp" aria-hidden="true">'26 11 17</div>
+
+        <div class="trailer-outro-card" id="trailer-outro-card" aria-hidden="true">
+          <div class="trailer-outro-ornament">✦  ★  ✦</div>
+          <div class="trailer-outro-title">Gửi các con 12A yêu thương</div>
+          <div class="trailer-outro-sub">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền • K31 NBK</div>
+          <div class="trailer-outro-note">Thanh xuân chỉ có một lần — cảm ơn vì đã là một phần đẹp đẽ trong ký ức của nhau ♥</div>
+        </div>
+
+        <canvas id="trailer-static-canvas" aria-hidden="true"></canvas>
       </div>
 
-      <div class="trailer-date-stamp" id="trailer-date-stamp" aria-hidden="true">'26 11 17</div>
-
-      <div class="trailer-outro-card" id="trailer-outro-card" aria-hidden="true">
-        <div class="trailer-outro-ornament">✦  ★  ✦</div>
-        <div class="trailer-outro-title">Gửi các con 12A yêu thương</div>
-        <div class="trailer-outro-sub">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền • K31 NBK</div>
-        <div class="trailer-outro-note">Thanh xuân chỉ có một lần — cảm ơn vì đã là một phần đẹp đẽ trong ký ức của nhau ♥</div>
+      <div class="trailer-top-hud">
+        <div class="trailer-reel-tag" id="trailer-reel-tag">
+          <span class="reel-rec-dot" aria-hidden="true"></span>
+          <span id="trailer-reel-label">KODAK 16MM • PHẦN I: GIỌNG ĐỌC CÔ HIỀN</span>
+        </div>
+        <div class="trailer-timecode" id="trailer-timecode">00:00 / 06:31</div>
       </div>
 
-      <canvas id="trailer-static-canvas" aria-hidden="true"></canvas>
-    </div>
+      <button class="trailer-unmute-prompt" id="trailer-unmute-prompt" type="button">
+        <span>🔊</span>
+        <span id="trailer-unmute-label">Chạm để bật âm thanh trailer</span>
+      </button>
 
-    <div class="trailer-top-hud">
-      <div class="trailer-reel-tag" id="trailer-reel-tag">
-        <span class="reel-rec-dot" aria-hidden="true"></span>
-        <span id="trailer-reel-label">KODAK 16MM • PHẦN I: GIỌNG ĐỌC CÔ HIỀN</span>
+      <div class="trailer-caption-zone" id="trailer-caption-zone">
+        <div class="trailer-era-kicker" id="trailer-era-kicker">CUỘN PHIM THANH XUÂN • 12A K31 NBK</div>
+        <div class="trailer-name-badge" id="trailer-name-badge">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</div>
+        <p class="trailer-subtitle" id="trailer-subtitle">“Chào các con của cô... cô là cô Hiền đây.”</p>
       </div>
-      <div class="trailer-timecode" id="trailer-timecode">00:00 / 04:40</div>
-    </div>
 
-    <button class="trailer-unmute-prompt" id="trailer-unmute-prompt" type="button">
-      <span>🔊</span>
-      <span id="trailer-unmute-label">Chạm để bật âm thanh trailer</span>
-    </button>
+      <!-- NÚT SKIP Ở GÓC DƯỚI BÊN TRÁI MÀN HÌNH -->
+      <button class="trailer-skip-btn" id="trailer-skip-btn" type="button" aria-label="Bỏ qua trailer để đọc thư ngay">
+        <span>⏭</span>
+        <span>Bỏ qua trailer</span>
+      </button>
 
-    <div class="trailer-caption-zone" id="trailer-caption-zone">
-      <div class="trailer-era-kicker" id="trailer-era-kicker">CUỘN PHIM THANH XUÂN • 12A K31 NBK</div>
-      <div class="trailer-name-badge" id="trailer-name-badge">Cô giáo chủ nhiệm: Ngô Thị Minh Hiền</div>
-      <p class="trailer-subtitle" id="trailer-subtitle">“Chào các con của cô... cô là cô Hiền đây.”</p>
-    </div>
+      <div class="trailer-controls-right">
+        <button class="trailer-phase-btn" id="trailer-part2-jump-btn" type="button" title="Chuyển nhanh sang Phần II: Tổng hợp ảnh dìm & Em Đừng Khóc">📸 Ảnh dìm ♪</button>
+        <button class="trailer-ctrl-btn" id="trailer-ratio-btn" type="button" title="Đổi tỉ lệ Điện thoại (9:16) / Máy tính (16:9)" aria-label="Đổi tỉ lệ khung hình điện thoại hoặc máy tính">📱</button>
+        <button class="trailer-ctrl-btn" id="trailer-pause-btn" type="button" title="Tạm dừng / Phát tiếp" aria-label="Tạm dừng hoặc phát tiếp trailer">⏸</button>
+        <button class="trailer-ctrl-btn" id="trailer-mute-btn" type="button" title="Bật / Tắt âm thanh trailer" aria-label="Bật hoặc tắt âm thanh trailer">🔊</button>
+      </div>
 
-    <!-- NÚT SKIP Ở GÓC DƯỚI BÊN TRÁI MÀN HÌNH -->
-    <button class="trailer-skip-btn" id="trailer-skip-btn" type="button" aria-label="Bỏ qua trailer để đọc thư ngay">
-      <span>⏭</span>
-      <span>Bỏ qua trailer</span>
-    </button>
-
-    <div class="trailer-controls-right">
-      <button class="trailer-phase-btn" id="trailer-part2-jump-btn" type="button" title="Chuyển nhanh sang Phần II: Tổng hợp ảnh dìm & Em Đừng Khóc">📸 Ảnh dìm ♪</button>
-      <button class="trailer-ctrl-btn" id="trailer-pause-btn" type="button" title="Tạm dừng / Phát tiếp" aria-label="Tạm dừng hoặc phát tiếp trailer">⏸</button>
-      <button class="trailer-ctrl-btn" id="trailer-mute-btn" type="button" title="Bật / Tắt âm thanh trailer" aria-label="Bật hoặc tắt âm thanh trailer">🔊</button>
-    </div>
-
-    <div class="trailer-progress-bar" id="trailer-progress-bar" title="Bấm để tua cuộn phim">
-      <div class="trailer-phase-marker" id="trailer-phase-marker" aria-hidden="true"></div>
-      <div class="trailer-progress-fill" id="trailer-progress-fill"></div>
+      <div class="trailer-progress-bar" id="trailer-progress-bar" title="Bấm để tua cuộn phim">
+        <div class="trailer-phase-marker" id="trailer-phase-marker" aria-hidden="true"></div>
+        <div class="trailer-progress-fill" id="trailer-progress-fill"></div>
+      </div>
     </div>
   </section>
 
@@ -6373,8 +6677,14 @@
       const sigRosterChips = document.getElementById("sig-roster-chips");
       const sigStrokeStatus = document.getElementById("sig-stroke-status");
       const dockTrailerBtn = document.getElementById("dock-trailer-btn");
+      const trailerDeviceModal = document.getElementById("trailer-device-modal");
+      const devicePickMobile = document.getElementById("device-pick-mobile");
+      const devicePickDesktop = document.getElementById("device-pick-desktop");
+      const devicePickSkip = document.getElementById("device-pick-skip");
       const trailerVoiceAudio = document.getElementById("trailer-voice-audio");
       const trailerOverlay = document.getElementById("trailer-overlay");
+      const trailerFrameShell = document.getElementById("trailer-frame-shell");
+      const trailerRatioBtn = document.getElementById("trailer-ratio-btn");
       const trailerSlideA = document.getElementById("trailer-slide-a");
       const trailerSlideB = document.getElementById("trailer-slide-b");
       const trailerLightLeak = document.getElementById("trailer-light-leak");
@@ -7386,7 +7696,7 @@
       function unlockAudioOnFirstGesture(e) {
         if (isTrailerActiveOrOpening || isTrailerPlaying) return;
         if (e && e.target && e.target.closest && e.target.closest("#music-toggle-btn")) return;
-        if (e && e.target && e.target.closest && (e.target.closest("#open-letter-btn") || e.target.closest("#envelope-trigger") || e.target.closest("#trailer-overlay"))) return;
+        if (e && e.target && e.target.closest && (e.target.closest("#open-letter-btn") || e.target.closest("#envelope-trigger") || e.target.closest("#trailer-overlay") || e.target.closest("#trailer-device-modal"))) return;
         if (!isMusicPlaying && !userManuallyPaused) {
           startMusic(false);
         }
@@ -7724,7 +8034,10 @@
               });
             };
 
-            if (v2Ready && typeof startVintageTrailer === "function") {
+            if (v2Ready && typeof openTrailerDevicePicker === "function") {
+              isAnimating = false;
+              openTrailerDevicePicker(revealLetterNow);
+            } else if (v2Ready && typeof startVintageTrailer === "function") {
               isAnimating = false;
               startVintageTrailer(revealLetterNow);
             } else {
@@ -8094,6 +8407,10 @@
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
+          if (trailerDeviceModal && trailerDeviceModal.classList.contains("active") && typeof closeTrailerDevicePicker === "function") {
+            closeTrailerDevicePicker(true);
+            return;
+          }
           if (isTrailerPlaying && typeof stopVintageTrailer === "function") {
             stopVintageTrailer();
             return;
@@ -11379,7 +11696,15 @@
           if (now - lastTick < 55) return;
           lastTick = now;
 
-          if (fw < 20) syncSize();
+          const curRect = trailerFilmCanvas.getBoundingClientRect();
+          const wantW = Math.round(curRect.width * 0.5);
+          const wantH = Math.round(curRect.height * 0.5);
+          if (wantW >= 20 && wantH >= 20 && (Math.abs(wantW - fw) > 2 || Math.abs(wantH - fh) > 2)) {
+            fw = wantW;
+            fh = wantH;
+            trailerFilmCanvas.width = fw;
+            trailerFilmCanvas.height = fh;
+          }
           if (fw < 20) return;
           fctx.clearRect(0, 0, fw, fh);
 
@@ -11751,10 +12076,102 @@
         });
       }
 
+      // ===== CHỌN THIẾT BỊ (ĐIỆN THOẠI 9:16 / MÁY TÍNH 16:9) & CĂN TỈ LỆ VIDEO =====
+      let currentTrailerDevice = window.innerWidth < 768 ? "mobile" : "desktop";
+      let pendingDevicePickerOnDone = null;
+
+      function applyTrailerDeviceMode(mode) {
+        currentTrailerDevice = mode === "mobile" ? "mobile" : "desktop";
+        if (trailerOverlay) {
+          trailerOverlay.classList.toggle("mode-mobile", currentTrailerDevice === "mobile");
+          trailerOverlay.classList.toggle("mode-desktop", currentTrailerDevice === "desktop");
+        }
+        if (trailerRatioBtn) {
+          trailerRatioBtn.textContent = currentTrailerDevice === "mobile" ? "💻" : "📱";
+          trailerRatioBtn.title = currentTrailerDevice === "mobile"
+            ? "Đang ở khung dọc Điện thoại (9:16) — bấm để đổi sang Máy tính (16:9)"
+            : "Đang ở khung ngang Máy tính (16:9) — bấm để đổi sang Điện thoại (9:16)";
+        }
+      }
+
+      function openTrailerDevicePicker(onDone) {
+        if (!trailerDeviceModal) {
+          applyTrailerDeviceMode(window.innerWidth < 768 ? "mobile" : "desktop");
+          startVintageTrailer(onDone);
+          return;
+        }
+        pendingDevicePickerOnDone = typeof onDone === "function" ? onDone : null;
+        forceSilenceBgMusicForTrailer();
+        preloadIntroMemories();
+        preloadAroundScene(0);
+        initPart2YouTube();
+
+        const likelyMobile = window.innerWidth < 768 || (window.innerHeight > window.innerWidth * 1.12);
+        if (devicePickMobile) devicePickMobile.classList.toggle("is-recommended", likelyMobile);
+        if (devicePickDesktop) devicePickDesktop.classList.toggle("is-recommended", !likelyMobile);
+        if (devicePickSkip) {
+          devicePickSkip.style.display = "inline-flex";
+          devicePickSkip.innerHTML = pendingDevicePickerOnDone
+            ? "<span>⏭</span><span>Bỏ qua trailer, đọc lá thư ngay</span>"
+            : "<span>✕</span><span>Đóng lại</span>";
+        }
+
+        trailerDeviceModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            trailerDeviceModal.classList.add("visible");
+          });
+        });
+      }
+
+      function closeTrailerDevicePicker(skipToLetter) {
+        if (!trailerDeviceModal || !trailerDeviceModal.classList.contains("active")) return;
+        trailerDeviceModal.classList.remove("visible");
+        const cb = pendingDevicePickerOnDone;
+        pendingDevicePickerOnDone = null;
+        setTimeout(() => {
+          trailerDeviceModal.classList.remove("active");
+          if (skipToLetter) {
+            document.body.style.overflow = "";
+            if (cb) cb();
+            restoreBgMusicAfterTrailer();
+          }
+        }, prefersReducedMotion ? 40 : 280);
+      }
+
+      function launchTrailerWithDevice(mode) {
+        applyTrailerDeviceMode(mode);
+        primeTrailerAudio();
+        const cb = pendingDevicePickerOnDone;
+        pendingDevicePickerOnDone = null;
+        if (trailerDeviceModal) {
+          trailerDeviceModal.classList.remove("visible", "active");
+        }
+        startVintageTrailer(cb);
+      }
+
+      if (devicePickMobile) {
+        devicePickMobile.addEventListener("click", () => launchTrailerWithDevice("mobile"));
+      }
+      if (devicePickDesktop) {
+        devicePickDesktop.addEventListener("click", () => launchTrailerWithDevice("desktop"));
+      }
+      if (devicePickSkip) {
+        devicePickSkip.addEventListener("click", () => closeTrailerDevicePicker(true));
+      }
+      if (trailerRatioBtn) {
+        trailerRatioBtn.addEventListener("click", () => {
+          if (!isTrailerPlaying) return;
+          applyTrailerDeviceMode(currentTrailerDevice === "mobile" ? "desktop" : "mobile");
+          showToast(currentTrailerDevice === "mobile" ? "Đã chuyển khung dọc Điện thoại (9:16) 📱" : "Đã chuyển khung ngang Máy tính (16:9) 💻");
+        });
+      }
+
       if (dockTrailerBtn) {
         dockTrailerBtn.addEventListener("click", () => {
           setDockMenuOpen(false);
-          startVintageTrailer(null);
+          openTrailerDevicePicker(null);
         });
       }
 
